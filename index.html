@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Auto Wi-Fi" />
+  <title>Auto Wi-Fi Sentinel — V3.3 Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #131d31;
+      --card-2: #192640;
+      --border: #253657;
+      --text: #e6eefc;
+      --muted: #8ea2c6;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .title-group h1 { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      background: rgba(56,189,248,.15); color: var(--accent);
+    }
+    .pill.ok { background: rgba(34,197,94,.16); color: var(--ok); }
+    .pill.err { background: rgba(239,68,68,.18); color: var(--err); }
+    .pill.warn { background: rgba(245,158,11,.18); color: var(--warn); }
+    .actions { display: flex; gap: 8px; align-items: center; }
+    button {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: .15s;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #061325; border-color: var(--accent); }
+    .grid-4 {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px;
+    }
+    .grid-2 {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px;
+    }
+    @media (max-width: 860px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .kpi-val { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .telemetry-bar {
+      display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 16px; margin-bottom: 14px;
+      font-size: 0.84rem;
+    }
+    .tel-item span { color: var(--muted); margin-right: 4px; }
+    .tel-item strong { color: var(--text); }
+    .chart-card h2, .table-card h2 {
+      font-size: 0.95rem; font-weight: 700; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .chart-box { position: relative; height: 220px; width: 100%; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .filter-btn { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .filter-btn.active { background: var(--accent); color: #061325; border-color: var(--accent); }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 680px; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; }
+    td.err-col { white-space: normal; max-width: 240px; color: #fca5a5; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(4,8,18,.78);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; width: 100%; max-width: 460px;
+    }
+    .modal h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .modal p { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 0.88rem;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .banner-err {
+      display: none; background: rgba(239,68,68,.15); border: 1px solid var(--err);
+      color: #fecaca; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title-group">
+        <h1>📡 Auto Wi-Fi Sentinel <span id="statusPill" class="pill">กำลังโหลด...</span></h1>
+        <div class="sub" id="lastUpdated">รอเชื่อมต่อข้อมูลจาก Google Sheets...</div>
+      </div>
+      <div class="actions">
+        <button id="btnRefresh" class="primary">🔄 รีเฟรช</button>
+        <button id="btnSettings">⚙️ ตั้งค่า</button>
+      </div>
+    </header>
+
+    <div id="errBanner" class="banner-err"></div>
+
+    <section class="grid-4">
+      <div class="card">
+        <div class="kpi-label">สถานะล่าสุด</div>
+        <div class="kpi-val" id="kpiStatus">-</div>
+        <div class="kpi-sub" id="kpiMode">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">อัตราความสำเร็จ (RENEW)</div>
+        <div class="kpi-val" id="kpiRate">-</div>
+        <div class="kpi-sub" id="kpiCount">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">รอบถัดไป (นับถอยหลัง)</div>
+        <div class="kpi-val" id="kpiCountdown">-</div>
+        <div class="kpi-sub" id="kpiNextAt">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">ค่าเฉลี่ย (Duration / OTP / Net)</div>
+        <div class="kpi-val" id="kpiAvgDur">-</div>
+        <div class="kpi-sub" id="kpiAvgSub">-</div>
+      </div>
+    </section>
+
+    <section class="telemetry-bar" id="telemetryBar">
+      <div class="tel-item"><span>🖥️ Uptime:</span><strong id="telUptime">-</strong></div>
+      <div class="tel-item"><span>⚙️ CPU:</span><strong id="telCpu">-</strong></div>
+      <div class="tel-item"><span>🧠 RAM:</span><strong id="telRam">-</strong></div>
+      <div class="tel-item"><span>💾 C: ว่าง:</span><strong id="telDiskC">-</strong></div>
+      <div class="tel-item"><span>💾 D: ว่าง:</span><strong id="telDiskD">-</strong></div>
+      <div class="tel-item"><span>📁 โฟลเดอร์:</span><strong id="telFolder">-</strong></div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card chart-card">
+        <h2>📈 แนวโน้ม Latency (Net ms / OTP วิ)</h2>
+        <div class="chart-box"><canvas id="latencyChart"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <h2>⏱️ ระยะเวลาต่ออายุต่อรอบ (วินาที)</h2>
+        <div class="chart-box"><canvas id="durationChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <h2>📜 ประวัติ Event ล่าสุด <span class="sub" id="rowCountLabel"></span></h2>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="ALL">ทั้งหมด</button>
+        <button class="filter-btn" data-filter="RENEW">RENEW</button>
+        <button class="filter-btn" data-filter="BOOT">BOOT</button>
+        <button class="filter-btn" data-filter="FAILED">FAILED</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>เวลา</th>
+              <th>ประเภท</th>
+              <th>สถานะ</th>
+              <th>รอบ</th>
+              <th>รวม (วิ)</th>
+              <th>OTP (วิ)</th>
+              <th>เน็ต (ms)</th>
+              <th>รอบถัดไป</th>
+              <th>หมายเหตุ / Error</th>
+            </tr>
+          </thead>
+          <tbody id="eventTbody">
+            <tr><td colspan="9" style="color:var(--muted)">ยังไม่มีข้อมูล</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="settingsModal" class="modal-bg">
+    <div class="modal">
+      <h3>⚙️ เชื่อมต่อ Google Sheets Webhook</h3>
+      <p>ข้อมูลจะถูกเก็บไว้เฉพาะในเบราว์เซอร์เครื่องนี้ (localStorage) เท่านั้น ไม่ถูกส่งขึ้น GitHub</p>
+      <div class="field">
+        <label for="inpUrl">Web App URL (https://script.google.com/macros/s/.../exec)</label>
+        <input id="inpUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div class="field">
+        <label for="inpSecret">Webhook Secret (wifi-secret-...)</label>
+        <input id="inpSecret" type="password" placeholder="wifi-secret-..." />
+      </div>
+      <div class="modal-actions">
+        <button id="btnCancelModal">ปิด</button>
+        <button id="btnSaveModal" class="primary">บันทึกและโหลดข้อมูล</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LS_URL = "wifi_dash_webhook_url";
+    const LS_SECRET = "wifi_dash_webhook_secret";
+    let allEvents = [];
+    let currentFilter = "ALL";
+    let nextRunDate = null;
+    let latencyChart = null;
+    let durationChart = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function escHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (m) => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]
+      ));
+    }
+
+    function parseDateSafe(val) {
+      if (!val) return null;
+      if (val instanceof Date) return isNaN(val) ? null : val;
+      const s = String(val).trim();
+      if (!s) return null;
+      const iso = s.includes("T") ? s : s.replace(" ", "T");
+      const d = new Date(iso);
+      return isNaN(d) ? null : d;
+    }
+
+    function fmtDateTime(val) {
+      const d = parseDateSafe(val);
+      if (!d) return String(val || "-");
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function fmtShortLabel(val) {
+      const d = parseDateSafe(val);
+      if (!d) return "-";
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function numOrNull(v) {
+      if (v === "" || v === null || v === undefined) return null;
+      const n = Number(v);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function showError(msg) {
+      const el = $("errBanner");
+      if (!msg) { el.style.display = "none"; el.textContent = ""; return; }
+      el.style.display = "block";
+      el.textContent = msg;
+    }
+
+    function openModal() {
+      $("inpUrl").value = localStorage.getItem(LS_URL) || "";
+      $("inpSecret").value = localStorage.getItem(LS_SECRET) || "";
+      $("settingsModal").classList.add("open");
+    }
+
+    function closeModal() {
+      $("settingsModal").classList.remove("open");
+    }
+
+    function updateCountdown() {
+      if (!nextRunDate) { $("kpiCountdown").textContent = "-"; return; }
+      const diffSec = Math.floor((nextRunDate.getTime() - Date.now()) / 1000);
+      if (diffSec <= 0) {
+        $("kpiCountdown").textContent = "ถึงรอบแล้ว";
+        return;
+      }
+      const h = Math.floor(diffSec / 3600);
+      const m = Math.floor((diffSec % 3600) / 60);
+      const s = diffSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      $("kpiCountdown").textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+
+    function renderTable() {
+      const rows = [...allEvents].reverse().filter((r) => {
+        if (currentFilter === "ALL") return true;
+        if (currentFilter === "FAILED") return String(r.status || "").includes("FAIL");
+        return String(r.event_type || "").toUpperCase() === currentFilter;
+      });
+      $("rowCountLabel").textContent = `แสดง ${rows.length} แถว`;
+      const tbody = $("eventTbody");
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="9" style="color:var(--muted)">ไม่พบข้อมูลตามตัวกรองนี้</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.slice(0, 60).map((r) => {
+        const st = String(r.status || "-");
+        const cls = st.includes("FAIL") || st === "OFFLINE" ? "err" : "ok";
+        const otpVal = numOrNull(r.otp_latency_sec);
+        const otpHtml = otpVal !== null && otpVal > 45
+          ? `<span style="color:var(--warn);font-weight:700">${otpVal.toFixed(1)} ⚠️</span>`
+          : (otpVal !== null ? otpVal.toFixed(1) : "-");
+        const netVal = numOrNull(r.net_latency_ms);
+        const durVal = numOrNull(r.duration_sec);
+        return `<tr>
+          <td>${escHtml(fmtDateTime(r.timestamp))}</td>
+          <td>${escHtml(r.event_type || "-")} <span style="color:var(--muted)">(${escHtml(r.mode || "-")})</span></td>
+          <td><span class="pill ${cls}">${escHtml(st)}</span></td>
+          <td>${escHtml(r.attempts || "-")}</td>
+          <td>${durVal !== null ? durVal.toFixed(1) : "-"}</td>
+          <td>${otpHtml}</td>
+          <td>${netVal !== null ? netVal.toFixed(0) : "-"}</td>
+          <td>${escHtml(fmtDateTime(r.next_run_at))}</td>
+          <td class="err-col">${escHtml(r.error || "")}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderCharts(renewRows) {
+      const recent = renewRows.slice(-25);
+      const labels = recent.map((r) => fmtShortLabel(r.timestamp));
+      const netData = recent.map((r) => numOrNull(r.net_latency_ms));
+      const otpData = recent.map((r) => numOrNull(r.otp_latency_sec));
+      const durData = recent.map((r) => numOrNull(r.duration_sec) || 0);
+      const durColors = recent.map((r) => {
+        if (String(r.status || "").includes("FAIL")) return "#ef4444";
+        const otp = numOrNull(r.otp_latency_sec);
+        return (otp !== null && otp > 45) ? "#f59e0b" : "#22c55e";
+      });
+
+      const gridColor = "rgba(142,162,198,0.12)";
+      const tickColor = "#8ea2c6";
+
+      if (latencyChart) latencyChart.destroy();
+      latencyChart = new Chart($("latencyChart"), {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            { label: "Net (ms)", data: netData, borderColor: "#38bdf8", backgroundColor: "rgba(56,189,248,.15)", tension: .3, yAxisID: "y" },
+            { label: "OTP (วิ)", data: otpData, borderColor: "#f59e0b", backgroundColor: "rgba(245,158,11,.15)", tension: .3, yAxisID: "y1" }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#e6eefc", boxWidth: 12 } } },
+          scales: {
+            x: { ticks: { color: tickColor, maxTicksLimit: 6 }, grid: { color: gridColor } },
+            y: { position: "left", ticks: { color: "#38bdf8" }, grid: { color: gridColor } },
+            y1: { position: "right", ticks: { color: "#f59e0b" }, grid: { drawOnChartArea: false } }
+          }
+        }
+      });
+
+      if (durationChart) durationChart.destroy();
+      durationChart = new Chart($("durationChart"), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{ label: "Duration (วิ)", data: durData, backgroundColor: durColors, borderRadius: 6 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: tickColor, maxTicksLimit: 6 }, grid: { display: false } },
+            y: { ticks: { color: tickColor }, grid: { color: gridColor } }
+          }
+        }
+      });
+    }
+
+    function renderDashboard(rows) {
+      allEvents = rows || [];
+      if (!allEvents.length) {
+        $("statusPill").textContent = "ยังไม่มีข้อมูล";
+        renderTable();
+        return;
+      }
+      const latest = allEvents[allEvents.length - 1];
+      const renewRows = allEvents.filter((r) => String(r.event_type || "").toUpperCase() === "RENEW");
+      const okRows = renewRows.filter((r) => String(r.status || "").startsWith("SUCCESS"));
+
+      const st = String(latest.status || "-");
+      const isOk = !st.includes("FAIL") && st !== "OFFLINE";
+      $("statusPill").className = `pill ${isOk ? "ok" : "err"}`;
+      $("statusPill").textContent = isOk ? "🟢 ONLINE" : "🚨 ALERT";
+
+      $("kpiStatus").textContent = st;
+      $("kpiStatus").style.color = isOk ? "var(--ok)" : "var(--err)";
+      $("kpiMode").textContent = `${latest.event_type || "-"} [${latest.mode || "-"}] • ${fmtDateTime(latest.timestamp)}`;
+
+      const rate = renewRows.length ? ((okRows.length / renewRows.length) * 100).toFixed(1) : "100.0";
+      $("kpiRate").textContent = `${rate}%`;
+      $("kpiCount").textContent = `ผ่าน ${okRows.length} / ${renewRows.length} รอบ (RENEW)`;
+
+      const nextHolder = [...allEvents].reverse().find((r) => r.next_run_at);
+      nextRunDate = nextHolder ? parseDateSafe(nextHolder.next_run_at) : null;
+      $("kpiNextAt").textContent = nextHolder ? `เป้าหมาย: ${fmtDateTime(nextHolder.next_run_at)}` : "-";
+      updateCountdown();
+
+      const avg = (arr) => arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length) : null;
+      const dAvg = avg(renewRows.map((r) => numOrNull(r.duration_sec)).filter((x) => x !== null));
+      const oAvg = avg(renewRows.map((r) => numOrNull(r.otp_latency_sec)).filter((x) => x !== null));
+      const nAvg = avg(allEvents.map((r) => numOrNull(r.net_latency_ms)).filter((x) => x !== null));
+      $("kpiAvgDur").textContent = dAvg !== null ? `${dAvg.toFixed(1)} วิ` : "-";
+      $("kpiAvgSub").textContent = `OTP ${oAvg !== null ? oAvg.toFixed(1) + " วิ" : "-"} | เน็ต ${nAvg !== null ? nAvg.toFixed(0) + " ms" : "-"}`;
+
+      const telRow = [...allEvents].reverse().find((r) => numOrNull(r.ram_pct) !== null) || latest;
+      $("telUptime").textContent = telRow.uptime_hr !== "" && telRow.uptime_hr !== undefined ? `${telRow.uptime_hr} ชม.` : "-";
+      $("telCpu").textContent = telRow.cpu_pct !== "" && telRow.cpu_pct !== undefined ? `${telRow.cpu_pct}%` : "-";
+      $("telRam").textContent = telRow.ram_pct !== "" && telRow.ram_pct !== undefined ? `${telRow.ram_pct}%` : "-";
+      $("telDiskC").textContent = telRow.disk_c_free_gb !== "" && telRow.disk_c_free_gb !== undefined ? `${telRow.disk_c_free_gb} GB` : "-";
+      $("telDiskD").textContent = telRow.disk_d_free_gb !== "" && telRow.disk_d_free_gb !== undefined ? `${telRow.disk_d_free_gb} GB` : "-";
+      $("telFolder").textContent = telRow.folder_mb !== "" && telRow.folder_mb !== undefined ? `${telRow.folder_mb} MB` : "-";
+
+      renderCharts(renewRows.length ? renewRows : allEvents);
+      renderTable();
+      $("lastUpdated").textContent = `อัปเดตล่าสุด: ${fmtDateTime(new Date())} (รีเฟรชอัตโนมัติทุก 60 วิ)`;
+    }
+
+    async function loadData() {
+      const url = (localStorage.getItem(LS_URL) || "").trim();
+      const secret = (localStorage.getItem(LS_SECRET) || "").trim();
+      if (!url || !secret) {
+        $("statusPill").textContent = "ยังไม่ได้ตั้งค่า";
+        openModal();
+        return;
+      }
+      showError("");
+      $("btnRefresh").disabled = true;
+      try {
+        const endpoint = `${url}?secret=${encodeURIComponent(secret)}&sheet=Events&limit=100`;
+        const resp = await fetch(endpoint, { method: "GET", redirect: "follow" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const json = await resp.json();
+        if (!json.ok) throw new Error(json.error || "API returned ok=false");
+        renderDashboard(json.rows || []);
+      } catch (err) {
+        showError(`โหลดข้อมูลไม่สำเร็จ: ${err.message} (ตรวจสอบ Web App URL และ Secret ในปุ่ม ⚙️ ตั้งค่า)`);
+        $("statusPill").className = "pill err";
+        $("statusPill").textContent = "เชื่อมต่อไม่ได้";
+      } finally {
+        $("btnRefresh").disabled = false;
+      }
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderTable();
+      });
+    });
+
+    $("btnRefresh").addEventListener("click", loadData);
+    $("btnSettings").addEventListener("click", openModal);
+    $("btnCancelModal").addEventListener("click", closeModal);
+    $("btnSaveModal").addEventListener("click", () => {
+      const u = $("inpUrl").value.trim();
+      const s = $("inpSecret").value.trim();
+      if (!u || !s) return;
+      localStorage.setItem(LS_URL, u);
+      localStorage.setItem(LS_SECRET, s);
+      closeModal();
+      loadData();
+    });
+
+    setInterval(updateCountdown, 1000);
+    setInterval(loadData, 60000);
+    loadData();
+  </script>
+</body>
+</html>
