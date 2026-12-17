@@ -6,45 +6,23 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Auto Wi-Fi" />
-  <title>Auto Wi-Fi Sentinel — V3.7 Power Studio</title>
+  <title>Auto Wi-Fi Sentinel — V3.8 Final (60/60)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #FFF8EC;
-      --dot: #E6D8C0;
-      --surface: #FFFFFF;
-      --surface-alt: #FFFDF8;
-      --ink: #1B1725;
-      --muted: #5C556B;
-      --row-hover: #FFF6E0;
-      --row-line: #EDE6D8;
-      --c-mint: #6EE7B7;
-      --c-orange: #FF8A5B;
-      --c-sky: #7DD3FC;
-      --c-yellow: #FDE047;
-      --c-lilac: #D8B4FE;
-      --c-coral: #FB7185;
+      --bg: #FFF8EC; --dot: #E6D8C0; --surface: #FFFFFF; --surface-alt: #FFFDF8;
+      --ink: #1B1725; --muted: #5C556B; --row-hover: #FFF6E0; --row-line: #EDE6D8;
+      --c-mint: #6EE7B7; --c-orange: #FF8A5B; --c-sky: #7DD3FC; --c-yellow: #FDE047; --c-lilac: #D8B4FE; --c-coral: #FB7185;
       --border: 3px solid var(--ink);
-      --radius-lg: 26px;
-      --radius-md: 18px;
-      --radius-sm: 14px;
+      --radius-lg: 26px; --radius-md: 18px; --radius-sm: 14px;
       --clay-in: inset 4px 4px 9px rgba(255,255,255,0.72), inset -4px -5px 9px rgba(27,23,37,0.12);
-      --brutal-lg: 6px 6px 0 var(--ink);
-      --brutal-md: 4px 4px 0 var(--ink);
-      --brutal-sm: 3px 3px 0 var(--ink);
+      --brutal-lg: 6px 6px 0 var(--ink); --brutal-md: 4px 4px 0 var(--ink); --brutal-sm: 3px 3px 0 var(--ink);
     }
-
-    body[data-theme="candy"] {
-      --bg: #FFF0F6; --dot: #F4C6D7;
-      --c-mint: #7BF1A8; --c-orange: #FF7597; --c-sky: #8ECAE6; --c-yellow: #FFE66D; --c-lilac: #C77DFF;
-    }
-    body[data-theme="matcha"] {
-      --bg: #F3FBE7; --dot: #CFE3B4;
-      --c-mint: #80ED99; --c-orange: #FF9F1C; --c-sky: #64DFDF; --c-yellow: #F4F15D; --c-lilac: #B8C0FF;
-    }
+    body[data-theme="candy"] { --bg: #FFF0F6; --dot: #F4C6D7; --c-mint: #7BF1A8; --c-orange: #FF7597; --c-sky: #8ECAE6; --c-yellow: #FFE66D; --c-lilac: #C77DFF; }
+    body[data-theme="matcha"] { --bg: #F3FBE7; --dot: #CFE3B4; --c-mint: #80ED99; --c-orange: #FF9F1C; --c-sky: #64DFDF; --c-yellow: #F4F15D; --c-lilac: #B8C0FF; }
     body[data-theme="midnight"] {
       --bg: #111524; --dot: #26304D; --surface: #1B2238; --surface-alt: #232C47;
       --ink: #070911; --muted: #A9B8DC; --row-hover: #273252; --row-line: #2C385A;
@@ -54,48 +32,31 @@
     }
     body[data-theme="midnight"] .clay-card { color: #F4F7FF; }
     body[data-theme="midnight"] .clay-card.hero-console,
-    body[data-theme="midnight"] .kpi-tile,
-    body[data-theme="midnight"] .clay-btn,
-    body[data-theme="midnight"] .pill,
-    body[data-theme="midnight"] .chip.active,
-    body[data-theme="midnight"] th,
-    body[data-theme="midnight"] .toast { color: #111524; }
+    body[data-theme="midnight"] .kpi-tile, body[data-theme="midnight"] .clay-btn,
+    body[data-theme="midnight"] .pill, body[data-theme="midnight"] .chip.active,
+    body[data-theme="midnight"] th, body[data-theme="midnight"] .toast { color: #111524; }
     body[data-theme="midnight"] .clay-btn:not(.primary):not(.mint):not(.sky):not(.yellow):not(.lilac):not(.coral),
     body[data-theme="midnight"] .chip:not(.active) { background: #232C47; color: #F4F7FF; }
-    body[data-theme="midnight"] .table-wrap,
-    body[data-theme="midnight"] .gauge-box,
-    body[data-theme="midnight"] .detail-item,
-    body[data-theme="midnight"] .insight-item,
-    body[data-theme="midnight"] .search-input,
-    body[data-theme="midnight"] .field input,
+    body[data-theme="midnight"] .table-wrap, body[data-theme="midnight"] .gauge-box,
+    body[data-theme="midnight"] .detail-item, body[data-theme="midnight"] .insight-item,
+    body[data-theme="midnight"] .search-input, body[data-theme="midnight"] .field input,
     body[data-theme="midnight"] .field select { background: #141A2D; color: #F4F7FF; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     body {
       font-family: "Anuphan", -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      background-image: radial-gradient(var(--dot) 1.8px, transparent 1.8px);
-      background-size: 22px 22px;
-      color: var(--ink);
-      padding: 16px;
-      padding-top: max(16px, env(safe-area-inset-top));
-      padding-bottom: max(36px, env(safe-area-inset-bottom));
-      line-height: 1.45;
-      transition: background-color 0.25s ease;
+      background-color: var(--bg); background-image: radial-gradient(var(--dot) 1.8px, transparent 1.8px);
+      background-size: 22px 22px; color: var(--ink);
+      padding: 16px; padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: max(36px, env(safe-area-inset-bottom));
+      line-height: 1.45; transition: background-color 0.25s ease;
     }
-
     .num { font-family: "Fredoka", "Anuphan", sans-serif; font-variant-numeric: tabular-nums; }
     .wrap { max-width: 1180px; margin: 0 auto; position: relative; }
 
-    .clay-card {
-      background: var(--surface); border: var(--border); border-radius: var(--radius-lg);
-      box-shadow: var(--clay-in), var(--brutal-lg); padding: 18px 20px; position: relative;
-    }
-
+    .clay-card { background: var(--surface); border: var(--border); border-radius: var(--radius-lg); box-shadow: var(--clay-in), var(--brutal-lg); padding: 18px 20px; position: relative; }
     .clay-btn {
-      font-family: "Anuphan", sans-serif; font-weight: 700; font-size: 0.82rem;
-      color: var(--ink); background: var(--surface); border: var(--border); border-radius: var(--radius-sm);
+      font-family: "Anuphan", sans-serif; font-weight: 700; font-size: 0.82rem; color: var(--ink); background: var(--surface);
+      border: var(--border); border-radius: var(--radius-sm);
       box-shadow: inset 3px 3px 6px rgba(255,255,255,0.65), inset -3px -3px 6px rgba(27,23,37,0.12), var(--brutal-md);
       padding: 8px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
       transition: transform 0.1s cubic-bezier(.2,.9,.3,1.4), box-shadow 0.1s ease; user-select: none;
@@ -129,18 +90,14 @@
     }
     .mascot-mood {
       position: absolute; bottom: -6px; right: -6px; width: 24px; height: 24px; border-radius: 50%;
-      background: #FFF; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 0.85rem;
-      box-shadow: 2px 2px 0 var(--ink);
+      background: #FFF; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 0.85rem; box-shadow: 2px 2px 0 var(--ink);
     }
     .mascot.mood-ok { background: var(--c-mint); }
     .mascot.mood-warn { background: var(--c-yellow); }
     .mascot.mood-err { background: var(--c-coral); }
     .mascot.mood-demo { background: var(--c-lilac); }
     .mascot.pop { animation: jelly 0.55s ease; }
-    @keyframes jelly {
-      0% { transform: scale(1); } 30% { transform: scale(1.22, 0.82); }
-      55% { transform: scale(0.88, 1.16); } 75% { transform: scale(1.06, 0.95); } 100% { transform: scale(1); }
-    }
+    @keyframes jelly { 0% { transform: scale(1); } 30% { transform: scale(1.22, 0.82); } 55% { transform: scale(0.88, 1.16); } 75% { transform: scale(1.06, 0.95); } 100% { transform: scale(1); } }
     .brand h1 { font-size: 1.3rem; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .brand-sub { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
@@ -151,19 +108,18 @@
     .view-pane { display: none; }
     .view-pane.active { display: block; }
 
-    /* #57 Draggable Bento Blocks */
     .bento-block { margin-bottom: 16px; position: relative; transition: transform 0.15s; }
     .bento-block.edit-layout { outline: 3px dashed var(--c-orange); outline-offset: 4px; border-radius: var(--radius-lg); cursor: grab; }
     .bento-block.drag-over { transform: scale(1.01); outline-color: var(--c-mint); }
-    .reorder-bar {
-      display: none; position: absolute; top: -14px; right: 16px; z-index: 15;
-      gap: 6px; align-items: center;
-    }
+    .reorder-bar { display: none; position: absolute; top: -14px; right: 16px; z-index: 15; gap: 6px; align-items: center; }
     .bento-block.edit-layout .reorder-bar { display: flex; }
+
+    /* #41 Web Remote Command Center */
+    .remote-deck { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .remote-status { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 10px; }
 
     .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
     @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
-
     .hero-console { background: var(--c-orange); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
     .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
     .hero-title { font-size: 0.9rem; font-weight: 700; }
@@ -191,11 +147,7 @@
     @media (max-width: 880px) { .ultra-row, .mid-row, .charts-grid, .studio-grid { grid-template-columns: 1fr; } }
 
     .badge-rack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .clay-badge {
-      padding: 7px 12px; border-radius: 16px; border: 2.5px solid var(--ink);
-      box-shadow: var(--clay-in), 3px 3px 0 var(--ink); font-size: 0.8rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; background: var(--c-yellow); color: #1B1725;
-    }
+    .clay-badge { padding: 7px 12px; border-radius: 16px; border: 2.5px solid var(--ink); box-shadow: var(--clay-in), 3px 3px 0 var(--ink); font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; background: var(--c-yellow); color: #1B1725; }
     .clay-badge.locked { background: var(--surface-alt); color: var(--muted); opacity: 0.55; filter: grayscale(0.8); }
 
     .speedo-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
@@ -205,51 +157,31 @@
 
     .heatmap-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin-top: 8px; }
     @media (max-width: 520px) { .heatmap-grid { grid-template-columns: repeat(6, 1fr); } }
-    .hm-cell {
-      aspect-ratio: 1 / 1; border-radius: 10px; border: 2px solid var(--ink);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 0.7rem; font-weight: 700; cursor: pointer; background: var(--bg); color: var(--muted);
-      box-shadow: 2px 2px 0 var(--ink);
-    }
+    .hm-cell { aspect-ratio: 1 / 1; border-radius: 10px; border: 2px solid var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; cursor: pointer; background: var(--bg); color: var(--muted); box-shadow: 2px 2px 0 var(--ink); }
     .hm-cell.lv1 { background: #BBF7D0; color: #1B1725; }
     .hm-cell.lv2 { background: var(--c-mint); color: #1B1725; }
     .hm-cell.lv-warn { background: var(--c-yellow); color: #1B1725; }
     .hm-cell.lv-err { background: var(--c-coral); color: #FFF; }
 
     .insight-list, .err-diag-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
-    .insight-item {
-      background: var(--bg); border: 2.5px solid var(--ink); border-radius: var(--radius-sm);
-      padding: 9px 12px; font-size: 0.83rem; font-weight: 600; box-shadow: 3px 3px 0 var(--ink);
-      display: flex; gap: 8px; align-items: flex-start;
-    }
+    .insight-item { background: var(--bg); border: 2.5px solid var(--ink); border-radius: var(--radius-sm); padding: 9px 12px; font-size: 0.83rem; font-weight: 600; box-shadow: 3px 3px 0 var(--ink); display: flex; gap: 8px; align-items: flex-start; }
 
     .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .sec-head h2 { font-size: 1.02rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .gauge-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
     @media (max-width: 920px) { .gauge-grid { grid-template-columns: repeat(2, 1fr); } }
-    .gauge-box {
-      background: var(--bg); border: 2.5px solid var(--ink); border-radius: var(--radius-sm);
-      padding: 10px 12px; box-shadow: 3px 3px 0 var(--ink);
-    }
+    .gauge-box { background: var(--bg); border: 2.5px solid var(--ink); border-radius: var(--radius-sm); padding: 10px 12px; box-shadow: 3px 3px 0 var(--ink); }
     .gauge-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
     .mini-bar { height: 10px; background: #FFF; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
     .mini-fill { height: 100%; background: var(--c-mint); transition: width 0.5s ease; }
 
     .chart-box { position: relative; height: 235px; width: 100%; }
     .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .chip {
-      font-family: "Anuphan", sans-serif; font-weight: 700; font-size: 0.76rem;
-      padding: 5px 10px; border-radius: 999px; border: 2.5px solid var(--ink);
-      background: var(--bg); color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
-    }
+    .chip { font-family: "Anuphan", sans-serif; font-weight: 700; font-size: 0.76rem; padding: 5px 10px; border-radius: 999px; border: 2.5px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
     .chip.active { background: var(--c-yellow); }
 
     .table-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .search-input {
-      font-family: "Anuphan", sans-serif; font-size: 0.85rem; font-weight: 600;
-      padding: 8px 14px; border-radius: var(--radius-sm); border: var(--border);
-      background: var(--bg); color: var(--ink); box-shadow: var(--brutal-sm); min-width: 210px; flex: 1; max-width: 320px;
-    }
+    .search-input { font-family: "Anuphan", sans-serif; font-size: 0.85rem; font-weight: 600; padding: 8px 14px; border-radius: var(--radius-sm); border: var(--border); background: var(--bg); color: var(--ink); box-shadow: var(--brutal-sm); min-width: 210px; flex: 1; max-width: 320px; }
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: var(--border); border-radius: var(--radius-md); background: var(--surface); }
     table { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 720px; }
     th, td { padding: 11px 12px; text-align: left; border-bottom: 2px solid var(--row-line); white-space: nowrap; }
@@ -259,32 +191,17 @@
     tbody tr:last-child td { border-bottom: none; }
     td.err-col { white-space: normal; max-width: 230px; color: #E11D48; font-weight: 600; }
 
-    .banner-err {
-      display: none; background: var(--c-coral); color: #FFF; border: var(--border);
-      border-radius: var(--radius-md); box-shadow: var(--brutal-md); padding: 12px 16px;
-      margin-bottom: 16px; font-weight: 700; font-size: 0.88rem;
-    }
+    .banner-err { display: none; background: var(--c-coral); color: #FFF; border: var(--border); border-radius: var(--radius-md); box-shadow: var(--brutal-md); padding: 12px 16px; margin-bottom: 16px; font-weight: 700; font-size: 0.88rem; }
 
-    /* Modals */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(17,21,36,0.62); backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(17,21,36,0.62); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
     .modal-bg.open { display: flex; }
-    .modal {
-      background: var(--surface); border: var(--border); border-radius: var(--radius-lg);
-      box-shadow: var(--clay-in), 8px 8px 0 var(--ink); padding: 22px; width: 100%; max-width: 520px;
-      max-height: 88vh; overflow-y: auto; animation: popIn 0.18s cubic-bezier(.2,1.3,.4,1);
-    }
+    .modal { background: var(--surface); border: var(--border); border-radius: var(--radius-lg); box-shadow: var(--clay-in), 8px 8px 0 var(--ink); padding: 22px; width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; animation: popIn 0.18s cubic-bezier(.2,1.3,.4,1); }
     @keyframes popIn { from { transform: scale(0.92) translateY(8px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
     .modal h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
     .modal p { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
-    .field input, .field select {
-      width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: var(--border);
-      background: var(--bg); color: var(--ink); font-family: "Anuphan", sans-serif; font-size: 0.86rem; font-weight: 600;
-    }
+    .field input, .field select { width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: var(--border); background: var(--bg); color: var(--ink); font-family: "Anuphan", sans-serif; font-size: 0.86rem; font-weight: 600; }
     .color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .color-grid input[type="color"] { height: 42px; padding: 4px; cursor: pointer; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
@@ -294,23 +211,14 @@
     .detail-item strong { font-size: 0.9rem; word-break: break-word; }
 
     .cmd-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .cmd-row {
-      display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;
-      border-radius: 12px; border: 2.5px solid var(--ink); background: var(--bg);
-      cursor: pointer; font-weight: 700; font-size: 0.85rem; box-shadow: 3px 3px 0 var(--ink);
-    }
+    .cmd-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 12px; border: 2.5px solid var(--ink); background: var(--bg); cursor: pointer; font-weight: 700; font-size: 0.85rem; box-shadow: 3px 3px 0 var(--ink); }
     .cmd-row:hover { background: var(--c-yellow); color: #1B1725; }
     .kbd { font-family: "Fredoka", monospace; font-size: 0.75rem; padding: 2px 7px; border-radius: 6px; border: 2px solid var(--ink); background: #FFF; color: #1B1725; }
-
     .sla-big { font-size: 2.5rem; font-weight: 700; line-height: 1.1; margin: 6px 0; }
     .qr-box { text-align: center; padding: 12px; background: #FFF; border: var(--border); border-radius: var(--radius-md); margin-top: 10px; }
     .qr-box img { max-width: 210px; border-radius: 8px; }
-
     .toast-stack { position: fixed; bottom: 20px; right: 20px; z-index: 80; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
-    .toast {
-      background: var(--c-yellow); color: #1B1725; border: var(--border); border-radius: var(--radius-sm);
-      box-shadow: var(--clay-in), var(--brutal-md); padding: 10px 14px; font-size: 0.84rem; font-weight: 700; animation: popIn 0.2s ease;
-    }
+    .toast { background: var(--c-yellow); color: #1B1725; border: var(--border); border-radius: var(--radius-sm); box-shadow: var(--clay-in), var(--brutal-md); padding: 10px 14px; font-size: 0.84rem; font-weight: 700; animation: popIn 0.2s ease; }
     .confetti-dot { position: fixed; width: 11px; height: 11px; border: 2px solid var(--ink); border-radius: 4px; pointer-events: none; z-index: 90; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -328,16 +236,16 @@
         </div>
         <div>
           <h1>Auto Wi-Fi Sentinel <span id="statusPill" class="pill">กำลังโหลด...</span></h1>
-          <div class="brand-sub" id="lastUpdated">V3.7 Power Studio • กด Ctrl+K เปิดคีย์ลัด</div>
+          <div class="brand-sub" id="lastUpdated">V3.8 Final (60/60) • กด Ctrl+K เปิดคีย์ลัด</div>
         </div>
       </div>
       <div class="toolbar">
         <button id="btnCmd" class="clay-btn">⌘ คำสั่ง</button>
         <button id="btnTheme" class="clay-btn lilac">🎨 ธีมสี</button>
-        <button id="btnStudio" class="clay-btn sky" title="แต่งสีธีมส่วนตัว (#49)">🖌️ แต่งสี</button>
+        <button id="btnStudio" class="clay-btn sky">🖌️ แต่งสี</button>
         <button id="btnSound" class="clay-btn yellow">🔊 Clay Pop</button>
-        <button id="btnSnap" class="clay-btn primary" title="บันทึกการ์ดสรุปเป็น PNG (#60)">📸 PNG</button>
-        <button id="btnLayout" class="clay-btn" title="จัดเรียงการ์ด Bento (#57)">🧩 เรียงการ์ด</button>
+        <button id="btnSnap" class="clay-btn primary">📸 PNG</button>
+        <button id="btnLayout" class="clay-btn">🧩 เรียงการ์ด</button>
         <button id="btnDemo" class="clay-btn">🎮 จำลอง</button>
         <button id="btnRefresh" class="clay-btn mint">🔄 รีเฟรช</button>
         <button id="btnSettings" class="clay-btn">⚙️</button>
@@ -346,7 +254,6 @@
 
     <div id="errBanner" class="banner-err"></div>
 
-    <!-- Main View Switcher -->
     <div class="main-tabs">
       <div class="tab-group">
         <button class="clay-btn tab-btn active" data-tab="live">📡 Live Console</button>
@@ -354,20 +261,39 @@
         <button class="clay-btn tab-btn" data-tab="studio">🧪 SLA &amp; Error Lab</button>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <button id="btnBrowserNotif" class="chip" title="เปิดแจ้งเตือนเบราว์เซอร์ (#54)">🔔 แจ้งเตือนเว็บ: ปิด</button>
+        <button id="btnBrowserNotif" class="chip">🔔 แจ้งเตือนเว็บ: ปิด</button>
         <span id="streakPill" class="pill ok">🔥 Streak: - รอบติด</span>
       </div>
     </div>
 
-    <!-- ==================== TAB 1: LIVE CONSOLE (Draggable Bento #57) ==================== -->
+    <!-- ==================== TAB 1: LIVE CONSOLE ==================== -->
     <div id="pane-live" class="view-pane active">
       <div id="bentoContainer">
-        <!-- Block 1: Hero -->
-        <div class="bento-block" data-block="hero">
+        <!-- Block 0: #41 Web Remote Command Center -->
+        <div class="bento-block" data-block="remote">
           <div class="reorder-bar">
             <button class="chip move-up">⬆️</button>
             <button class="chip move-down">⬇️</button>
           </div>
+          <section class="clay-card">
+            <div class="sec-head">
+              <h2>🎮 Web Remote Command Center (#41)</h2>
+              <span class="pill ok">TTL 2 นาที • ล็อก Secret</span>
+            </div>
+            <div class="remote-deck">
+              <button class="clay-btn primary" data-wcmd="cmd_renew" data-confirm="ยืนยันสั่งต่ออายุ Wi-Fi ทันทีบนเครื่อง PC?">🔄 ต่ออายุทันที</button>
+              <button class="clay-btn mint" data-wcmd="cmd_check">🩺 Dry Check</button>
+              <button class="clay-btn sky" data-wcmd="cmd_screen">📸 แคปหน้าจอเข้า TG</button>
+              <button class="clay-btn yellow" data-wcmd="cmd_pause" data-confirm="ยืนยันพักระบบต่ออายุอัตโนมัติชั่วคราว?">⏸️ พักระบบ</button>
+              <button class="clay-btn lilac" data-wcmd="cmd_resume">▶️ เปิดระบบ</button>
+            </div>
+            <div id="remoteStatus" class="remote-status">พร้อมสั่งงาน PC หน้างานจากหน้าเว็บ (Bot จะดึงคำสั่งและรายงานผลใน Telegram ภายใน ~15 วินาที)</div>
+          </section>
+        </div>
+
+        <!-- Block 1: Hero -->
+        <div class="bento-block" data-block="hero">
+          <div class="reorder-bar"><button class="chip move-up">⬆️</button><button class="chip move-down">⬇️</button></div>
           <section class="hero-grid">
             <div class="clay-card hero-console">
               <div class="hero-top">
@@ -378,40 +304,17 @@
                 <span id="autoRefreshPill" class="pill ok" style="cursor:pointer">⏱️ ออโต้ 60 วิ</span>
               </div>
               <div class="timeline-box">
-                <div class="timeline-labels">
-                  <span id="tlStart">ล่าสุด: -</span>
-                  <span>โซนสุ่ม 10–14 ชม.</span>
-                  <span id="tlEnd">เป้าหมาย: -</span>
-                </div>
-                <div class="timeline-track">
-                  <div class="timeline-window"></div>
-                  <div id="cycleBar" class="timeline-fill"></div>
-                  <div id="tlTargetPin" class="timeline-target"></div>
-                </div>
+                <div class="timeline-labels"><span id="tlStart">ล่าสุด: -</span><span>โซนสุ่ม 10–14 ชม.</span><span id="tlEnd">เป้าหมาย: -</span></div>
+                <div class="timeline-track"><div class="timeline-window"></div><div id="cycleBar" class="timeline-fill"></div><div id="tlTargetPin" class="timeline-target"></div></div>
               </div>
             </div>
-
             <div class="kpi-stack">
-              <div class="clay-card kpi-tile mint">
-                <div class="kpi-label">อัตราความสำเร็จ</div>
-                <div class="kpi-val num" id="kpiRate">-</div>
-                <div class="kpi-sub" id="kpiCount">รอข้อมูล RENEW</div>
-              </div>
-              <div class="clay-card kpi-tile sky">
-                <div class="kpi-label">ความเร็วเฉลี่ย / รอบ</div>
-                <div class="kpi-val num" id="kpiAvgDur">-</div>
-                <div class="kpi-sub" id="kpiAvgOtp">OTP เฉลี่ย: -</div>
-              </div>
+              <div class="clay-card kpi-tile mint"><div class="kpi-label">อัตราความสำเร็จ</div><div class="kpi-val num" id="kpiRate">-</div><div class="kpi-sub" id="kpiCount">รอข้อมูล RENEW</div></div>
+              <div class="clay-card kpi-tile sky"><div class="kpi-label">ความเร็วเฉลี่ย / รอบ</div><div class="kpi-val num" id="kpiAvgDur">-</div><div class="kpi-sub" id="kpiAvgOtp">OTP เฉลี่ย: -</div></div>
               <div class="clay-card kpi-tile yellow wide">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-                  <div>
-                    <div class="kpi-label">สถานะล่าสุด</div>
-                    <div class="kpi-val num" id="kpiStatus">-</div>
-                  </div>
-                  <div style="text-align:right">
-                    <div class="kpi-label">Net Latency ล่าสุด</div>
-                    <div class="kpi-val num" id="kpiNetNow">-</div>
-                  </div>
+                  <div><div class="kpi-label">สถานะล่าสุด</div><div class="kpi-val num" id="kpiStatus">-</div></div>
+                  <div style="text-align:right"><div class="kpi-label">Net Latency ล่าสุด</div><div class="kpi-val num" id="kpiNetNow">-</div></div>
                 </div>
                 <div class="kpi-sub" id="kpiMode">-</div>
               </div>
@@ -421,33 +324,21 @@
 
         <!-- Block 2: Badges & Speedometer -->
         <div class="bento-block" data-block="ultra">
-          <div class="reorder-bar">
-            <button class="chip move-up">⬆️</button>
-            <button class="chip move-down">⬇️</button>
-          </div>
+          <div class="reorder-bar"><button class="chip move-up">⬆️</button><button class="chip move-down">⬇️</button></div>
           <section class="ultra-row">
             <div class="clay-card">
-              <div class="sec-head">
-                <h2>🏆 สถิติต่อเนื่อง &amp; เหรียญตราดินปั้น</h2>
-                <span class="pill warn" id="bestStreakPill">สถิติสูงสุด: 0 รอบ</span>
-              </div>
+              <div class="sec-head"><h2>🏆 สถิติต่อเนื่อง &amp; เหรียญตราดินปั้น</h2><span class="pill warn" id="bestStreakPill">สถิติสูงสุด: 0 รอบ</span></div>
               <div id="badgeRack" class="badge-rack"></div>
             </div>
             <div class="clay-card">
-              <div class="sec-head">
-                <h2>🧭 เกจความเร็วเน็ต (3D Clay Gauge)</h2>
-                <span class="pill ok" id="speedoZone">รอข้อมูล</span>
-              </div>
+              <div class="sec-head"><h2>🧭 เกจความเร็วเน็ต (3D Clay Gauge)</h2><span class="pill ok" id="speedoZone">รอข้อมูล</span></div>
               <div id="speedoBox" class="speedo-wrap">
                 <svg class="speedo-svg" viewBox="0 0 220 126">
                   <path d="M 22 108 A 88 88 0 0 1 82 24" fill="none" stroke="#6EE7B7" stroke-width="18" stroke-linecap="round"/>
                   <path d="M 88 23 A 88 88 0 0 1 148 29" fill="none" stroke="#FDE047" stroke-width="18" stroke-linecap="round"/>
                   <path d="M 154 33 A 88 88 0 0 1 198 108" fill="none" stroke="#FB7185" stroke-width="18" stroke-linecap="round"/>
                   <path d="M 22 108 A 88 88 0 0 1 198 108" fill="none" stroke="#1B1725" stroke-width="3" stroke-dasharray="3 6"/>
-                  <g id="speedoNeedle" class="speedo-needle" style="transform:rotate(-90deg)">
-                    <polygon points="106,108 114,108 111,28 109,28" fill="#1B1725"/>
-                    <circle cx="110" cy="108" r="11" fill="#FF8A5B" stroke="#1B1725" stroke-width="3"/>
-                  </g>
+                  <g id="speedoNeedle" class="speedo-needle" style="transform:rotate(-90deg)"><polygon points="106,108 114,108 111,28 109,28" fill="#1B1725"/><circle cx="110" cy="108" r="11" fill="#FF8A5B" stroke="#1B1725" stroke-width="3"/></g>
                 </svg>
                 <div class="speedo-readout num" id="speedoVal">-- ms</div>
               </div>
@@ -457,39 +348,18 @@
 
         <!-- Block 3: Heatmap & Insights -->
         <div class="bento-block" data-block="mid">
-          <div class="reorder-bar">
-            <button class="chip move-up">⬆️</button>
-            <button class="chip move-down">⬇️</button>
-          </div>
+          <div class="reorder-bar"><button class="chip move-up">⬆️</button><button class="chip move-down">⬇️</button></div>
           <section class="mid-row">
-            <div class="clay-card">
-              <div class="sec-head">
-                <h2>🗓️ 24h Activity Heatmap</h2>
-                <span style="font-size:0.75rem;color:var(--muted)">แตะช่องเพื่อดูจำนวนรอบ</span>
-              </div>
-              <div id="heatmapGrid" class="heatmap-grid"></div>
-            </div>
-            <div class="clay-card">
-              <div class="sec-head">
-                <h2>🧠 Smart Anomaly Insights</h2>
-                <span class="pill">วิเคราะห์อัตโนมัติ</span>
-              </div>
-              <div id="insightList" class="insight-list"></div>
-            </div>
+            <div class="clay-card"><div class="sec-head"><h2>🗓️ 24h Activity Heatmap</h2><span style="font-size:0.75rem;color:var(--muted)">แตะช่องเพื่อดูจำนวนรอบ</span></div><div id="heatmapGrid" class="heatmap-grid"></div></div>
+            <div class="clay-card"><div class="sec-head"><h2>🧠 Smart Anomaly Insights</h2><span class="pill">วิเคราะห์อัตโนมัติ</span></div><div id="insightList" class="insight-list"></div></div>
           </section>
         </div>
 
         <!-- Block 4: Telemetry -->
         <div class="bento-block" data-block="telemetry">
-          <div class="reorder-bar">
-            <button class="chip move-up">⬆️</button>
-            <button class="chip move-down">⬇️</button>
-          </div>
+          <div class="reorder-bar"><button class="chip move-up">⬆️</button><button class="chip move-down">⬇️</button></div>
           <section class="clay-card">
-            <div class="sec-head">
-              <h2>🖥️ สุขภาพเครื่อง PC หน้างาน</h2>
-              <span class="pill" id="telUptimePill">Uptime: -</span>
-            </div>
+            <div class="sec-head"><h2>🖥️ สุขภาพเครื่อง PC หน้างาน</h2><span class="pill" id="telUptimePill">Uptime: -</span></div>
             <div class="gauge-grid">
               <div class="gauge-box"><div class="gauge-top"><span>CPU</span><span class="num" id="telCpu">-</span></div><div class="mini-bar"><div id="barCpu" class="mini-fill" style="width:0%"></div></div></div>
               <div class="gauge-box"><div class="gauge-top"><span>RAM</span><span class="num" id="telRam">-</span></div><div class="mini-bar"><div id="barRam" class="mini-fill" style="width:0%"></div></div></div>
@@ -502,63 +372,35 @@
 
         <!-- Block 5: Charts -->
         <div class="bento-block" data-block="charts">
-          <div class="reorder-bar">
-            <button class="chip move-up">⬆️</button>
-            <button class="chip move-down">⬇️</button>
-          </div>
+          <div class="reorder-bar"><button class="chip move-up">⬆️</button><button class="chip move-down">⬇️</button></div>
           <section class="charts-grid">
             <div class="clay-card">
-              <div class="sec-head">
-                <h2>📈 แนวโน้ม Latency (เน็ต ms / OTP วิ)</h2>
-                <div class="chip-group" id="rangeChips">
-                  <button class="chip" data-range="10">10 รอบ</button>
-                  <button class="chip active" data-range="25">25 รอบ</button>
-                  <button class="chip" data-range="50">50 รอบ</button>
-                </div>
-              </div>
+              <div class="sec-head"><h2>📈 แนวโน้ม Latency (เน็ต ms / OTP วิ)</h2><div class="chip-group" id="rangeChips"><button class="chip" data-range="10">10 รอบ</button><button class="chip active" data-range="25">25 รอบ</button><button class="chip" data-range="50">50 รอบ</button></div></div>
               <div class="chart-box"><canvas id="latencyChart"></canvas></div>
             </div>
             <div class="clay-card">
-              <div class="sec-head">
-                <h2>⏱️ ระยะเวลาต่ออายุต่อรอบ</h2>
-                <button id="btnChartType" class="chip active">📊 แท่ง / เส้น</button>
-              </div>
+              <div class="sec-head"><h2>⏱️ ระยะเวลาต่ออายุต่อรอบ</h2><button id="btnChartType" class="chip active">📊 แท่ง / เส้น</button></div>
               <div class="chart-box"><canvas id="durationChart"></canvas></div>
             </div>
           </section>
         </div>
 
-        <!-- Block 6: Event Table -->
+        <!-- Block 6: Table -->
         <div class="bento-block" data-block="table">
-          <div class="reorder-bar">
-            <button class="chip move-up">⬆️</button>
-            <button class="chip move-down">⬇️</button>
-          </div>
+          <div class="reorder-bar"><button class="chip move-up">⬆️</button><button class="chip move-down">⬇️</button></div>
           <section class="clay-card">
             <div class="sec-head">
               <h2>📜 ประวัติ Event ทั้งหมด <span class="pill" id="rowCountLabel">0 แถว</span></h2>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button id="btnCompare" class="clay-btn lilac">⚖️ เทียบ 2 รอบ</button>
-                <button id="btnExportCsv" class="clay-btn yellow">📥 ส่งออก CSV</button>
-              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="btnCompare" class="clay-btn lilac">⚖️ เทียบ 2 รอบ</button><button id="btnExportCsv" class="clay-btn yellow">📥 ส่งออก CSV</button></div>
             </div>
             <div class="table-controls">
-              <div class="chip-group" id="filterChips">
-                <button class="chip active" data-filter="ALL">ทั้งหมด</button>
-                <button class="chip" data-filter="RENEW">RENEW</button>
-                <button class="chip" data-filter="BOOT">BOOT</button>
-                <button class="chip" data-filter="FAILED">FAILED</button>
-              </div>
+              <div class="chip-group" id="filterChips"><button class="chip active" data-filter="ALL">ทั้งหมด</button><button class="chip" data-filter="RENEW">RENEW</button><button class="chip" data-filter="BOOT">BOOT</button><button class="chip" data-filter="FAILED">FAILED</button></div>
               <input id="searchBox" class="search-input" type="search" placeholder="🔍 ค้นหา (กด / เพื่อโฟกัส)..." />
             </div>
             <div class="table-wrap">
               <table>
-                <thead>
-                  <tr><th>เวลา</th><th>ประเภท</th><th>สถานะ</th><th>รอบ</th><th>รวม (วิ)</th><th>OTP (วิ)</th><th>เน็ต (ms)</th><th>รอบถัดไป</th><th>หมายเหตุ / Error</th></tr>
-                </thead>
-                <tbody id="eventTbody">
-                  <tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">กำลังรอข้อมูล...</td></tr>
-                </tbody>
+                <thead><tr><th>เวลา</th><th>ประเภท</th><th>สถานะ</th><th>รอบ</th><th>รวม (วิ)</th><th>OTP (วิ)</th><th>เน็ต (ms)</th><th>รอบถัดไป</th><th>หมายเหตุ / Error</th></tr></thead>
+                <tbody id="eventTbody"><tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">กำลังรอข้อมูล...</td></tr></tbody>
               </table>
             </div>
           </section>
@@ -569,85 +411,57 @@
     <!-- ==================== TAB 2: DAILY SUMMARY ==================== -->
     <div id="pane-daily" class="view-pane">
       <section class="clay-card" style="margin-bottom:16px">
-        <div class="sec-head">
-          <h2>📊 กราฟสรุปรายวัน / รายสัปดาห์</h2>
-          <span class="pill" id="dailyCountPill">0 แถว</span>
-        </div>
+        <div class="sec-head"><h2>📊 กราฟสรุปรายวัน / รายสัปดาห์</h2><span class="pill" id="dailyCountPill">0 แถว</span></div>
         <div class="chart-box" style="height:260px"><canvas id="dailyChart"></canvas></div>
       </section>
       <section class="clay-card">
         <div class="sec-head"><h2>📅 ตารางสรุปสุขภาพรายวัน</h2></div>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr><th>วันที่</th><th>ช่วง</th><th>ทั้งหมด</th><th>ผ่าน</th><th>พลาด</th><th>% สำเร็จ</th><th>เฉลี่ยรวม (วิ)</th><th>OTP เฉลี่ย</th><th>เน็ตเฉลี่ย (ms)</th><th>หมายเหตุ</th></tr>
-            </thead>
+            <thead><tr><th>วันที่</th><th>ช่วง</th><th>ทั้งหมด</th><th>ผ่าน</th><th>พลาด</th><th>% สำเร็จ</th><th>เฉลี่ยรวม (วิ)</th><th>OTP เฉลี่ย</th><th>เน็ตเฉลี่ย (ms)</th><th>หมายเหตุ</th></tr></thead>
             <tbody id="dailyTbody"><tr><td colspan="10" style="color:var(--muted);text-align:center;padding:24px">ยังไม่มีข้อมูล</td></tr></tbody>
           </table>
         </div>
       </section>
     </div>
 
-    <!-- ==================== TAB 3: SLA & ERROR LAB (#55 + #56) ==================== -->
+    <!-- ==================== TAB 3: SLA & ERROR LAB ==================== -->
     <div id="pane-studio" class="view-pane">
       <section class="studio-grid">
         <div class="clay-card">
           <div class="sec-head">
-            <h2>🏛️ Enterprise SLA Calculator (#55)</h2>
-            <div class="chip-group" id="slaChips">
-              <button class="chip active" data-days="7">7 วัน</button>
-              <button class="chip" data-days="30">30 วัน</button>
-              <button class="chip" data-days="90">90 วัน</button>
-            </div>
+            <h2>🏛️ Enterprise SLA Calculator</h2>
+            <div class="chip-group" id="slaChips"><button class="chip active" data-days="7">7 วัน</button><button class="chip" data-days="30">30 วัน</button><button class="chip" data-days="90">90 วัน</button></div>
           </div>
           <div class="sla-big num" id="slaPct">100.00%</div>
           <div style="margin-bottom:12px"><span id="slaTierPill" class="pill ok">🏆 Tier: Platinum</span></div>
           <div id="slaGrid" class="detail-grid"></div>
         </div>
-
         <div class="clay-card">
-          <div class="sec-head">
-            <h2>🩺 Error Diagnostic Lab (#56)</h2>
-            <span id="errTotalPill" class="pill ok">0 Error</span>
-          </div>
-          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px">จัดกลุ่มสาเหตุความล้มเหลวอัตโนมัติเพื่อหาคอขวดหลักของระบบ</p>
+          <div class="sec-head"><h2>🩺 Error Diagnostic Lab</h2><span id="errTotalPill" class="pill ok">0 Error</span></div>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px">จัดกลุ่มสาเหตุความล้มเหลวอัตโนมัติ</p>
           <div id="errDiagList" class="err-diag-list"></div>
         </div>
       </section>
     </div>
   </div>
 
-  <!-- Settings + #51 Share Config QR Modal -->
+  <!-- Settings Modal -->
   <div id="settingsModal" class="modal-bg">
     <div class="modal">
-      <h3>⚙️ เชื่อมต่อ Google Sheets &amp; แชร์ QR (#51)</h3>
+      <h3>⚙️ เชื่อมต่อ Google Sheets &amp; แชร์ QR</h3>
       <p>ข้อมูลเก็บไว้เฉพาะในเบราว์เซอร์เครื่องนี้ (localStorage) ไม่ถูกอัปโหลดขึ้น GitHub</p>
-      <div class="field">
-        <label for="inpUrl">Web App URL (ลงท้ายด้วย /exec)</label>
-        <input id="inpUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
-      </div>
-      <div class="field">
-        <label for="inpSecret">Webhook Secret (wifi-secret-...)</label>
-        <input id="inpSecret" type="password" placeholder="wifi-secret-..." />
-      </div>
-      <div id="qrWrap" style="display:none">
-        <div class="qr-box">
-          <img id="qrImg" alt="Config QR Code" />
-          <p style="margin:8px 0 0;font-size:0.76rem;color:#BE123C;font-weight:700">⚠️ QR นี้มี Secret เชื่อมต่อของคุณ ใช้สแกนเฉพาะเครื่องส่วนตัวเท่านั้น</p>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button id="btnGenQr" class="clay-btn lilac">📱 สร้าง QR แชร์เครื่องอื่น</button>
-        <button id="btnCancelModal" class="clay-btn">ปิด</button>
-        <button id="btnSaveModal" class="clay-btn primary">บันทึก</button>
-      </div>
+      <div class="field"><label for="inpUrl">Web App URL (ลงท้ายด้วย /exec)</label><input id="inpUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+      <div class="field"><label for="inpSecret">Webhook Secret (wifi-secret-...)</label><input id="inpSecret" type="password" placeholder="wifi-secret-..." /></div>
+      <div id="qrWrap" style="display:none"><div class="qr-box"><img id="qrImg" alt="Config QR Code" /><p style="margin:8px 0 0;font-size:0.76rem;color:#BE123C;font-weight:700">⚠️ ใช้สแกนเฉพาะเครื่องส่วนตัวเท่านั้น</p></div></div>
+      <div class="modal-actions"><button id="btnGenQr" class="clay-btn lilac">📱 สร้าง QR</button><button id="btnCancelModal" class="clay-btn">ปิด</button><button id="btnSaveModal" class="clay-btn primary">บันทึก</button></div>
     </div>
   </div>
 
-  <!-- #49 Custom Theme Studio Modal -->
+  <!-- Custom Theme Studio Modal -->
   <div id="studioModal" class="modal-bg">
     <div class="modal">
-      <h3>🖌️ Custom Theme Studio (#49)</h3>
+      <h3>🖌️ Custom Theme Studio</h3>
       <p>ปรับโทนสีส่วนตัวได้ตามใจชอบ บันทึกเก็บไว้ในเบราว์เซอร์ทันที</p>
       <div class="color-grid">
         <div class="field"><label>พื้นหลัง (BG)</label><input id="colBg" type="color" value="#FFF8EC" /></div>
@@ -655,48 +469,33 @@
         <div class="field"><label>สีสำเร็จ (Mint)</label><input id="colMint" type="color" value="#6EE7B7" /></div>
         <div class="field"><label>สีไฮไลต์ (Yellow)</label><input id="colYellow" type="color" value="#FDE047" /></div>
       </div>
-      <div class="modal-actions">
-        <button id="btnResetCustomTheme" class="clay-btn coral">รีเซ็ตค่าเริ่มต้น</button>
-        <button id="btnCloseStudio" class="clay-btn">ปิด</button>
-        <button id="btnSaveCustomTheme" class="clay-btn mint">บันทึกธีมส่วนตัว</button>
-      </div>
+      <div class="modal-actions"><button id="btnResetCustomTheme" class="clay-btn coral">รีเซ็ต</button><button id="btnCloseStudio" class="clay-btn">ปิด</button><button id="btnSaveCustomTheme" class="clay-btn mint">บันทึกธีม</button></div>
     </div>
   </div>
 
-  <!-- #48 Compare Two Runs Modal -->
+  <!-- Compare Modal -->
   <div id="compareModal" class="modal-bg">
     <div class="modal">
-      <h3>⚖️ เปรียบเทียบ 2 รอบการทำงาน (#48)</h3>
-      <p>เลือก 2 รอบที่ต้องการเทียบผล Duration, OTP, Net Latency และสุขภาพ PC</p>
-      <div class="detail-grid" style="margin-bottom:12px">
-        <div class="field"><label>รอบ A</label><select id="selRunA"></select></div>
-        <div class="field"><label>รอบ B</label><select id="selRunB"></select></div>
-      </div>
+      <h3>⚖️ เปรียบเทียบ 2 รอบการทำงาน</h3>
+      <div class="detail-grid" style="margin-bottom:12px"><div class="field"><label>รอบ A</label><select id="selRunA"></select></div><div class="field"><label>รอบ B</label><select id="selRunB"></select></div></div>
       <div id="compareResult" class="detail-grid"></div>
-      <div class="modal-actions">
-        <button id="btnCloseCompare" class="clay-btn primary">ปิดหน้าต่าง</button>
-      </div>
+      <div class="modal-actions"><button id="btnCloseCompare" class="clay-btn primary">ปิดหน้าต่าง</button></div>
     </div>
   </div>
 
-  <!-- Event Detail Modal -->
+  <!-- Detail Modal -->
   <div id="detailModal" class="modal-bg">
     <div class="modal">
-      <h3 id="detailTitle">🔎 รายละเอียด Event</h3>
-      <p id="detailSub">-</p>
+      <h3 id="detailTitle">🔎 รายละเอียด Event</h3><p id="detailSub">-</p>
       <div id="detailGrid" class="detail-grid"></div>
-      <div class="modal-actions">
-        <button id="btnCopyDetail" class="clay-btn yellow">📋 คัดลอกสรุป</button>
-        <button id="btnCloseDetail" class="clay-btn primary">ปิดหน้าต่าง</button>
-      </div>
+      <div class="modal-actions"><button id="btnCopyDetail" class="clay-btn yellow">📋 คัดลอกสรุป</button><button id="btnCloseDetail" class="clay-btn primary">ปิดหน้าต่าง</button></div>
     </div>
   </div>
 
-  <!-- Command Palette Modal -->
+  <!-- Command Palette -->
   <div id="cmdModal" class="modal-bg">
     <div class="modal">
       <h3>⌘ Command Palette &amp; คีย์ลัด</h3>
-      <p>เลือกคำสั่งด่วน หรือกดปุ่มคีย์บอร์ดตามป้ายด้านขวา</p>
       <div class="cmd-list" id="cmdList"></div>
       <div class="modal-actions"><button id="btnCloseCmd" class="clay-btn">ปิด (Esc)</button></div>
     </div>
@@ -705,23 +504,14 @@
   <div id="toastStack" class="toast-stack"></div>
 
   <script>
-    const LS_URL = "wifi_dash_webhook_url";
-    const LS_SECRET = "wifi_dash_webhook_secret";
-    const LS_THEME = "wifi_dash_theme";
-    const LS_CUSTOM = "wifi_dash_custom_theme";
-    const LS_SOUND_PACK = "wifi_dash_sound_pack";
-    const LS_LAYOUT = "wifi_dash_layout_order";
-    const LS_CACHE = "wifi_dash_offline_cache";
-
-    const THEMES = ["", "candy", "matcha", "midnight"];
-    const THEME_NAMES = ["☀️ Sunny Pop", "🍬 Candy Sky", "🍋 Matcha Citrus", "🌙 Midnight Pop"];
-    const SOUND_PACKS = ["clay", "arcade", "mech", "off"];
-    const SOUND_LABELS = ["🔊 Clay Pop", "👾 8-Bit", "⌨️ Mech", "🔇 ปิดเสียง"];
+    const LS_URL = "wifi_dash_webhook_url", LS_SECRET = "wifi_dash_webhook_secret", LS_THEME = "wifi_dash_theme";
+    const LS_CUSTOM = "wifi_dash_custom_theme", LS_SOUND_PACK = "wifi_dash_sound_pack", LS_LAYOUT = "wifi_dash_layout_order", LS_CACHE = "wifi_dash_offline_cache";
+    const THEMES = ["", "candy", "matcha", "midnight"], THEME_NAMES = ["☀️ Sunny Pop", "🍬 Candy Sky", "🍋 Matcha Citrus", "🌙 Midnight Pop"];
+    const SOUND_PACKS = ["clay", "arcade", "mech", "off"], SOUND_LABELS = ["🔊 Clay Pop", "👾 8-Bit", "⌨️ Mech", "🔇 ปิดเสียง"];
 
     let themeIdx = Math.max(0, THEMES.indexOf(localStorage.getItem(LS_THEME) || ""));
     let soundIdx = Math.max(0, SOUND_PACKS.indexOf(localStorage.getItem(LS_SOUND_PACK) || "clay"));
-    let demoMode = false, autoRefreshOn = true, autoRefreshLeft = 60;
-    let layoutEditMode = false, browserNotifOn = false, slaDays = 7;
+    let demoMode = false, autoRefreshOn = true, autoRefreshLeft = 60, layoutEditMode = false, browserNotifOn = false, slaDays = 7;
     let chartRange = 25, durationChartType = "bar", currentFilter = "ALL", searchQuery = "";
     let allEvents = [], dailyRows = [], filteredEvents = [], activeChartRows = [];
     let selectedDetailRow = null, nextRunDate = null, lastRunDate = null, lastNotifKey = "";
@@ -731,31 +521,24 @@
     const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     const numOrNull = (v) => (v === "" || v === null || v === undefined ? null : (Number.isFinite(Number(v)) ? Number(v) : null));
 
-    // ---- #51 Import Config from QR Hash on Load ----
     (function importFromQrHash() {
       try {
         if (location.hash && location.hash.startsWith("#cfg=")) {
           const decoded = JSON.parse(atob(decodeURIComponent(location.hash.slice(5))));
-          if (decoded.u && decoded.s) {
-            localStorage.setItem(LS_URL, decoded.u);
-            localStorage.setItem(LS_SECRET, decoded.s);
-            history.replaceState(null, "", location.pathname + location.search);
-          }
+          if (decoded.u && decoded.s) { localStorage.setItem(LS_URL, decoded.u); localStorage.setItem(LS_SECRET, decoded.s); history.replaceState(null, "", location.pathname + location.search); }
         }
       } catch (_) {}
     })();
 
     function playFx(kind = "tap") {
-      const pack = SOUND_PACKS[soundIdx];
-      if (pack === "off") return;
+      const pack = SOUND_PACKS[soundIdx]; if (pack === "off") return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
         const now = audioCtx.currentTime;
         const beep = (f1, f2, dur, type, vol, delay = 0) => {
           const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-          o.type = type; o.frequency.setValueAtTime(f1, now + delay);
-          o.frequency.exponentialRampToValueAtTime(f2, now + delay + dur);
+          o.type = type; o.frequency.setValueAtTime(f1, now + delay); o.frequency.exponentialRampToValueAtTime(f2, now + delay + dur);
           g.gain.setValueAtTime(vol, now + delay); g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
           o.connect(g); g.connect(audioCtx.destination); o.start(now + delay); o.stop(now + delay + dur);
         };
@@ -765,9 +548,7 @@
         } else if (pack === "arcade") {
           if (kind === "chime") { beep(587, 587, 0.06, "square", 0.05, 0); beep(880, 880, 0.06, "square", 0.05, 0.06); beep(1174, 1174, 0.12, "square", 0.05, 0.12); }
           else beep(720, 960, 0.05, "square", 0.045);
-        } else if (pack === "mech") {
-          beep(210, 95, 0.028, "sawtooth", 0.07);
-        }
+        } else if (pack === "mech") { beep(210, 95, 0.028, "sawtooth", 0.07); }
       } catch (_) {}
     }
 
@@ -775,99 +556,86 @@
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const cols = ["#6EE7B7", "#FF8A5B", "#7DD3FC", "#FDE047", "#D8B4FE", "#FB7185"];
       for (let i = 0; i < count; i++) {
-        const d = document.createElement("div");
-        d.className = "confetti-dot"; d.style.background = cols[i % cols.length];
+        const d = document.createElement("div"); d.className = "confetti-dot"; d.style.background = cols[i % cols.length];
         d.style.left = `${x}px`; d.style.top = `${y}px`; document.body.appendChild(d);
         const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5, dist = 45 + Math.random() * 80;
-        d.animate([
-          { transform: "translate(0,0) scale(1)", opacity: 1 },
-          { transform: `translate(${Math.cos(a)*dist}px, ${Math.sin(a)*dist - 20}px) rotate(${(Math.random()-0.5)*360}deg) scale(0.3)`, opacity: 0 }
-        ], { duration: 680, easing: "cubic-bezier(.15,.85,.35,1)" }).onfinish = () => d.remove();
+        d.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${Math.cos(a)*dist}px, ${Math.sin(a)*dist - 20}px) rotate(${(Math.random()-0.5)*360}deg) scale(0.3)`, opacity: 0 }], { duration: 680, easing: "cubic-bezier(.15,.85,.35,1)" }).onfinish = () => d.remove();
       }
     }
 
     function showToast(text) {
-      const el = document.createElement("div");
-      el.className = "toast"; el.textContent = text; $("toastStack").appendChild(el);
+      const el = document.createElement("div"); el.className = "toast"; el.textContent = text; $("toastStack").appendChild(el);
       setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.25s"; setTimeout(() => el.remove(), 260); }, 2500);
     }
 
     function parseDateSafe(val) {
-      if (!val) return null;
-      if (val instanceof Date) return isNaN(val) ? null : val;
-      const s = String(val).trim();
-      if (!s) return null;
-      const d = new Date(s.includes("T") ? s : s.replace(" ", "T"));
-      return isNaN(d) ? null : d;
+      if (!val) return null; if (val instanceof Date) return isNaN(val) ? null : val;
+      const s = String(val).trim(); if (!s) return null;
+      const d = new Date(s.includes("T") ? s : s.replace(" ", "T")); return isNaN(d) ? null : d;
     }
-    function fmtDateTime(val) {
-      const d = parseDateSafe(val); if (!d) return String(val || "-");
-      const p = (n) => String(n).padStart(2, "0");
-      return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
-    }
-    function fmtShort(val) {
-      const d = parseDateSafe(val); if (!d) return "-";
-      const p = (n) => String(n).padStart(2, "0");
-      return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
-    }
-    function showError(msg) {
-      const el = $("errBanner");
-      if (!msg) { el.style.display = "none"; el.textContent = ""; return; }
-      el.style.display = "block"; el.textContent = "🚨 " + msg;
+    function fmtDateTime(val) { const d = parseDateSafe(val); if (!d) return String(val || "-"); const p = (n) => String(n).padStart(2, "0"); return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; }
+    function fmtShort(val) { const d = parseDateSafe(val); if (!d) return "-"; const p = (n) => String(n).padStart(2, "0"); return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+    function showError(msg) { const el = $("errBanner"); if (!msg) { el.style.display = "none"; el.textContent = ""; return; } el.style.display = "block"; el.textContent = "🚨 " + msg; }
+
+    // ---- #41 Send Web Command (CORS-Safe text/plain POST to Apps Script) ----
+    async function sendWebCommand(cmdName, confirmText = "") {
+      if (confirmText && !confirm(confirmText)) return;
+      if (demoMode) {
+        playFx("chime");
+        $("remoteStatus").textContent = `🎮 [โหมดจำลอง] ส่งคำสั่ง ${cmdName} เรียบร้อย (ไม่ได้ยิงไป PC จริง)`;
+        showToast(`🎮 จำลองส่งคำสั่ง ${cmdName}`);
+        return;
+      }
+      const url = (localStorage.getItem(LS_URL) || "").trim(), secret = (localStorage.getItem(LS_SECRET) || "").trim();
+      if (!url || !secret) { showToast("⚠️ กรุณาตั้งค่าเชื่อมต่อก่อนสั่งงาน"); openSettings(); return; }
+      $("remoteStatus").textContent = `⏳ กำลังส่งคำสั่ง ${cmdName} เข้าคิว...`;
+      try {
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ secret, action: "enqueue_cmd", command: cmdName }),
+          redirect: "follow"
+        });
+        const json = await resp.json();
+        if (!json.ok) throw new Error(json.error || "enqueue failed");
+        playFx("chime");
+        $("remoteStatus").textContent = `✅ ส่งคำสั่ง ${cmdName} สำเร็จ (ID: ${json.id}) — รอ Bot บน PC ดึงไปทำและแจ้งผลใน Telegram ภายใน ~15 วิ`;
+        showToast(`🚀 ส่งคำสั่ง ${cmdName} แล้ว!`);
+      } catch (err) {
+        $("remoteStatus").textContent = `❌ ส่งคำสั่งไม่สำเร็จ: ${err.message}`;
+        showToast(`❌ ส่งคำสั่งไม่สำเร็จ: ${err.message}`);
+      }
     }
 
-    // ---- #49 Custom Theme Application ----
     function applyCustomColors() {
       const root = document.documentElement;
       ["--bg", "--c-orange", "--c-mint", "--c-yellow"].forEach((v) => root.style.removeProperty(v));
       try {
         const saved = JSON.parse(localStorage.getItem(LS_CUSTOM) || "null");
-        if (saved) {
-          root.style.setProperty("--bg", saved.bg);
-          root.style.setProperty("--c-orange", saved.orange);
-          root.style.setProperty("--c-mint", saved.mint);
-          root.style.setProperty("--c-yellow", saved.yellow);
-        }
+        if (saved) { root.style.setProperty("--bg", saved.bg); root.style.setProperty("--c-orange", saved.orange); root.style.setProperty("--c-mint", saved.mint); root.style.setProperty("--c-yellow", saved.yellow); }
       } catch (_) {}
     }
 
     function applyTheme() {
       const t = THEMES[themeIdx];
-      if (t) document.body.setAttribute("data-theme", t);
-      else document.body.removeAttribute("data-theme");
-      localStorage.setItem(LS_THEME, t);
-      $("btnTheme").textContent = THEME_NAMES[themeIdx];
+      if (t) document.body.setAttribute("data-theme", t); else document.body.removeAttribute("data-theme");
+      localStorage.setItem(LS_THEME, t); $("btnTheme").textContent = THEME_NAMES[themeIdx];
       applyCustomColors();
-      if (allEvents.length) renderCharts();
-      if (dailyRows.length) renderDailyView();
+      if (allEvents.length) renderCharts(); if (dailyRows.length) renderDailyView();
     }
+    function applySoundBtn() { localStorage.setItem(LS_SOUND_PACK, SOUND_PACKS[soundIdx]); $("btnSound").textContent = SOUND_LABELS[soundIdx]; }
 
-    function applySoundBtn() {
-      localStorage.setItem(LS_SOUND_PACK, SOUND_PACKS[soundIdx]);
-      $("btnSound").textContent = SOUND_LABELS[soundIdx];
-    }
-
-    // ---- #57 Bento Layout Reorder & Persistence ----
     function applySavedLayout() {
       try {
         const order = JSON.parse(localStorage.getItem(LS_LAYOUT) || "null");
         if (!Array.isArray(order)) return;
         const cont = $("bentoContainer");
-        order.forEach((key) => {
-          const el = cont.querySelector(`.bento-block[data-block="${key}"]`);
-          if (el) cont.appendChild(el);
-        });
+        order.forEach((key) => { const el = cont.querySelector(`.bento-block[data-block="${key}"]`); if (el) cont.appendChild(el); });
       } catch (_) {}
     }
-
-    function saveLayoutOrder() {
-      const keys = Array.from($("bentoContainer").querySelectorAll(".bento-block")).map((el) => el.dataset.block);
-      localStorage.setItem(LS_LAYOUT, JSON.stringify(keys));
-    }
-
+    function saveLayoutOrder() { localStorage.setItem(LS_LAYOUT, JSON.stringify(Array.from($("bentoContainer").querySelectorAll(".bento-block")).map((el) => el.dataset.block))); }
     function initDraggableBento() {
-      const cont = $("bentoContainer");
-      let dragEl = null;
+      const cont = $("bentoContainer"); let dragEl = null;
       cont.querySelectorAll(".bento-block").forEach((blk) => {
         blk.addEventListener("dragstart", () => { if (!layoutEditMode) return; dragEl = blk; blk.style.opacity = "0.5"; });
         blk.addEventListener("dragend", () => { blk.style.opacity = "1"; cont.querySelectorAll(".bento-block").forEach((b) => b.classList.remove("drag-over")); saveLayoutOrder(); });
@@ -877,16 +645,11 @@
           if (!layoutEditMode || !dragEl || dragEl === blk) return;
           e.preventDefault(); blk.classList.remove("drag-over");
           const nodes = Array.from(cont.children);
-          if (nodes.indexOf(dragEl) < nodes.indexOf(blk)) cont.insertBefore(dragEl, blk.nextSibling);
-          else cont.insertBefore(dragEl, blk);
+          if (nodes.indexOf(dragEl) < nodes.indexOf(blk)) cont.insertBefore(dragEl, blk.nextSibling); else cont.insertBefore(dragEl, blk);
           playFx("tap"); saveLayoutOrder();
         });
-        blk.querySelector(".move-up").addEventListener("click", () => {
-          if (blk.previousElementSibling) { cont.insertBefore(blk, blk.previousElementSibling); playFx("tap"); saveLayoutOrder(); }
-        });
-        blk.querySelector(".move-down").addEventListener("click", () => {
-          if (blk.nextElementSibling) { cont.insertBefore(blk.nextElementSibling, blk); playFx("tap"); saveLayoutOrder(); }
-        });
+        blk.querySelector(".move-up").addEventListener("click", () => { if (blk.previousElementSibling) { cont.insertBefore(blk, blk.previousElementSibling); playFx("tap"); saveLayoutOrder(); } });
+        blk.querySelector(".move-down").addEventListener("click", () => { if (blk.nextElementSibling) { cont.insertBefore(blk.nextElementSibling, blk); playFx("tap"); saveLayoutOrder(); } });
       });
       applySavedLayout();
     }
@@ -894,26 +657,24 @@
     function buildDemoData() {
       const now = Date.now(), events = [], daily = [];
       for (let i = 24; i >= 0; i--) {
-        const ts = new Date(now - i * 11.4 * 3600 * 1000);
-        const nxt = new Date(ts.getTime() + 11.7 * 3600 * 1000);
+        const ts = new Date(now - i * 11.4 * 3600 * 1000), nxt = new Date(ts.getTime() + 11.7 * 3600 * 1000);
         const isBoot = i === 15, isSlow = i === 5, isFail = i === 11 || i === 19;
         events.push({
           timestamp: ts.toISOString(), event_type: isBoot ? "BOOT" : "RENEW",
           mode: isBoot ? "STARTUP" : (i === 3 ? "EMERGENCY" : "SCHEDULED"),
           status: isBoot ? "ONLINE" : (isFail ? "FAILED" : "SUCCESS"),
           attempts: isFail ? 3 : (isSlow ? 2 : 1),
-          duration_sec: isBoot ? 0 : (isFail ? 395 : (isSlow ? 61.2 : +(21 + Math.random() * 8).toFixed(1))),
-          otp_latency_sec: isBoot || isFail ? "" : (isSlow ? 48.5 : +(9 + Math.random() * 7).toFixed(1)),
-          net_latency_ms: isFail ? "" : +(58 + Math.random() * 65).toFixed(1),
-          cpu_pct: +(5 + Math.random() * 19).toFixed(1), ram_pct: +(47 + Math.random() * 16).toFixed(1),
-          disk_c_free_gb: 318.8, disk_d_free_gb: 1856.7, uptime_hr: +(1200 + (24 - i) * 11.4).toFixed(1),
-          folder_mb: +(0.12 + (24 - i) * 0.02).toFixed(2), next_run_at: nxt.toISOString(),
+          duration_sec: isBoot ? 0 : (isFail ? 395 : (isSlow ? 61.2 : +(21 + Math.random()*8).toFixed(1))),
+          otp_latency_sec: isBoot || isFail ? "" : (isSlow ? 48.5 : +(9 + Math.random()*7).toFixed(1)),
+          net_latency_ms: isFail ? "" : +(58 + Math.random()*65).toFixed(1),
+          cpu_pct: +(5 + Math.random()*19).toFixed(1), ram_pct: +(47 + Math.random()*16).toFixed(1),
+          disk_c_free_gb: 318.8, disk_d_free_gb: 1856.7, uptime_hr: +(1200 + (24-i)*11.4).toFixed(1),
+          folder_mb: +(0.12 + (24-i)*0.02).toFixed(2), next_run_at: nxt.toISOString(),
           error: i === 11 ? "OTP Timeout 90s (จำลอง)" : (i === 19 ? "ConnectionResetError 10054 (จำลอง)" : "")
         });
       }
       for (let d = 6; d >= 0; d--) {
-        const dt = new Date(now - d * 86400 * 1000).toISOString().slice(0, 10);
-        const fail = d === 4 ? 1 : 0, total = 2 + fail;
+        const dt = new Date(now - d * 86400 * 1000).toISOString().slice(0, 10), fail = d === 4 ? 1 : 0, total = 2 + fail;
         daily.push({ date: dt, period: "DAILY", total_runs: total, success_count: 2, fail_count: fail, success_rate_pct: +(2/total*100).toFixed(1), avg_duration_sec: +(23 + Math.random()*5).toFixed(1), avg_otp_sec: +(11 + Math.random()*4).toFixed(1), avg_net_ms: +(72 + Math.random()*30).toFixed(1), folder_mb: 0.28, notes: "Demo" });
       }
       return { events, daily };
@@ -923,49 +684,28 @@
       if (!nextRunDate) { $("kpiCountdown").textContent = "--:--:--"; $("cycleBar").style.width = "0%"; return; }
       const nowMs = Date.now(), diffSec = Math.floor((nextRunDate.getTime() - nowMs) / 1000);
       if (diffSec <= 0) { $("kpiCountdown").textContent = "ถึงรอบแล้ว!"; $("cycleBar").style.width = "100%"; return; }
-      const h = Math.floor(diffSec / 3600), m = Math.floor((diffSec % 3600) / 60), s = diffSec % 60;
-      const p = (n) => String(n).padStart(2, "0");
+      const h = Math.floor(diffSec / 3600), m = Math.floor((diffSec % 3600) / 60), s = diffSec % 60, p = (n) => String(n).padStart(2, "0");
       $("kpiCountdown").textContent = `${p(h)}:${p(m)}:${p(s)}`;
-      if (lastRunDate && nextRunDate > lastRunDate) {
-        const pct = Math.min(100, Math.max(4, ((nowMs - lastRunDate.getTime()) / (nextRunDate.getTime() - lastRunDate.getTime())) * 100));
-        $("cycleBar").style.width = `${pct.toFixed(1)}%`;
-      }
+      if (lastRunDate && nextRunDate > lastRunDate) $("cycleBar").style.width = `${Math.min(100, Math.max(4, ((nowMs - lastRunDate.getTime()) / (nextRunDate.getTime() - lastRunDate.getTime())) * 100)).toFixed(1)}%`;
     }
 
-    // ---- #55 SLA Calculator & #56 Error Diagnostic Lab ----
     function renderSlaAndErrors() {
       const cutoff = Date.now() - slaDays * 86400 * 1000;
-      const renewInWindow = allEvents.filter((r) => {
-        const d = parseDateSafe(r.timestamp);
-        return d && d.getTime() >= cutoff && String(r.event_type || "").toUpperCase() === "RENEW";
-      });
-      const total = renewInWindow.length;
-      const ok = renewInWindow.filter((r) => String(r.status || "").startsWith("SUCCESS")).length;
-      const fail = total - ok;
+      const renewInWindow = allEvents.filter((r) => { const d = parseDateSafe(r.timestamp); return d && d.getTime() >= cutoff && String(r.event_type || "").toUpperCase() === "RENEW"; });
+      const total = renewInWindow.length, ok = renewInWindow.filter((r) => String(r.status || "").startsWith("SUCCESS")).length, fail = total - ok;
       const pct = total ? (ok / total) * 100 : 100;
       $("slaPct").textContent = `${pct.toFixed(2)}%`;
-
       const tier = pct >= 99.5 ? ["🏆 Platinum (99.5%+)", "ok"] : (pct >= 98 ? ["🥇 Gold (98%+)", "ok"] : (pct >= 95 ? ["🥈 Silver (95%+)", "warn"] : ["⚠️ Needs Attention", "err"]));
       $("slaTierPill").textContent = tier[0]; $("slaTierPill").className = `pill ${tier}`;
-
-      const estDowntimeMin = fail * 15;
       const durs = renewInWindow.map((r) => numOrNull(r.duration_sec)).filter((x) => x !== null && x > 0);
-      const avgDur = durs.length ? (durs.reduce((a, b) => a + b, 0) / durs.length).toFixed(1) : "-";
       $("slaGrid").innerHTML = [
-        ["ช่วงคำนวณ", `${slaDays} วันล่าสุด`],
-        ["จำนวนรอบ RENEW", `${total} รอบ (ผ่าน ${ok} / พลาด ${fail})`],
-        ["เวลาต่ออายุเฉลี่ย", `${avgDur} วินาที`],
-        ["ประมาณการ Downtime", `${estDowntimeMin} นาที`]
+        ["ช่วงคำนวณ", `${slaDays} วันล่าสุด`], ["จำนวนรอบ RENEW", `${total} รอบ (ผ่าน ${ok} / พลาด ${fail})`],
+        ["เวลาต่ออายุเฉลี่ย", `${durs.length ? (durs.reduce((a,b)=>a+b,0)/durs.length).toFixed(1) : "-"} วินาที`], ["ประมาณการ Downtime", `${fail * 15} นาที`]
       ].map(([k, v]) => `<div class="detail-item"><span>${escHtml(k)}</span><strong>${escHtml(v)}</strong></div>`).join("");
 
-      // #56 Error Diagnostic Categorization
       const fails = allEvents.filter((r) => String(r.status || "").includes("FAIL") || (r.error && String(r.error).trim()));
-      $("errTotalPill").textContent = `${fails.length} Error`;
-      $("errTotalPill").className = `pill ${fails.length ? "err" : "ok"}`;
-      if (!fails.length) {
-        $("errDiagList").innerHTML = '<div class="insight-item"><span>🎉</span><span>ยอดเยี่ยม! ไม่พบประวัติ Error ในข้อมูลชุดนี้เลย</span></div>';
-        return;
-      }
+      $("errTotalPill").textContent = `${fails.length} Error`; $("errTotalPill").className = `pill ${fails.length ? "err" : "ok"}`;
+      if (!fails.length) { $("errDiagList").innerHTML = '<div class="insight-item"><span>🎉</span><span>ยอดเยี่ยม! ไม่พบประวัติ Error ในข้อมูลชุดนี้เลย</span></div>'; return; }
       const buckets = {};
       fails.forEach((r) => {
         const e = String(r.error || "Unknown").toLowerCase();
@@ -975,125 +715,64 @@
         else if (e.includes("10054") || e.includes("connection") || e.includes("reset")) cat = "🔌 Connection Reset / Firewall";
         else if (e.includes("timeout") || e.includes("url")) cat = "⏳ Page Navigation Timeout";
         if (!buckets[cat]) buckets[cat] = { count: 0, last: r.timestamp };
-        buckets[cat].count++;
-        buckets[cat].last = r.timestamp;
+        buckets[cat].count++; buckets[cat].last = r.timestamp;
       });
-      $("errDiagList").innerHTML = Object.entries(buckets)
-        .sort((a, b) => b.count - a.count)
-        .map(([cat, info]) => {
-          const share = ((info.count / fails.length) * 100).toFixed(0);
-          return `<div class="gauge-box">
-            <div class="gauge-top"><span>${escHtml(cat)}</span><span class="num">${info.count} ครั้ง (${share}%)</span></div>
-            <div class="mini-bar"><div class="mini-fill" style="width:${share}%;background:var(--c-coral)"></div></div>
-            <div style="font-size:0.74rem;color:var(--muted);margin-top:4px">ล่าสุด: ${escHtml(fmtDateTime(info.last))}</div>
-          </div>`;
-        }).join("");
+      $("errDiagList").innerHTML = Object.entries(buckets).sort((a, b) => b.count - a.count).map(([cat, info]) => {
+        const share = ((info.count / fails.length) * 100).toFixed(0);
+        return `<div class="gauge-box"><div class="gauge-top"><span>${escHtml(cat)}</span><span class="num">${info.count} ครั้ง (${share}%)</span></div><div class="mini-bar"><div class="mini-fill" style="width:${share}%;background:var(--c-coral)"></div></div><div style="font-size:0.74rem;color:var(--muted);margin-top:4px">ล่าสุด: ${escHtml(fmtDateTime(info.last))}</div></div>`;
+      }).join("");
     }
 
-    // ---- #48 Compare Two Runs Modal ----
     function openCompareModal() {
       const candidates = [...allEvents].reverse().filter((r) => String(r.event_type || "").toUpperCase() === "RENEW");
       const list = candidates.length >= 2 ? candidates : [...allEvents].reverse();
-      if (list.length < 2) { showToast("⚠️ ต้องมีข้อมูลอย่างน้อย 2 รอบเพื่อเปรียบเทียบ"); return; }
+      if (list.length < 2) { showToast("⚠️ ต้องมีข้อมูลอย่างน้อย 2 รอบ"); return; }
       const opts = list.slice(0, 30).map((r, i) => `<option value="${i}">${escHtml(fmtShort(r.timestamp))} — ${escHtml(r.status)} (${escHtml(r.duration_sec || 0)} วิ)</option>`).join("");
-      $("selRunA").innerHTML = opts; $("selRunB").innerHTML = opts;
-      $("selRunA").value = "0"; $("selRunB").value = "1";
+      $("selRunA").innerHTML = opts; $("selRunB").innerHTML = opts; $("selRunA").value = "0"; $("selRunB").value = "1";
       const renderCmp = () => {
         const a = list[Number($("selRunA").value)], b = list[Number($("selRunB").value)];
-        const diffStr = (va, vb, unit) => {
-          const na = numOrNull(va), nb = numOrNull(vb);
-          if (na === null || nb === null) return `${va ?? "-"} vs ${vb ?? "-"}`;
-          const d = +(na - nb).toFixed(1);
-          return `${na} vs ${nb} ${unit} (${d >= 0 ? "+" : ""}${d})`;
-        };
-        $("compareResult").innerHTML = [
-          ["สถานะ (A vs B)", `${a.status} vs ${b.status}`],
-          ["เวลารวม", diffStr(a.duration_sec, b.duration_sec, "วิ")],
-          ["OTP Latency", diffStr(a.otp_latency_sec, b.otp_latency_sec, "วิ")],
-          ["Net Latency", diffStr(a.net_latency_ms, b.net_latency_ms, "ms")],
-          ["CPU %", diffStr(a.cpu_pct, b.cpu_pct, "%")],
-          ["RAM %", diffStr(a.ram_pct, b.ram_pct, "%")]
-        ].map(([k, v]) => `<div class="detail-item"><span>${escHtml(k)}</span><strong>${escHtml(v)}</strong></div>`).join("");
+        const diffStr = (va, vb, u) => { const na = numOrNull(va), nb = numOrNull(vb); if (na === null || nb === null) return `${va ?? "-"} vs ${vb ?? "-"}`; const d = +(na - nb).toFixed(1); return `${na} vs ${nb} ${u} (${d >= 0 ? "+" : ""}${d})`; };
+        $("compareResult").innerHTML = [["สถานะ", `${a.status} vs ${b.status}`], ["เวลารวม", diffStr(a.duration_sec, b.duration_sec, "วิ")], ["OTP", diffStr(a.otp_latency_sec, b.otp_latency_sec, "วิ")], ["Net", diffStr(a.net_latency_ms, b.net_latency_ms, "ms")], ["CPU %", diffStr(a.cpu_pct, b.cpu_pct, "%")], ["RAM %", diffStr(a.ram_pct, b.ram_pct, "%")]].map(([k, v]) => `<div class="detail-item"><span>${escHtml(k)}</span><strong>${escHtml(v)}</strong></div>`).join("");
       };
-      $("selRunA").onchange = renderCmp; $("selRunB").onchange = renderCmp;
-      renderCmp();
-      $("compareModal").classList.add("open");
+      $("selRunA").onchange = renderCmp; $("selRunB").onchange = renderCmp; renderCmp(); $("compareModal").classList.add("open");
     }
 
-    // ---- #60 One-Click PNG Snapshot Card (HTML5 Canvas) ----
     function downloadPngSnapshot() {
-      const cv = document.createElement("canvas");
-      cv.width = 1080; cv.height = 600;
-      const ctx = cv.getContext("2d");
+      const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 600; const ctx = cv.getContext("2d");
       ctx.fillStyle = "#FFF8EC"; ctx.fillRect(0, 0, 1080, 600);
-      const drawCard = (x, y, w, h, bg) => {
-        ctx.fillStyle = "#1B1725"; ctx.beginPath(); ctx.roundRect(x + 8, y + 8, w, h, 26); ctx.fill();
-        ctx.fillStyle = bg; ctx.strokeStyle = "#1B1725"; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.roundRect(x, y, w, h, 26); ctx.fill(); ctx.stroke();
-      };
-      drawCard(40, 36, 1000, 110, "#FF8A5B");
-      ctx.fillStyle = "#1B1725"; ctx.font = "bold 36px sans-serif";
-      ctx.fillText("📡 Auto Wi-Fi Sentinel — Health Snapshot", 74, 96);
-      ctx.font = "600 20px sans-serif";
-      ctx.fillText(`Generated: ${fmtDateTime(new Date())}  |  Status: ${$("statusPill").textContent}`, 74, 130);
-
-      drawCard(40, 174, 314, 180, "#6EE7B7");
-      drawCard(383, 174, 314, 180, "#7DD3FC");
-      drawCard(726, 174, 314, 180, "#FDE047");
-
-      const putKpi = (x, label, val, sub) => {
-        ctx.fillStyle = "#1B1725"; ctx.font = "700 20px sans-serif"; ctx.fillText(label, x + 26, 220);
-        ctx.font = "bold 46px sans-serif"; ctx.fillText(val, x + 26, 285);
-        ctx.font = "600 18px sans-serif"; ctx.fillText(sub, x + 26, 326);
-      };
-      putKpi(40, "Success Rate", $("kpiRate").textContent, $("kpiCount").textContent);
-      putKpi(383, "Avg Duration", $("kpiAvgDur").textContent, $("kpiAvgOtp").textContent);
-      putKpi(726, "Next Renewal", $("kpiCountdown").textContent, $("streakPill").textContent);
-
-      drawCard(40, 384, 1000, 172, "#FFFFFF");
-      ctx.fillStyle = "#1B1725"; ctx.font = "bold 24px sans-serif";
-      ctx.fillText("🖥️ PC Telemetry & Network", 74, 434);
-      ctx.font = "600 22px sans-serif";
-      ctx.fillText(`Net Latency: ${$("kpiNetNow").textContent}   |   CPU: ${$("telCpu").textContent}   |   RAM: ${$("telRam").textContent}`, 74, 482);
-      ctx.fillText(`Disk C Free: ${$("telDiskC").textContent}   |   Disk D Free: ${$("telDiskD").textContent}   |   ${$("telUptimePill").textContent}`, 74, 524);
-
-      const a = document.createElement("a");
-      a.download = `auto_wifi_snapshot_${new Date().toISOString().slice(0, 10)}.png`;
-      a.href = cv.toDataURL("image/png");
-      a.click();
-      playFx("chime");
-      showToast("📸 บันทึกภาพการ์ดสรุป PNG เรียบร้อย!");
+      const drawCard = (x, y, w, h, bg) => { ctx.fillStyle = "#1B1725"; ctx.beginPath(); ctx.roundRect(x+8, y+8, w, h, 26); ctx.fill(); ctx.fillStyle = bg; ctx.strokeStyle = "#1B1725"; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(x, y, w, h, 26); ctx.fill(); ctx.stroke(); };
+      drawCard(40, 36, 1000, 110, "#FF8A5B"); ctx.fillStyle = "#1B1725"; ctx.font = "bold 36px sans-serif"; ctx.fillText("📡 Auto Wi-Fi Sentinel V3.8 — Snapshot", 74, 96);
+      ctx.font = "600 20px sans-serif"; ctx.fillText(`Generated: ${fmtDateTime(new Date())}  |  Status: ${$("statusPill").textContent}`, 74, 130);
+      drawCard(40, 174, 314, 180, "#6EE7B7"); drawCard(383, 174, 314, 180, "#7DD3FC"); drawCard(726, 174, 314, 180, "#FDE047");
+      const putKpi = (x, l, v, s) => { ctx.fillStyle = "#1B1725"; ctx.font = "700 20px sans-serif"; ctx.fillText(l, x+26, 220); ctx.font = "bold 46px sans-serif"; ctx.fillText(v, x+26, 285); ctx.font = "600 18px sans-serif"; ctx.fillText(s, x+26, 326); };
+      putKpi(40, "Success Rate", $("kpiRate").textContent, $("kpiCount").textContent); putKpi(383, "Avg Duration", $("kpiAvgDur").textContent, $("kpiAvgOtp").textContent); putKpi(726, "Next Renewal", $("kpiCountdown").textContent, $("streakPill").textContent);
+      drawCard(40, 384, 1000, 172, "#FFFFFF"); ctx.fillStyle = "#1B1725"; ctx.font = "bold 24px sans-serif"; ctx.fillText("🖥️ PC Telemetry & Network", 74, 434);
+      ctx.font = "600 22px sans-serif"; ctx.fillText(`Net: ${$("kpiNetNow").textContent}  |  CPU: ${$("telCpu").textContent}  |  RAM: ${$("telRam").textContent}`, 74, 482);
+      ctx.fillText(`Disk C: ${$("telDiskC").textContent}  |  Disk D: ${$("telDiskD").textContent}  |  ${$("telUptimePill").textContent}`, 74, 524);
+      const a = document.createElement("a"); a.download = `auto_wifi_snapshot_${new Date().toISOString().slice(0,10)}.png`; a.href = cv.toDataURL("image/png"); a.click();
+      playFx("chime"); showToast("📸 บันทึกภาพการ์ดสรุป PNG แล้ว!");
     }
 
     function renderStreakAndBadges(renewRows) {
       let best = 0, run = 0;
-      for (const r of renewRows) {
-        if (String(r.status || "").startsWith("SUCCESS")) { run++; best = Math.max(best, run); }
-        else run = 0;
-      }
-      $("streakPill").textContent = `🔥 Streak: ${run} รอบติด`;
-      $("bestStreakPill").textContent = `สถิติสูงสุด: ${best} รอบ`;
-      const durs = renewRows.map((r) => numOrNull(r.duration_sec)).filter((x) => x !== null && x > 0);
-      const avgDur = durs.length ? durs.reduce((a, b) => a + b, 0) / durs.length : 99;
-      const anyFail = renewRows.some((r) => String(r.status || "").includes("FAIL"));
+      for (const r of renewRows) { if (String(r.status || "").startsWith("SUCCESS")) { run++; best = Math.max(best, run); } else run = 0; }
+      $("streakPill").textContent = `🔥 Streak: ${run} รอบติด`; $("bestStreakPill").textContent = `สถิติสูงสุด: ${best} รอบ`;
+      const durs = renewRows.map((r) => numOrNull(r.duration_sec)).filter((x) => x !== null && x > 0), avgDur = durs.length ? durs.reduce((a,b)=>a+b,0)/durs.length : 99;
       const badges = [
         { icon: "🌱", name: "First Spark", ok: renewRows.length >= 1, desc: "ผ่านอย่างน้อย 1 รอบ" },
         { icon: "⚡", name: "5-Streak", ok: best >= 5, desc: "ผ่านติดกัน 5 รอบ" },
         { icon: "🛡️", name: "10-Iron", ok: best >= 10, desc: "ผ่านติดกัน 10 รอบ" },
         { icon: "🚀", name: "Speed Demon", ok: durs.length > 0 && avgDur < 30, desc: "เฉลี่ย < 30 วิ" },
-        { icon: "💎", name: "Zero-Fail", ok: renewRows.length >= 3 && !anyFail, desc: "ไม่เคยพลาดเลย" }
+        { icon: "💎", name: "Zero-Fail", ok: renewRows.length >= 3 && !renewRows.some((r) => String(r.status || "").includes("FAIL")), desc: "ไม่เคยพลาดเลย" }
       ];
       $("badgeRack").innerHTML = badges.map((b, i) => `<div class="clay-badge ${b.ok ? "" : "locked"}" data-bidx="${i}">${b.icon} ${escHtml(b.name)}</div>`).join("");
-      $("badgeRack").querySelectorAll(".clay-badge").forEach((el) => {
-        el.addEventListener("click", () => { const b = badges[Number(el.dataset.bidx)]; playFx(b.ok ? "chime" : "tap"); showToast(`${b.icon} ${b.name}: ${b.desc}`); });
-      });
+      $("badgeRack").querySelectorAll(".clay-badge").forEach((el) => el.addEventListener("click", () => { const b = badges[Number(el.dataset.bidx)]; playFx(b.ok ? "chime" : "tap"); showToast(`${b.icon} ${b.name}: ${b.desc}`); }));
     }
 
     function renderSpeedometer(latMs) {
       const val = numOrNull(latMs);
       if (val === null) { $("speedoVal").textContent = "-- ms"; $("speedoNeedle").style.transform = "rotate(-90deg)"; return; }
-      const deg = -90 + (Math.min(300, Math.max(0, val)) / 300) * 180;
-      $("speedoNeedle").style.transform = `rotate(${deg.toFixed(1)}deg)`;
+      $("speedoNeedle").style.transform = `rotate(${(-90 + (Math.min(300, Math.max(0, val))/300)*180).toFixed(1)}deg)`;
       $("speedoVal").textContent = `${val.toFixed(0)} ms`;
       $("speedoZone").className = `pill ${val <= 100 ? "ok" : (val <= 200 ? "warn" : "err")}`;
       $("speedoZone").textContent = val <= 100 ? "ไวมาก" : (val <= 200 ? "ปานกลาง" : "หน่วงสูง");
@@ -1101,31 +780,20 @@
 
     function renderHeatmap(rows) {
       const buckets = Array.from({ length: 24 }, () => ({ ok: 0, fail: 0, slow: 0 }));
-      rows.forEach((r) => {
-        const d = parseDateSafe(r.timestamp); if (!d) return;
-        const h = d.getHours();
-        if (String(r.status || "").includes("FAIL")) buckets[h].fail++;
-        else { buckets[h].ok++; if ((numOrNull(r.otp_latency_sec) ?? 0) > 45) buckets[h].slow++; }
-      });
-      $("heatmapGrid").innerHTML = buckets.map((b, h) => {
-        const tot = b.ok + b.fail;
-        const cls = b.fail > 0 ? "lv-err" : (b.slow > 0 ? "lv-warn" : (tot >= 2 ? "lv2" : (tot === 1 ? "lv1" : "")));
-        return `<div class="hm-cell ${cls}" data-hr="${h}"><span>${String(h).padStart(2,"0")}</span><small class="num">${tot || ""}</small></div>`;
-      }).join("");
-      $("heatmapGrid").querySelectorAll(".hm-cell").forEach((el) => {
-        el.addEventListener("click", () => { const h = Number(el.dataset.hr), b = buckets[h]; playFx("tap"); showToast(`🕒 ${String(h).padStart(2,"0")}:00 → ผ่าน ${b.ok} | พลาด ${b.fail}`); });
-      });
+      rows.forEach((r) => { const d = parseDateSafe(r.timestamp); if (!d) return; const h = d.getHours(); if (String(r.status || "").includes("FAIL")) buckets[h].fail++; else { buckets[h].ok++; if ((numOrNull(r.otp_latency_sec) ?? 0) > 45) buckets[h].slow++; } });
+      $("heatmapGrid").innerHTML = buckets.map((b, h) => { const tot = b.ok + b.fail, cls = b.fail > 0 ? "lv-err" : (b.slow > 0 ? "lv-warn" : (tot >= 2 ? "lv2" : (tot === 1 ? "lv1" : ""))); return `<div class="hm-cell ${cls}" data-hr="${h}"><span>${String(h).padStart(2,"0")}</span><small class="num">${tot || ""}</small></div>`; }).join("");
+      $("heatmapGrid").querySelectorAll(".hm-cell").forEach((el) => el.addEventListener("click", () => { const h = Number(el.dataset.hr), b = buckets[h]; playFx("tap"); showToast(`🕒 ${String(h).padStart(2,"0")}:00 → ผ่าน ${b.ok} | พลาด ${b.fail}`); }));
     }
 
     function renderInsights(rows, renewRows) {
       const notes = [];
       const rams = rows.map((r) => numOrNull(r.ram_pct)).filter((x) => x !== null);
-      if (rams.length >= 2) notes.push(["🧠", `RAM ล่าสุด ${rams[rams.length - 1]}% (สูงสุดในช่วงนี้ ${Math.max(...rams)}%)`]);
+      if (rams.length >= 2) notes.push(["🧠", `RAM ล่าสุด ${rams[rams.length-1]}% (สูงสุด ${Math.max(...rams)}%)`]);
       const durs = renewRows.map((r) => numOrNull(r.duration_sec)).filter((x) => x !== null && x > 0);
-      if (durs.length) notes.push(["⚡", `สถิติต่ออายุเร็วที่สุด ${Math.min(...durs).toFixed(1)} วิ | ช้าสุด ${Math.max(...durs).toFixed(1)} วิ`]);
+      if (durs.length) notes.push(["⚡", `เร็วสุด ${Math.min(...durs).toFixed(1)} วิ | ช้าสุด ${Math.max(...durs).toFixed(1)} วิ`]);
       const emerg = renewRows.filter((r) => String(r.mode || "").toUpperCase() === "EMERGENCY").length;
-      if (emerg) notes.push(["🚑", `ระบบ Emergency Renew ช่วยกู้เน็ตไปแล้ว ${emerg} ครั้ง`]);
-      if (!notes.length) notes.push(["✨", "รอสะสมรอบ RENEW เพิ่มเพื่อวิเคราะห์แนวโน้มเชิงลึก"]);
+      if (emerg) notes.push(["🚑", `Emergency Renew ช่วยกู้เน็ตไปแล้ว ${emerg} ครั้ง`]);
+      if (!notes.length) notes.push(["✨", "รอสะสมรอบ RENEW เพิ่มเพื่อวิเคราะห์เชิงลึก"]);
       $("insightList").innerHTML = notes.slice(0, 4).map(([ic, tx]) => `<div class="insight-item"><span>${ic}</span><span>${escHtml(tx)}</span></div>`).join("");
     }
 
@@ -1138,22 +806,13 @@
       else { m.classList.add("mood-ok"); badge.textContent = "😎"; }
     }
 
-    function setGauge(barId, pct) {
-      const el = $(barId), clamped = Math.min(100, Math.max(3, pct));
-      el.style.width = `${clamped}%`;
-      el.style.background = clamped >= 85 ? "var(--c-coral)" : (clamped >= 65 ? "var(--c-yellow)" : "var(--c-mint)");
-    }
+    function setGauge(barId, pct) { const el = $(barId), c = Math.min(100, Math.max(3, pct)); el.style.width = `${c}%`; el.style.background = c >= 85 ? "var(--c-coral)" : (c >= 65 ? "var(--c-yellow)" : "var(--c-mint)"); }
 
     function openDetailModal(row) {
       selectedDetailRow = row; playFx("tap");
       $("detailTitle").textContent = `🔎 Event: ${row.event_type || "-"} [${row.mode || "-"}]`;
       $("detailSub").textContent = `เวลา: ${fmtDateTime(row.timestamp)} • สถานะ: ${row.status || "-"}`;
-      const fields = [
-        ["สถานะ", row.status || "-"], ["จำนวนครั้งที่ลอง", row.attempts || "-"],
-        ["เวลารวม (วิ)", row.duration_sec !== "" ? row.duration_sec : "-"], ["OTP Latency (วิ)", row.otp_latency_sec !== "" ? row.otp_latency_sec : "-"],
-        ["Net Latency (ms)", row.net_latency_ms !== "" ? row.net_latency_ms : "-"], ["รอบถัดไป", fmtDateTime(row.next_run_at)],
-        ["CPU / RAM", `${row.cpu_pct ?? "-"}% / ${row.ram_pct ?? "-"}%`], ["ดิสก์ C: / D:", `${row.disk_c_free_gb ?? "-"} / ${row.disk_d_free_gb ?? "-"} GB`]
-      ];
+      const fields = [["สถานะ", row.status || "-"], ["จำนวนครั้ง", row.attempts || "-"], ["เวลารวม (วิ)", row.duration_sec !== "" ? row.duration_sec : "-"], ["OTP (วิ)", row.otp_latency_sec !== "" ? row.otp_latency_sec : "-"], ["Net (ms)", row.net_latency_ms !== "" ? row.net_latency_ms : "-"], ["รอบถัดไป", fmtDateTime(row.next_run_at)], ["CPU / RAM", `${row.cpu_pct ?? "-"}% / ${row.ram_pct ?? "-"}%`], ["ดิสก์ C: / D:", `${row.disk_c_free_gb ?? "-"} / ${row.disk_d_free_gb ?? "-"} GB`]];
       let html = fields.map(([k, v]) => `<div class="detail-item"><span>${escHtml(k)}</span><strong>${escHtml(v)}</strong></div>`).join("");
       if (row.error) html += `<div class="detail-item" style="grid-column:span 2;background:#FFE4E6"><span>สาเหตุ Error</span><strong style="color:#BE123C">${escHtml(row.error)}</strong></div>`;
       $("detailGrid").innerHTML = html; $("detailModal").classList.add("open");
@@ -1174,43 +833,24 @@
         const st = String(r.status || "-"), cls = st.includes("FAIL") || st === "OFFLINE" ? "err" : "ok";
         const otpVal = numOrNull(r.otp_latency_sec), netVal = numOrNull(r.net_latency_ms), durVal = numOrNull(r.duration_sec);
         const otpHtml = otpVal !== null && otpVal > 45 ? `<span class="pill warn">${otpVal.toFixed(1)} ⚠️</span>` : (otpVal !== null ? `<span class="num">${otpVal.toFixed(1)}</span>` : "-");
-        return `<tr data-idx="${idx}">
-          <td class="num">${escHtml(fmtDateTime(r.timestamp))}</td>
-          <td><strong>${escHtml(r.event_type || "-")}</strong> <span style="color:var(--muted)">(${escHtml(r.mode || "-")})</span></td>
-          <td><span class="pill ${cls}">${escHtml(st)}</span></td>
-          <td class="num">${escHtml(r.attempts || "-")}</td>
-          <td class="num">${durVal !== null ? durVal.toFixed(1) : "-"}</td>
-          <td>${otpHtml}</td>
-          <td class="num">${netVal !== null ? netVal.toFixed(0) : "-"}</td>
-          <td class="num">${escHtml(fmtDateTime(r.next_run_at))}</td>
-          <td class="err-col">${escHtml(r.error || "")}</td>
-        </tr>`;
+        return `<tr data-idx="${idx}"><td class="num">${escHtml(fmtDateTime(r.timestamp))}</td><td><strong>${escHtml(r.event_type||"-")}</strong> <span style="color:var(--muted)">(${escHtml(r.mode||"-")})</span></td><td><span class="pill ${cls}">${escHtml(st)}</span></td><td class="num">${escHtml(r.attempts||"-")}</td><td class="num">${durVal!==null?durVal.toFixed(1):"-"}</td><td>${otpHtml}</td><td class="num">${netVal!==null?netVal.toFixed(0):"-"}</td><td class="num">${escHtml(fmtDateTime(r.next_run_at))}</td><td class="err-col">${escHtml(r.error||"")}</td></tr>`;
       }).join("");
       tbody.querySelectorAll("tr[data-idx]").forEach((tr) => tr.addEventListener("click", () => { const row = filteredEvents[Number(tr.dataset.idx)]; if (row) openDetailModal(row); }));
     }
 
-    function chartColors() {
-      const dark = THEMES[themeIdx] === "midnight";
-      return { txt: dark ? "#F4F7FF" : "#1B1725", tick: dark ? "#A9B8DC" : "#5C556B", grid: dark ? "rgba(255,255,255,0.10)" : "rgba(27,23,37,0.08)", line1: dark ? "#4CC9F0" : "#1B1725", line2: dark ? "#FEE440" : "#FF8A5B" };
-    }
+    function chartColors() { const d = THEMES[themeIdx] === "midnight"; return { txt: d ? "#F4F7FF" : "#1B1725", tick: d ? "#A9B8DC" : "#5C556B", grid: d ? "rgba(255,255,255,0.10)" : "rgba(27,23,37,0.08)", line1: d ? "#4CC9F0" : "#1B1725", line2: d ? "#FEE440" : "#FF8A5B" }; }
 
     function renderCharts() {
       const renewRows = allEvents.filter((r) => String(r.event_type || "").toUpperCase() === "RENEW");
       activeChartRows = (renewRows.length ? renewRows : allEvents).slice(-chartRange);
-      const labels = activeChartRows.map((r) => fmtShort(r.timestamp));
-      const cc = chartColors();
+      const labels = activeChartRows.map((r) => fmtShort(r.timestamp)), cc = chartColors();
       const onClick = (_, els) => { if (els && els.length) { const row = activeChartRows[els[0].index]; if (row) openDetailModal(row); } };
-
       if (latencyChart) latencyChart.destroy();
       latencyChart = new Chart($("latencyChart"), {
         type: "line",
-        data: { labels, datasets: [
-          { label: "Net (ms)", data: activeChartRows.map((r) => numOrNull(r.net_latency_ms)), borderColor: cc.line1, backgroundColor: "#7DD3FC", borderWidth: 3, pointRadius: 4, tension: 0.3, yAxisID: "y" },
-          { label: "OTP (วิ)", data: activeChartRows.map((r) => numOrNull(r.otp_latency_sec)), borderColor: cc.line2, backgroundColor: "#FDE047", borderWidth: 3, pointRadius: 4, tension: 0.3, yAxisID: "y1" }
-        ]},
+        data: { labels, datasets: [{ label: "Net (ms)", data: activeChartRows.map((r) => numOrNull(r.net_latency_ms)), borderColor: cc.line1, backgroundColor: "#7DD3FC", borderWidth: 3, pointRadius: 4, tension: 0.3, yAxisID: "y" }, { label: "OTP (วิ)", data: activeChartRows.map((r) => numOrNull(r.otp_latency_sec)), borderColor: cc.line2, backgroundColor: "#FDE047", borderWidth: 3, pointRadius: 4, tension: 0.3, yAxisID: "y1" }] },
         options: { responsive: true, maintainAspectRatio: false, onClick, plugins: { legend: { labels: { color: cc.txt } } }, scales: { x: { ticks: { color: cc.tick, maxTicksLimit: 6 }, grid: { display: false } }, y: { position: "left", ticks: { color: cc.txt }, grid: { color: cc.grid } }, y1: { position: "right", ticks: { color: cc.line2 }, grid: { drawOnChartArea: false } } } }
       });
-
       if (durationChart) durationChart.destroy();
       durationChart = new Chart($("durationChart"), {
         type: durationChartType,
@@ -1227,10 +867,7 @@
       if (dailyChart) dailyChart.destroy();
       dailyChart = new Chart($("dailyChart"), {
         type: "bar",
-        data: { labels: recent.map((r) => String(r.date || "").slice(0, 10)), datasets: [
-          { label: "% สำเร็จ", data: recent.map((r) => numOrNull(r.success_rate_pct) || 0), backgroundColor: "#6EE7B7", borderColor: "#1B1725", borderWidth: 2.5, borderRadius: 8, yAxisID: "y" },
-          { label: "เฉลี่ยรวม (วิ)", type: "line", data: recent.map((r) => numOrNull(r.avg_duration_sec) || 0), borderColor: cc.line2, borderWidth: 3, tension: 0.3, yAxisID: "y1" }
-        ]},
+        data: { labels: recent.map((r) => String(r.date || "").slice(0, 10)), datasets: [{ label: "% สำเร็จ", data: recent.map((r) => numOrNull(r.success_rate_pct) || 0), backgroundColor: "#6EE7B7", borderColor: "#1B1725", borderWidth: 2.5, borderRadius: 8, yAxisID: "y" }, { label: "เฉลี่ยรวม (วิ)", type: "line", data: recent.map((r) => numOrNull(r.avg_duration_sec) || 0), borderColor: cc.line2, borderWidth: 3, tension: 0.3, yAxisID: "y1" }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: cc.txt } } }, scales: { x: { ticks: { color: cc.tick }, grid: { display: false } }, y: { position: "left", max: 100, ticks: { color: cc.txt }, grid: { color: cc.grid } }, y1: { position: "right", ticks: { color: cc.line2 }, grid: { drawOnChartArea: false } } } }
       });
       tbody.innerHTML = [...dailyRows].reverse().map((r) => `<tr><td class="num">${escHtml(String(r.date||"-").slice(0,10))}</td><td><span class="pill">${escHtml(r.period||"DAILY")}</span></td><td class="num">${escHtml(r.total_runs)}</td><td class="num">${escHtml(r.success_count)}</td><td class="num">${escHtml(r.fail_count)}</td><td class="num"><strong>${escHtml(r.success_rate_pct)}%</strong></td><td class="num">${escHtml(r.avg_duration_sec)}</td><td class="num">${escHtml(r.avg_otp_sec)}</td><td class="num">${escHtml(r.avg_net_ms)}</td><td>${escHtml(r.notes||"")}</td></tr>`).join("");
@@ -1239,9 +876,7 @@
     function maybeFireBrowserNotif(latest) {
       if (!browserNotifOn || !("Notification" in window) || Notification.permission !== "granted") return;
       const key = `${latest.timestamp}|${latest.status}`;
-      if (lastNotifKey && lastNotifKey !== key) {
-        new Notification(`Auto Wi-Fi: ${latest.status}`, { body: `${latest.event_type} [${latest.mode}] • ${fmtDateTime(latest.timestamp)}` });
-      }
+      if (lastNotifKey && lastNotifKey !== key) new Notification(`Auto Wi-Fi: ${latest.status}`, { body: `${latest.event_type} [${latest.mode}] • ${fmtDateTime(latest.timestamp)}` });
       lastNotifKey = key;
     }
 
@@ -1291,7 +926,7 @@
       setGauge("barCpu", cpu); setGauge("barRam", ram);
 
       renderCharts(); renderTable();
-      $("lastUpdated").textContent = offlineAt ? `📴 แสดงข้อมูลแคชเมื่อ ${offlineAt}` : `V3.7 Power Studio • อัปเดต ${fmtDateTime(new Date())}`;
+      $("lastUpdated").textContent = offlineAt ? `📴 แสดงข้อมูลแคชเมื่อ ${offlineAt}` : `V3.8 Final (60/60) • อัปเดต ${fmtDateTime(new Date())}`;
     }
 
     async function loadData(silent = false) {
@@ -1307,60 +942,39 @@
         const jEv = await rEv.json(), jDy = rDy.ok ? await rDy.json() : { ok: false, rows: [] };
         if (!jEv.ok) throw new Error(jEv.error || "Events API failed");
         const evs = jEv.rows || [], dys = jDy.ok ? (jDy.rows || []) : [];
-        // #58 Save Offline Cache
         try { localStorage.setItem(LS_CACHE, JSON.stringify({ events: evs, daily: dys, cachedAt: fmtShort(new Date()) })); } catch (_) {}
-        renderDashboard(evs, dys);
-        autoRefreshLeft = 60;
+        renderDashboard(evs, dys); autoRefreshLeft = 60;
         if (!silent) { playFx("chime"); showToast("✅ อัปเดตข้อมูลล่าสุดครบทุกแท็บแล้ว!"); }
       } catch (err) {
-        // #58 Fallback to Offline Cache
         try {
           const cached = JSON.parse(localStorage.getItem(LS_CACHE) || "null");
-          if (cached && cached.events) {
-            renderDashboard(cached.events, cached.daily || [], cached.cachedAt || "แคชล่าสุด");
-            showToast("📴 เชื่อมต่อไม่ได้ -> แสดงข้อมูลจาก Offline Cache");
-            return;
-          }
+          if (cached && cached.events) { renderDashboard(cached.events, cached.daily || [], cached.cachedAt || "แคชล่าสุด"); showToast("📴 แสดงข้อมูลจาก Offline Cache"); return; }
         } catch (_) {}
         showError(`โหลดข้อมูลไม่สำเร็จ: ${err.message}`);
         $("statusPill").className = "pill err"; $("statusPill").textContent = "เชื่อมต่อไม่ได้";
-      } finally {
-        $("btnRefresh").disabled = false;
-      }
+      } finally { $("btnRefresh").disabled = false; }
     }
 
-    function openSettings() {
-      $("inpUrl").value = localStorage.getItem(LS_URL) || "";
-      $("inpSecret").value = localStorage.getItem(LS_SECRET) || "";
-      $("qrWrap").style.display = "none";
-      $("settingsModal").classList.add("open");
-    }
-
-    function switchTab(t) {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === t));
-      document.querySelectorAll(".view-pane").forEach((p) => p.classList.toggle("active", p.id === `pane-${t}`));
-      playFx("tap");
-    }
-
+    function openSettings() { $("inpUrl").value = localStorage.getItem(LS_URL) || ""; $("inpSecret").value = localStorage.getItem(LS_SECRET) || ""; $("qrWrap").style.display = "none"; $("settingsModal").classList.add("open"); }
+    function switchTab(t) { document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === t)); document.querySelectorAll(".view-pane").forEach((p) => p.classList.toggle("active", p.id === `pane-${t}`)); playFx("tap"); }
     function exportCsv() {
       if (!filteredEvents.length) { showToast("⚠️ ไม่มีข้อมูลให้ส่งออก"); return; }
       const cols = ["timestamp","event_type","mode","status","attempts","duration_sec","otp_latency_sec","net_latency_ms","cpu_pct","ram_pct","disk_c_free_gb","disk_d_free_gb","uptime_hr","folder_mb","next_run_at","error"];
       const lines = [cols.join(",")];
       filteredEvents.forEach((r) => lines.push(cols.map((c) => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(",")));
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" }));
-      a.download = `auto_wifi_events_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" })); a.download = `auto_wifi_events_${new Date().toISOString().slice(0,10)}.csv`; a.click();
       playFx("chime"); showToast("📥 ดาวน์โหลด CSV แล้ว!");
     }
 
     const COMMANDS = [
       { label: "🔄 รีเฟรชข้อมูลทันที", kbd: "R", fn: () => loadData(false) },
+      { label: "🩺 สั่ง PC ทำ Dry Check (#41)", kbd: "H", fn: () => sendWebCommand("cmd_check") },
+      { label: "📸 สั่ง PC แคปหน้าจอเข้า TG (#41)", kbd: "X", fn: () => sendWebCommand("cmd_screen") },
       { label: "🎨 สลับธีมสี (รวม Midnight Pop)", kbd: "T", fn: () => $("btnTheme").click() },
       { label: "🖌️ เปิด Custom Theme Studio", kbd: "C", fn: () => $("btnStudio").click() },
       { label: "📸 บันทึกการ์ดสรุปเป็น PNG", kbd: "P", fn: downloadPngSnapshot },
       { label: "⚖️ เปรียบเทียบ 2 รอบการทำงาน", kbd: "V", fn: openCompareModal },
       { label: "🧩 เปิด/ปิดโหมดจัดเรียงการ์ด Bento", kbd: "L", fn: () => $("btnLayout").click() },
-      { label: "🧪 ไปแท็บ SLA & Error Lab", kbd: "3", fn: () => switchTab("studio") },
       { label: "⚙️ ตั้งค่า & สร้าง QR แชร์เครื่องอื่น", kbd: ",", fn: openSettings }
     ];
 
@@ -1370,16 +984,14 @@
       $("cmdModal").classList.add("open");
     }
 
-    // ---- Bindings ----
+    // Bind Web Command Buttons (#41)
+    document.querySelectorAll("[data-wcmd]").forEach((btn) => {
+      btn.addEventListener("click", () => sendWebCommand(btn.dataset.wcmd, btn.dataset.confirm || ""));
+    });
+
     document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-    $("mascot").addEventListener("click", () => {
-      const m = $("mascot"); m.classList.remove("pop"); void m.offsetWidth; m.classList.add("pop");
-      playFx("chime"); const r = m.getBoundingClientRect(); spawnConfetti(r.left + r.width/2, r.top + r.height/2);
-    });
-    $("speedoBox").addEventListener("click", () => {
-      playFx("tap"); $("speedoNeedle").style.transform = "rotate(90deg)";
-      setTimeout(() => renderSpeedometer(allEvents.length ? allEvents[allEvents.length - 1].net_latency_ms : null), 260);
-    });
+    $("mascot").addEventListener("click", () => { const m = $("mascot"); m.classList.remove("pop"); void m.offsetWidth; m.classList.add("pop"); playFx("chime"); const r = m.getBoundingClientRect(); spawnConfetti(r.left+r.width/2, r.top+r.height/2); });
+    $("speedoBox").addEventListener("click", () => { playFx("tap"); $("speedoNeedle").style.transform = "rotate(90deg)"; setTimeout(() => renderSpeedometer(allEvents.length ? allEvents[allEvents.length-1].net_latency_ms : null), 260); });
     $("btnCmd").addEventListener("click", () => { playFx("tap"); openCmdPalette(); });
     $("btnCloseCmd").addEventListener("click", () => $("cmdModal").classList.remove("open"));
     $("btnTheme").addEventListener("click", () => { themeIdx = (themeIdx + 1) % THEMES.length; applyTheme(); playFx("tap"); showToast(`🎨 ${THEME_NAMES[themeIdx]}`); });
@@ -1387,93 +999,41 @@
     $("btnSnap").addEventListener("click", downloadPngSnapshot);
     $("btnCompare").addEventListener("click", openCompareModal);
     $("btnCloseCompare").addEventListener("click", () => $("compareModal").classList.remove("open"));
-
-    // #49 Studio Modal
     $("btnStudio").addEventListener("click", () => { playFx("tap"); $("studioModal").classList.add("open"); });
     $("btnCloseStudio").addEventListener("click", () => $("studioModal").classList.remove("open"));
-    $("btnSaveCustomTheme").addEventListener("click", () => {
-      localStorage.setItem(LS_CUSTOM, JSON.stringify({ bg: $("colBg").value, orange: $("colOrange").value, mint: $("colMint").value, yellow: $("colYellow").value }));
-      applyCustomColors(); $("studioModal").classList.remove("open"); playFx("chime"); showToast("🖌️ บันทึกสีธีมส่วนตัวแล้ว!");
-    });
-    $("btnResetCustomTheme").addEventListener("click", () => {
-      localStorage.removeItem(LS_CUSTOM); applyTheme(); $("studioModal").classList.remove("open"); showToast("♻️ รีเซ็ตสีธีมกลับค่าเดิมแล้ว");
-    });
-
-    // #57 Toggle Bento Reorder Mode
+    $("btnSaveCustomTheme").addEventListener("click", () => { localStorage.setItem(LS_CUSTOM, JSON.stringify({ bg: $("colBg").value, orange: $("colOrange").value, mint: $("colMint").value, yellow: $("colYellow").value })); applyCustomColors(); $("studioModal").classList.remove("open"); playFx("chime"); showToast("🖌️ บันทึกสีธีมส่วนตัวแล้ว!"); });
+    $("btnResetCustomTheme").addEventListener("click", () => { localStorage.removeItem(LS_CUSTOM); applyTheme(); $("studioModal").classList.remove("open"); showToast("♻️ รีเซ็ตสีธีมแล้ว"); });
     $("btnLayout").addEventListener("click", () => {
-      layoutEditMode = !layoutEditMode;
-      $("btnLayout").classList.toggle("primary", layoutEditMode);
-      $("btnLayout").textContent = layoutEditMode ? "✅ เสร็จสิ้น" : "🧩 เรียงการ์ด";
+      layoutEditMode = !layoutEditMode; $("btnLayout").classList.toggle("primary", layoutEditMode); $("btnLayout").textContent = layoutEditMode ? "✅ เสร็จสิ้น" : "🧩 เรียงการ์ด";
       document.querySelectorAll(".bento-block").forEach((b) => { b.classList.toggle("edit-layout", layoutEditMode); b.draggable = layoutEditMode; });
-      playFx("tap");
-      showToast(layoutEditMode ? "🧩 ลากการ์ดหรือกดปุ่ม ⬆️/⬇️ เพื่อจัดเรียงตามใจชอบ" : "✅ บันทึกผังการ์ดเรียบร้อย!");
+      playFx("tap"); showToast(layoutEditMode ? "🧩 ลากหรือกด ⬆️/⬇️ เพื่อจัดเรียงการ์ด" : "✅ บันทึกผังการ์ดเรียบร้อย!");
     });
-
-    // #54 Browser Live Notification
     $("btnBrowserNotif").addEventListener("click", async () => {
-      if (!("Notification" in window)) { showToast("⚠️ เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือนเว็บ"); return; }
-      if (!browserNotifOn) {
-        const perm = await Notification.requestPermission();
-        if (perm !== "granted") { showToast("⚠️ กรุณาอนุญาตการแจ้งเตือนในเบราว์เซอร์ก่อน"); return; }
-        browserNotifOn = true;
-      } else { browserNotifOn = false; }
-      $("btnBrowserNotif").classList.toggle("active", browserNotifOn);
-      $("btnBrowserNotif").textContent = browserNotifOn ? "🔔 แจ้งเตือนเว็บ: เปิด" : "🔔 แจ้งเตือนเว็บ: ปิด";
-      playFx("tap");
+      if (!("Notification" in window)) { showToast("⚠️ เบราว์เซอร์นี้ไม่รองรับ"); return; }
+      if (!browserNotifOn) { const perm = await Notification.requestPermission(); if (perm !== "granted") { showToast("⚠️ กรุณาอนุญาตการแจ้งเตือนก่อน"); return; } browserNotifOn = true; }
+      else browserNotifOn = false;
+      $("btnBrowserNotif").classList.toggle("active", browserNotifOn); $("btnBrowserNotif").textContent = browserNotifOn ? "🔔 แจ้งเตือนเว็บ: เปิด" : "🔔 แจ้งเตือนเว็บ: ปิด"; playFx("tap");
     });
-
-    // #51 Share Config QR
     $("btnGenQr").addEventListener("click", () => {
-      const u = $("inpUrl").value.trim(), s = $("inpSecret").value.trim();
-      if (!u || !s) { showToast("⚠️ กรุณากรอก URL และ Secret ก่อนสร้าง QR"); return; }
+      const u = $("inpUrl").value.trim(), s = $("inpSecret").value.trim(); if (!u || !s) { showToast("⚠️ กรุณากรอก URL และ Secret ก่อน"); return; }
       const shareUrl = `${location.origin}${location.pathname}#cfg=${encodeURIComponent(btoa(JSON.stringify({ u, s })))}`;
-      $("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shareUrl)}`;
-      $("qrWrap").style.display = "block"; playFx("chime");
+      $("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shareUrl)}`; $("qrWrap").style.display = "block"; playFx("chime");
     });
-
-    $("btnDemo").addEventListener("click", () => {
-      demoMode = !demoMode; $("btnDemo").classList.toggle("primary", demoMode);
-      $("btnDemo").textContent = demoMode ? "📡 ข้อมูลจริง" : "🎮 จำลอง"; playFx("tap"); loadData(false);
-    });
+    $("btnDemo").addEventListener("click", () => { demoMode = !demoMode; $("btnDemo").classList.toggle("primary", demoMode); $("btnDemo").textContent = demoMode ? "📡 ข้อมูลจริง" : "🎮 จำลอง"; playFx("tap"); loadData(false); });
     $("btnRefresh").addEventListener("click", () => { playFx("tap"); loadData(false); });
     $("btnSettings").addEventListener("click", () => { playFx("tap"); openSettings(); });
     $("btnCancelModal").addEventListener("click", () => $("settingsModal").classList.remove("open"));
-    $("btnSaveModal").addEventListener("click", () => {
-      const u = $("inpUrl").value.trim(), s = $("inpSecret").value.trim();
-      if (!u || !s) { showToast("⚠️ กรุณากรอกให้ครบ"); return; }
-      localStorage.setItem(LS_URL, u); localStorage.setItem(LS_SECRET, s);
-      demoMode = false; $("settingsModal").classList.remove("open"); playFx("chime"); loadData(false);
-    });
+    $("btnSaveModal").addEventListener("click", () => { const u = $("inpUrl").value.trim(), s = $("inpSecret").value.trim(); if (!u || !s) { showToast("⚠️ กรุณากรอกให้ครบ"); return; } localStorage.setItem(LS_URL, u); localStorage.setItem(LS_SECRET, s); demoMode = false; $("settingsModal").classList.remove("open"); playFx("chime"); loadData(false); });
     $("btnCloseDetail").addEventListener("click", () => $("detailModal").classList.remove("open"));
-    $("btnCopyDetail").addEventListener("click", async () => {
-      if (!selectedDetailRow) return;
-      const r = selectedDetailRow;
-      try { await navigator.clipboard.writeText(`[Auto Wi-Fi] ${fmtDateTime(r.timestamp)} | ${r.event_type} | ${r.status} | ${r.duration_sec} วิ`); playFx("chime"); showToast("📋 คัดลอกแล้ว!"); } catch (_) {}
-    });
-    $("autoRefreshPill").addEventListener("click", () => {
-      autoRefreshOn = !autoRefreshOn; autoRefreshLeft = 60;
-      $("autoRefreshPill").className = `pill ${autoRefreshOn ? "ok" : "warn"}`;
-      $("autoRefreshPill").textContent = autoRefreshOn ? "⏱️ ออโต้ 60 วิ" : "⏸️ หยุดออโต้";
-    });
-    $("slaChips").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
-      $("slaChips").querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active"); slaDays = Number(b.dataset.days); playFx("tap"); renderSlaAndErrors();
-    }));
-    $("rangeChips").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
-      $("rangeChips").querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active"); chartRange = Number(b.dataset.range); playFx("tap"); renderCharts();
-    }));
+    $("btnCopyDetail").addEventListener("click", async () => { if (!selectedDetailRow) return; const r = selectedDetailRow; try { await navigator.clipboard.writeText(`[Auto Wi-Fi] ${fmtDateTime(r.timestamp)} | ${r.event_type} | ${r.status} | ${r.duration_sec} วิ`); playFx("chime"); showToast("📋 คัดลอกแล้ว!"); } catch (_) {} });
+    $("autoRefreshPill").addEventListener("click", () => { autoRefreshOn = !autoRefreshOn; autoRefreshLeft = 60; $("autoRefreshPill").className = `pill ${autoRefreshOn ? "ok" : "warn"}`; $("autoRefreshPill").textContent = autoRefreshOn ? "⏱️ ออโต้ 60 วิ" : "⏸️ หยุดออโต้"; });
+    $("slaChips").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { $("slaChips").querySelectorAll(".chip").forEach((x) => x.classList.remove("active")); b.classList.add("active"); slaDays = Number(b.dataset.days); playFx("tap"); renderSlaAndErrors(); }));
+    $("rangeChips").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { $("rangeChips").querySelectorAll(".chip").forEach((x) => x.classList.remove("active")); b.classList.add("active"); chartRange = Number(b.dataset.range); playFx("tap"); renderCharts(); }));
     $("btnChartType").addEventListener("click", () => { durationChartType = durationChartType === "bar" ? "line" : "bar"; playFx("tap"); renderCharts(); });
-    $("filterChips").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
-      $("filterChips").querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active"); currentFilter = b.dataset.filter; playFx("tap"); renderTable();
-    }));
+    $("filterChips").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { $("filterChips").querySelectorAll(".chip").forEach((x) => x.classList.remove("active")); b.classList.add("active"); currentFilter = b.dataset.filter; playFx("tap"); renderTable(); }));
     $("searchBox").addEventListener("input", (e) => { searchQuery = e.target.value; renderTable(); });
     $("btnExportCsv").addEventListener("click", exportCsv);
-
-    [$("settingsModal"), $("detailModal"), $("cmdModal"), $("studioModal"), $("compareModal")].forEach((m) => {
-      m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); });
-    });
+    [$("settingsModal"), $("detailModal"), $("cmdModal"), $("studioModal"), $("compareModal")].forEach((m) => m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); }));
 
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmdPalette(); return; }
@@ -1486,11 +1046,7 @@
       else if (k === "/") { e.preventDefault(); $("searchBox").focus(); }
     });
 
-    initDraggableBento();
-    applyTheme();
-    applySoundBtn();
-    loadData(true);
-
+    initDraggableBento(); applyTheme(); applySoundBtn(); loadData(true);
     setInterval(() => {
       updateCountdown();
       if (autoRefreshOn && !demoMode) {
