@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Auto Wi-Fi" />
-  <title>Auto Wi-Fi Sentinel — V3.5 Ultra</title>
+  <title>Auto Wi-Fi Sentinel — V3.7 Power Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -38,41 +38,17 @@
     }
 
     body[data-theme="candy"] {
-      --bg: #FFF0F6;
-      --dot: #F4C6D7;
-      --c-mint: #7BF1A8;
-      --c-orange: #FF7597;
-      --c-sky: #8ECAE6;
-      --c-yellow: #FFE66D;
-      --c-lilac: #C77DFF;
+      --bg: #FFF0F6; --dot: #F4C6D7;
+      --c-mint: #7BF1A8; --c-orange: #FF7597; --c-sky: #8ECAE6; --c-yellow: #FFE66D; --c-lilac: #C77DFF;
     }
-
     body[data-theme="matcha"] {
-      --bg: #F3FBE7;
-      --dot: #CFE3B4;
-      --c-mint: #80ED99;
-      --c-orange: #FF9F1C;
-      --c-sky: #64DFDF;
-      --c-yellow: #F4F15D;
-      --c-lilac: #B8C0FF;
+      --bg: #F3FBE7; --dot: #CFE3B4;
+      --c-mint: #80ED99; --c-orange: #FF9F1C; --c-sky: #64DFDF; --c-yellow: #F4F15D; --c-lilac: #B8C0FF;
     }
-
-    /* #50 Dark Clay-Brutal: Midnight Pop */
     body[data-theme="midnight"] {
-      --bg: #111524;
-      --dot: #26304D;
-      --surface: #1B2238;
-      --surface-alt: #232C47;
-      --ink: #070911;
-      --muted: #A9B8DC;
-      --row-hover: #273252;
-      --row-line: #2C385A;
-      --c-mint: #00F5D4;
-      --c-orange: #FF6B9D;
-      --c-sky: #4CC9F0;
-      --c-yellow: #FEE440;
-      --c-lilac: #B57BFF;
-      --c-coral: #FF4D6D;
+      --bg: #111524; --dot: #26304D; --surface: #1B2238; --surface-alt: #232C47;
+      --ink: #070911; --muted: #A9B8DC; --row-hover: #273252; --row-line: #2C385A;
+      --c-mint: #00F5D4; --c-orange: #FF6B9D; --c-sky: #4CC9F0; --c-yellow: #FEE440; --c-lilac: #B57BFF; --c-coral: #FF4D6D;
       --clay-in: inset 3px 3px 8px rgba(255,255,255,0.14), inset -4px -5px 9px rgba(0,0,0,0.45);
       color: #F4F7FF;
     }
@@ -91,7 +67,8 @@
     body[data-theme="midnight"] .detail-item,
     body[data-theme="midnight"] .insight-item,
     body[data-theme="midnight"] .search-input,
-    body[data-theme="midnight"] .field input { background: #141A2D; color: #F4F7FF; }
+    body[data-theme="midnight"] .field input,
+    body[data-theme="midnight"] .field select { background: #141A2D; color: #F4F7FF; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
@@ -112,34 +89,19 @@
     .wrap { max-width: 1180px; margin: 0 auto; position: relative; }
 
     .clay-card {
-      background: var(--surface);
-      border: var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--clay-in), var(--brutal-lg);
-      padding: 18px 20px;
-      position: relative;
+      background: var(--surface); border: var(--border); border-radius: var(--radius-lg);
+      box-shadow: var(--clay-in), var(--brutal-lg); padding: 18px 20px; position: relative;
     }
 
     .clay-btn {
-      font-family: "Anuphan", sans-serif;
-      font-weight: 700;
-      font-size: 0.84rem;
-      color: var(--ink);
-      background: var(--surface);
-      border: var(--border);
-      border-radius: var(--radius-sm);
+      font-family: "Anuphan", sans-serif; font-weight: 700; font-size: 0.82rem;
+      color: var(--ink); background: var(--surface); border: var(--border); border-radius: var(--radius-sm);
       box-shadow: inset 3px 3px 6px rgba(255,255,255,0.65), inset -3px -3px 6px rgba(27,23,37,0.12), var(--brutal-md);
-      padding: 8px 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.1s cubic-bezier(.2,.9,.3,1.4), box-shadow 0.1s ease;
-      user-select: none;
+      padding: 8px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: transform 0.1s cubic-bezier(.2,.9,.3,1.4), box-shadow 0.1s ease; user-select: none;
     }
     .clay-btn:hover { transform: translate(-1px, -1px); }
     .clay-btn:active { transform: translate(3px, 3px); box-shadow: inset 2px 2px 5px rgba(27,23,37,0.15), 1px 1px 0 var(--ink); }
-    .clay-btn:focus-visible { outline: 3px dashed var(--c-orange); outline-offset: 3px; }
     .clay-btn.primary { background: var(--c-orange); }
     .clay-btn.mint { background: var(--c-mint); }
     .clay-btn.sky { background: var(--c-sky); }
@@ -149,118 +111,70 @@
     .clay-btn:disabled { opacity: 0.6; cursor: wait; }
 
     .pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 11px; border-radius: 999px;
-      border: 2.5px solid var(--ink);
-      box-shadow: inset 2px 2px 5px rgba(255,255,255,0.6), 2px 2px 0 var(--ink);
-      font-size: 0.77rem; font-weight: 700; background: var(--c-sky);
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px;
+      border: 2.5px solid var(--ink); box-shadow: inset 2px 2px 5px rgba(255,255,255,0.6), 2px 2px 0 var(--ink);
+      font-size: 0.76rem; font-weight: 700; background: var(--c-sky);
     }
     .pill.ok { background: var(--c-mint); }
     .pill.err { background: var(--c-coral); color: #FFF; }
     .pill.warn { background: var(--c-yellow); }
     .pill.demo { background: var(--c-lilac); }
 
-    /* Header & Mascot Mood (#52) */
-    header {
-      display: flex; flex-wrap: wrap; gap: 12px;
-      align-items: center; justify-content: space-between;
-      margin-bottom: 14px;
-    }
+    header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .mascot {
-      width: 58px; height: 58px; border-radius: 20px;
-      background: var(--c-yellow);
-      border: var(--border);
-      box-shadow: var(--clay-in), var(--brutal-md);
-      display: grid; place-items: center;
-      font-size: 1.75rem; cursor: pointer;
-      position: relative; user-select: none;
-      transition: transform 0.15s cubic-bezier(.2,1.6,.4,1), background 0.25s;
+      width: 58px; height: 58px; border-radius: 20px; background: var(--c-yellow);
+      border: var(--border); box-shadow: var(--clay-in), var(--brutal-md);
+      display: grid; place-items: center; font-size: 1.75rem; cursor: pointer; position: relative; user-select: none;
     }
     .mascot-mood {
-      position: absolute; bottom: -6px; right: -6px;
-      width: 24px; height: 24px; border-radius: 50%;
-      background: #FFF; border: 2px solid var(--ink);
-      display: grid; place-items: center; font-size: 0.85rem;
+      position: absolute; bottom: -6px; right: -6px; width: 24px; height: 24px; border-radius: 50%;
+      background: #FFF; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 0.85rem;
       box-shadow: 2px 2px 0 var(--ink);
     }
     .mascot.mood-ok { background: var(--c-mint); }
     .mascot.mood-warn { background: var(--c-yellow); }
-    .mascot.mood-err { background: var(--c-coral); animation: wiggle 0.6s infinite; }
+    .mascot.mood-err { background: var(--c-coral); }
     .mascot.mood-demo { background: var(--c-lilac); }
     .mascot.pop { animation: jelly 0.55s ease; }
     @keyframes jelly {
-      0% { transform: scale(1); }
-      30% { transform: scale(1.22, 0.82); }
-      55% { transform: scale(0.88, 1.16); }
-      75% { transform: scale(1.06, 0.95); }
-      100% { transform: scale(1); }
+      0% { transform: scale(1); } 30% { transform: scale(1.22, 0.82); }
+      55% { transform: scale(0.88, 1.16); } 75% { transform: scale(1.06, 0.95); } 100% { transform: scale(1); }
     }
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-5deg); }
-      75% { transform: rotate(5deg); }
-    }
-    .brand h1 { font-size: 1.32rem; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .brand h1 { font-size: 1.3rem; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .brand-sub { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 
-    /* Main Tabs (#44) */
-    .main-tabs {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
-      margin-bottom: 16px;
-    }
+    .main-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .tab-group { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn.active { background: var(--c-orange); transform: translate(-1px, -1px); }
+    .tab-btn.active { background: var(--c-orange); }
     .view-pane { display: none; }
     .view-pane.active { display: block; }
 
-    /* Hero Bento */
-    .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-bottom: 16px; }
+    /* #57 Draggable Bento Blocks */
+    .bento-block { margin-bottom: 16px; position: relative; transition: transform 0.15s; }
+    .bento-block.edit-layout { outline: 3px dashed var(--c-orange); outline-offset: 4px; border-radius: var(--radius-lg); cursor: grab; }
+    .bento-block.drag-over { transform: scale(1.01); outline-color: var(--c-mint); }
+    .reorder-bar {
+      display: none; position: absolute; top: -14px; right: 16px; z-index: 15;
+      gap: 6px; align-items: center;
+    }
+    .bento-block.edit-layout .reorder-bar { display: flex; }
+
+    .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
     @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
 
-    .hero-console {
-      background: var(--c-orange);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    }
+    .hero-console { background: var(--c-orange); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
     .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
     .hero-title { font-size: 0.9rem; font-weight: 700; }
-    .countdown-big {
-      font-size: clamp(2.2rem, 5.5vw, 3.3rem);
-      font-weight: 700; line-height: 1.05;
-      text-shadow: 3px 3px 0 rgba(255,255,255,0.4);
-    }
+    .countdown-big { font-size: clamp(2.2rem, 5.5vw, 3.3rem); font-weight: 700; line-height: 1.05; text-shadow: 3px 3px 0 rgba(255,255,255,0.4); }
 
-    /* #46 24h Next-Run Timeline */
-    .timeline-box {
-      background: rgba(255,255,255,0.78);
-      border: var(--border); border-radius: var(--radius-md);
-      padding: 10px 12px;
-      box-shadow: inset 2px 2px 5px rgba(27,23,37,0.12);
-    }
-    .timeline-labels {
-      display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700;
-      margin-bottom: 6px; color: #1B1725;
-    }
-    .timeline-track {
-      position: relative; height: 18px; background: #FFF;
-      border: 2.5px solid var(--ink); border-radius: 999px; overflow: hidden;
-    }
-    .timeline-window {
-      position: absolute; top: 0; bottom: 0; left: 71%; width: 29%;
-      background: repeating-linear-gradient(45deg, rgba(253,224,71,0.55), rgba(253,224,71,0.55) 6px, rgba(255,255,255,0.5) 6px, rgba(255,255,255,0.5) 12px);
-      border-left: 2px dashed var(--ink);
-    }
-    .timeline-fill {
-      position: absolute; top: 0; bottom: 0; left: 0; width: 0%;
-      background: var(--c-mint); border-right: 2.5px solid var(--ink);
-      transition: width 0.5s ease;
-    }
-    .timeline-target {
-      position: absolute; top: -2px; bottom: -2px; width: 6px;
-      background: var(--c-coral); border: 1.5px solid var(--ink);
-      border-radius: 4px; left: 85%; transform: translateX(-50%);
-    }
+    .timeline-box { background: rgba(255,255,255,0.78); border: var(--border); border-radius: var(--radius-md); padding: 10px 12px; }
+    .timeline-labels { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700; margin-bottom: 6px; color: #1B1725; }
+    .timeline-track { position: relative; height: 18px; background: #FFF; border: 2.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+    .timeline-window { position: absolute; top: 0; bottom: 0; left: 71%; width: 29%; background: repeating-linear-gradient(45deg, rgba(253,224,71,0.55), rgba(253,224,71,0.55) 6px, rgba(255,255,255,0.5) 6px, rgba(255,255,255,0.5) 12px); border-left: 2px dashed var(--ink); }
+    .timeline-fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0%; background: var(--c-mint); border-right: 2.5px solid var(--ink); transition: width 0.5s ease; }
+    .timeline-target { position: absolute; top: -2px; bottom: -2px; width: 6px; background: var(--c-coral); border: 1.5px solid var(--ink); border-radius: 4px; left: 85%; transform: translateX(-50%); }
 
     .kpi-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .kpi-tile { padding: 14px 16px; border-radius: var(--radius-md); }
@@ -272,20 +186,16 @@
     .kpi-val { font-size: 1.6rem; font-weight: 700; line-height: 1.15; }
     .kpi-sub { font-size: 0.76rem; font-weight: 600; margin-top: 4px; opacity: 0.88; }
 
-    /* #42 Streak & Badges + #45 3D Clay Speedometer */
-    .ultra-row { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 16px; margin-bottom: 16px; }
-    @media (max-width: 880px) { .ultra-row { grid-template-columns: 1fr; } }
+    .ultra-row, .mid-row, .charts-grid, .studio-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    .charts-grid, .studio-grid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 880px) { .ultra-row, .mid-row, .charts-grid, .studio-grid { grid-template-columns: 1fr; } }
 
     .badge-rack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .clay-badge {
       padding: 7px 12px; border-radius: 16px; border: 2.5px solid var(--ink);
-      box-shadow: var(--clay-in), 3px 3px 0 var(--ink);
-      font-size: 0.8rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--c-yellow); color: #1B1725;
-      transition: transform 0.12s;
+      box-shadow: var(--clay-in), 3px 3px 0 var(--ink); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; background: var(--c-yellow); color: #1B1725;
     }
-    .clay-badge:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
     .clay-badge.locked { background: var(--surface-alt); color: var(--muted); opacity: 0.55; filter: grayscale(0.8); }
 
     .speedo-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
@@ -293,73 +203,52 @@
     .speedo-needle { transform-origin: 110px 108px; transition: transform 0.7s cubic-bezier(.2,1.35,.4,1); }
     .speedo-readout { font-size: 1.35rem; font-weight: 700; margin-top: -6px; }
 
-    /* #43 24h Heatmap + #47 Smart Insights */
-    .mid-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-bottom: 16px; }
-    @media (max-width: 880px) { .mid-row { grid-template-columns: 1fr; } }
-
-    .heatmap-grid {
-      display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin-top: 8px;
-    }
+    .heatmap-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin-top: 8px; }
     @media (max-width: 520px) { .heatmap-grid { grid-template-columns: repeat(6, 1fr); } }
     .hm-cell {
       aspect-ratio: 1 / 1; border-radius: 10px; border: 2px solid var(--ink);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 0.7rem; font-weight: 700; cursor: pointer;
-      background: var(--bg); color: var(--muted);
-      box-shadow: inset 2px 2px 4px rgba(255,255,255,0.5), 2px 2px 0 var(--ink);
-      transition: transform 0.1s;
+      font-size: 0.7rem; font-weight: 700; cursor: pointer; background: var(--bg); color: var(--muted);
+      box-shadow: 2px 2px 0 var(--ink);
     }
-    .hm-cell:hover { transform: translate(-1px, -1px); }
     .hm-cell.lv1 { background: #BBF7D0; color: #1B1725; }
     .hm-cell.lv2 { background: var(--c-mint); color: #1B1725; }
     .hm-cell.lv-warn { background: var(--c-yellow); color: #1B1725; }
     .hm-cell.lv-err { background: var(--c-coral); color: #FFF; }
 
-    .insight-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+    .insight-list, .err-diag-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
     .insight-item {
       background: var(--bg); border: 2.5px solid var(--ink); border-radius: var(--radius-sm);
-      padding: 9px 12px; font-size: 0.83rem; font-weight: 600;
-      box-shadow: 3px 3px 0 var(--ink);
+      padding: 9px 12px; font-size: 0.83rem; font-weight: 600; box-shadow: 3px 3px 0 var(--ink);
       display: flex; gap: 8px; align-items: flex-start;
     }
 
-    /* Telemetry Gauges */
-    .telemetry-card { margin-bottom: 16px; }
-    .sec-head {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 12px;
-    }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .sec-head h2 { font-size: 1.02rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .gauge-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
     @media (max-width: 920px) { .gauge-grid { grid-template-columns: repeat(2, 1fr); } }
     .gauge-box {
       background: var(--bg); border: 2.5px solid var(--ink); border-radius: var(--radius-sm);
-      padding: 10px 12px; box-shadow: inset 2px 2px 5px rgba(255,255,255,0.4), 3px 3px 0 var(--ink);
+      padding: 10px 12px; box-shadow: 3px 3px 0 var(--ink);
     }
     .gauge-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
     .mini-bar { height: 10px; background: #FFF; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
     .mini-fill { height: 100%; background: var(--c-mint); transition: width 0.5s ease; }
 
-    /* Charts & Table */
-    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-    @media (max-width: 880px) { .charts-grid { grid-template-columns: 1fr; } }
     .chart-box { position: relative; height: 235px; width: 100%; }
     .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip {
       font-family: "Anuphan", sans-serif; font-weight: 700; font-size: 0.76rem;
       padding: 5px 10px; border-radius: 999px; border: 2.5px solid var(--ink);
-      background: var(--bg); color: var(--ink); cursor: pointer;
-      box-shadow: 2px 2px 0 var(--ink); transition: transform 0.1s;
+      background: var(--bg); color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
     }
-    .chip:active { transform: translate(2px, 2px); box-shadow: none; }
     .chip.active { background: var(--c-yellow); }
 
     .table-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .search-input {
-      font-family: "Anuphan", sans-serif; font-size: 0.86rem; font-weight: 600;
-      padding: 8px 14px; border-radius: var(--radius-sm);
-      border: var(--border); background: var(--bg); color: var(--ink);
-      box-shadow: var(--brutal-sm); min-width: 220px; flex: 1; max-width: 340px;
+      font-family: "Anuphan", sans-serif; font-size: 0.85rem; font-weight: 600;
+      padding: 8px 14px; border-radius: var(--radius-sm); border: var(--border);
+      background: var(--bg); color: var(--ink); box-shadow: var(--brutal-sm); min-width: 210px; flex: 1; max-width: 320px;
     }
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: var(--border); border-radius: var(--radius-md); background: var(--surface); }
     table { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 720px; }
@@ -371,41 +260,33 @@
     td.err-col { white-space: normal; max-width: 230px; color: #E11D48; font-weight: 600; }
 
     .banner-err {
-      display: none; background: var(--c-coral); color: #FFF;
-      border: var(--border); border-radius: var(--radius-md);
-      box-shadow: var(--brutal-md); padding: 12px 16px;
+      display: none; background: var(--c-coral); color: #FFF; border: var(--border);
+      border-radius: var(--radius-md); box-shadow: var(--brutal-md); padding: 12px 16px;
       margin-bottom: 16px; font-weight: 700; font-size: 0.88rem;
     }
 
-    /* Modals + #53 Command Palette */
+    /* Modals */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(17,21,36,0.62);
-      backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center;
-      padding: 16px; z-index: 60;
+      position: fixed; inset: 0; background: rgba(17,21,36,0.62); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      background: var(--surface); border: var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--clay-in), 8px 8px 0 var(--ink);
-      padding: 22px; width: 100%; max-width: 490px;
-      max-height: 88vh; overflow-y: auto;
-      animation: popIn 0.18s cubic-bezier(.2,1.3,.4,1);
+      background: var(--surface); border: var(--border); border-radius: var(--radius-lg);
+      box-shadow: var(--clay-in), 8px 8px 0 var(--ink); padding: 22px; width: 100%; max-width: 520px;
+      max-height: 88vh; overflow-y: auto; animation: popIn 0.18s cubic-bezier(.2,1.3,.4,1);
     }
-    @keyframes popIn {
-      from { transform: scale(0.92) translateY(8px); opacity: 0; }
-      to { transform: scale(1) translateY(0); opacity: 1; }
-    }
+    @keyframes popIn { from { transform: scale(0.92) translateY(8px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
     .modal h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
     .modal p { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
-    .field input {
-      width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
-      border: var(--border); background: var(--bg); color: var(--ink);
-      font-family: "Anuphan", sans-serif; font-size: 0.88rem; font-weight: 600;
+    .field input, .field select {
+      width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: var(--border);
+      background: var(--bg); color: var(--ink); font-family: "Anuphan", sans-serif; font-size: 0.86rem; font-weight: 600;
     }
+    .color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .color-grid input[type="color"] { height: 42px; padding: 4px; cursor: pointer; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
     .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .detail-item { background: var(--bg); border: 2px solid var(--ink); border-radius: 12px; padding: 8px 10px; font-size: 0.82rem; }
@@ -414,25 +295,21 @@
 
     .cmd-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .cmd-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 12px; border-radius: 12px; border: 2.5px solid var(--ink);
-      background: var(--bg); cursor: pointer; font-weight: 700; font-size: 0.86rem;
-      box-shadow: 3px 3px 0 var(--ink);
+      display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;
+      border-radius: 12px; border: 2.5px solid var(--ink); background: var(--bg);
+      cursor: pointer; font-weight: 700; font-size: 0.85rem; box-shadow: 3px 3px 0 var(--ink);
     }
     .cmd-row:hover { background: var(--c-yellow); color: #1B1725; }
-    .kbd {
-      font-family: "Fredoka", monospace; font-size: 0.75rem;
-      padding: 2px 7px; border-radius: 6px; border: 2px solid var(--ink);
-      background: #FFF; color: #1B1725;
-    }
+    .kbd { font-family: "Fredoka", monospace; font-size: 0.75rem; padding: 2px 7px; border-radius: 6px; border: 2px solid var(--ink); background: #FFF; color: #1B1725; }
+
+    .sla-big { font-size: 2.5rem; font-weight: 700; line-height: 1.1; margin: 6px 0; }
+    .qr-box { text-align: center; padding: 12px; background: #FFF; border: var(--border); border-radius: var(--radius-md); margin-top: 10px; }
+    .qr-box img { max-width: 210px; border-radius: 8px; }
 
     .toast-stack { position: fixed; bottom: 20px; right: 20px; z-index: 80; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
     .toast {
-      background: var(--c-yellow); color: #1B1725;
-      border: var(--border); border-radius: var(--radius-sm);
-      box-shadow: var(--clay-in), var(--brutal-md);
-      padding: 10px 14px; font-size: 0.84rem; font-weight: 700;
-      animation: popIn 0.2s ease;
+      background: var(--c-yellow); color: #1B1725; border: var(--border); border-radius: var(--radius-sm);
+      box-shadow: var(--clay-in), var(--brutal-md); padding: 10px 14px; font-size: 0.84rem; font-weight: 700; animation: popIn 0.2s ease;
     }
     .confetti-dot { position: fixed; width: 11px; height: 11px; border: 2px solid var(--ink); border-radius: 4px; pointer-events: none; z-index: 90; }
 
@@ -451,268 +328,300 @@
         </div>
         <div>
           <h1>Auto Wi-Fi Sentinel <span id="statusPill" class="pill">กำลังโหลด...</span></h1>
-          <div class="brand-sub" id="lastUpdated">V3.5 Ultra • กด Ctrl+K เปิดคีย์ลัดได้เลย</div>
+          <div class="brand-sub" id="lastUpdated">V3.7 Power Studio • กด Ctrl+K เปิดคีย์ลัด</div>
         </div>
       </div>
       <div class="toolbar">
-        <button id="btnCmd" class="clay-btn" title="เปิด Command Palette (Ctrl+K)">⌘ คำสั่ง</button>
-        <button id="btnTheme" class="clay-btn lilac" title="สลับ 4 ธีมสี (คีย์ T)">🎨 ธีมสี</button>
-        <button id="btnSound" class="clay-btn yellow" title="สลับชุดเสียงกดปุ่ม (คีย์ S)">🔊 Clay Pop</button>
-        <button id="btnDemo" class="clay-btn sky" title="สลับดูข้อมูลจำลอง (คีย์ D)">🎮 จำลอง</button>
-        <button id="btnRefresh" class="clay-btn mint" title="รีเฟรช (คีย์ R)">🔄 รีเฟรช</button>
+        <button id="btnCmd" class="clay-btn">⌘ คำสั่ง</button>
+        <button id="btnTheme" class="clay-btn lilac">🎨 ธีมสี</button>
+        <button id="btnStudio" class="clay-btn sky" title="แต่งสีธีมส่วนตัว (#49)">🖌️ แต่งสี</button>
+        <button id="btnSound" class="clay-btn yellow">🔊 Clay Pop</button>
+        <button id="btnSnap" class="clay-btn primary" title="บันทึกการ์ดสรุปเป็น PNG (#60)">📸 PNG</button>
+        <button id="btnLayout" class="clay-btn" title="จัดเรียงการ์ด Bento (#57)">🧩 เรียงการ์ด</button>
+        <button id="btnDemo" class="clay-btn">🎮 จำลอง</button>
+        <button id="btnRefresh" class="clay-btn mint">🔄 รีเฟรช</button>
         <button id="btnSettings" class="clay-btn">⚙️</button>
       </div>
     </header>
 
     <div id="errBanner" class="banner-err"></div>
 
-    <!-- #44 Main View Switcher -->
+    <!-- Main View Switcher -->
     <div class="main-tabs">
       <div class="tab-group">
         <button class="clay-btn tab-btn active" data-tab="live">📡 Live Console</button>
-        <button class="clay-btn tab-btn" data-tab="daily">📊 สรุปรายวัน (Daily Summary)</button>
+        <button class="clay-btn tab-btn" data-tab="daily">📊 สรุปรายวัน</button>
+        <button class="clay-btn tab-btn" data-tab="studio">🧪 SLA &amp; Error Lab</button>
       </div>
-      <span id="streakPill" class="pill ok">🔥 Streak: - รอบติด</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button id="btnBrowserNotif" class="chip" title="เปิดแจ้งเตือนเบราว์เซอร์ (#54)">🔔 แจ้งเตือนเว็บ: ปิด</button>
+        <span id="streakPill" class="pill ok">🔥 Streak: - รอบติด</span>
+      </div>
     </div>
 
-    <!-- ==================== TAB 1: LIVE CONSOLE ==================== -->
+    <!-- ==================== TAB 1: LIVE CONSOLE (Draggable Bento #57) ==================== -->
     <div id="pane-live" class="view-pane active">
-      <section class="hero-grid">
-        <div class="clay-card hero-console">
-          <div class="hero-top">
-            <div>
-              <div class="hero-title">⏳ นับถอยหลังสู่รอบต่ออายุถัดไป (สุ่ม 10–14 ชม.)</div>
-              <div class="countdown-big num" id="kpiCountdown">--:--:--</div>
-            </div>
-            <span id="autoRefreshPill" class="pill ok" style="cursor:pointer">⏱️ ออโต้ 60 วิ</span>
+      <div id="bentoContainer">
+        <!-- Block 1: Hero -->
+        <div class="bento-block" data-block="hero">
+          <div class="reorder-bar">
+            <button class="chip move-up">⬆️</button>
+            <button class="chip move-down">⬇️</button>
           </div>
-
-          <!-- #46 24h Next-Run Timeline -->
-          <div class="timeline-box">
-            <div class="timeline-labels">
-              <span id="tlStart">รอบล่าสุด: -</span>
-              <span>โซนสุ่ม 10–14 ชม.</span>
-              <span id="tlEnd">เป้าหมาย: -</span>
-            </div>
-            <div class="timeline-track">
-              <div class="timeline-window"></div>
-              <div id="cycleBar" class="timeline-fill"></div>
-              <div id="tlTargetPin" class="timeline-target" title="จุดเป้าหมายสุ่มรอบถัดไป"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="kpi-stack">
-          <div class="clay-card kpi-tile mint">
-            <div class="kpi-label">อัตราความสำเร็จ</div>
-            <div class="kpi-val num" id="kpiRate">-</div>
-            <div class="kpi-sub" id="kpiCount">รอข้อมูล RENEW</div>
-          </div>
-          <div class="clay-card kpi-tile sky">
-            <div class="kpi-label">ความเร็วเฉลี่ย / รอบ</div>
-            <div class="kpi-val num" id="kpiAvgDur">-</div>
-            <div class="kpi-sub" id="kpiAvgOtp">OTP เฉลี่ย: -</div>
-          </div>
-          <div class="clay-card kpi-tile yellow wide">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-              <div>
-                <div class="kpi-label">สถานะล่าสุด</div>
-                <div class="kpi-val num" id="kpiStatus">-</div>
+          <section class="hero-grid">
+            <div class="clay-card hero-console">
+              <div class="hero-top">
+                <div>
+                  <div class="hero-title">⏳ นับถอยหลังสู่รอบต่ออายุถัดไป (สุ่ม 10–14 ชม.)</div>
+                  <div class="countdown-big num" id="kpiCountdown">--:--:--</div>
+                </div>
+                <span id="autoRefreshPill" class="pill ok" style="cursor:pointer">⏱️ ออโต้ 60 วิ</span>
               </div>
-              <div style="text-align:right">
-                <div class="kpi-label">Net Latency ล่าสุด</div>
-                <div class="kpi-val num" id="kpiNetNow">-</div>
+              <div class="timeline-box">
+                <div class="timeline-labels">
+                  <span id="tlStart">ล่าสุด: -</span>
+                  <span>โซนสุ่ม 10–14 ชม.</span>
+                  <span id="tlEnd">เป้าหมาย: -</span>
+                </div>
+                <div class="timeline-track">
+                  <div class="timeline-window"></div>
+                  <div id="cycleBar" class="timeline-fill"></div>
+                  <div id="tlTargetPin" class="timeline-target"></div>
+                </div>
               </div>
             </div>
-            <div class="kpi-sub" id="kpiMode">-</div>
-          </div>
-        </div>
-      </section>
 
-      <!-- #42 Streak & 3D Badges + #45 3D Clay Speedometer -->
-      <section class="ultra-row">
-        <div class="clay-card">
-          <div class="sec-head">
-            <h2>🏆 สถิติต่อเนื่อง &amp; เหรียญตราดินปั้น</h2>
-            <span class="pill warn" id="bestStreakPill">สถิติสูงสุด: 0 รอบ</span>
-          </div>
-          <p style="font-size:0.83rem;color:var(--muted)">แตะที่เหรียญตราเพื่อดูเงื่อนไขการปลดล็อก</p>
-          <div id="badgeRack" class="badge-rack"></div>
-        </div>
-
-        <div class="clay-card">
-          <div class="sec-head">
-            <h2>🧭 เกจความเร็วเน็ต (3D Clay Gauge)</h2>
-            <span class="pill ok" id="speedoZone">รอข้อมูล</span>
-          </div>
-          <div id="speedoBox" class="speedo-wrap" title="แตะเพื่อทดสอบเข็มเกจ">
-            <svg class="speedo-svg" viewBox="0 0 220 126">
-              <path d="M 22 108 A 88 88 0 0 1 82 24" fill="none" stroke="#6EE7B7" stroke-width="18" stroke-linecap="round"/>
-              <path d="M 88 23 A 88 88 0 0 1 148 29" fill="none" stroke="#FDE047" stroke-width="18" stroke-linecap="round"/>
-              <path d="M 154 33 A 88 88 0 0 1 198 108" fill="none" stroke="#FB7185" stroke-width="18" stroke-linecap="round"/>
-              <path d="M 22 108 A 88 88 0 0 1 198 108" fill="none" stroke="#1B1725" stroke-width="3" stroke-dasharray="3 6"/>
-              <g id="speedoNeedle" class="speedo-needle" style="transform:rotate(-90deg)">
-                <polygon points="106,108 114,108 111,28 109,28" fill="#1B1725"/>
-                <circle cx="110" cy="108" r="11" fill="#FF8A5B" stroke="#1B1725" stroke-width="3"/>
-              </g>
-            </svg>
-            <div class="speedo-readout num" id="speedoVal">-- ms</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- #43 24h Activity Heatmap + #47 Smart Anomaly Insights -->
-      <section class="mid-row">
-        <div class="clay-card">
-          <div class="sec-head">
-            <h2>🗓️ 24h Activity Heatmap (ช่วงเวลาทำงาน)</h2>
-            <span class="sub" style="font-size:0.76rem;color:var(--muted)">แตะช่องเพื่อดูจำนวนรอบในชั่วโมงนั้น</span>
-          </div>
-          <div id="heatmapGrid" class="heatmap-grid"></div>
-        </div>
-
-        <div class="clay-card">
-          <div class="sec-head">
-            <h2>🧠 Smart Anomaly Insights</h2>
-            <span class="pill">วิเคราะห์อัตโนมัติ</span>
-          </div>
-          <div id="insightList" class="insight-list"></div>
-        </div>
-      </section>
-
-      <!-- PC Telemetry -->
-      <section class="clay-card telemetry-card">
-        <div class="sec-head">
-          <h2>🖥️ สุขภาพเครื่อง PC หน้างาน (Telemetry ล่าสุด)</h2>
-          <span class="pill" id="telUptimePill">Uptime: -</span>
-        </div>
-        <div class="gauge-grid">
-          <div class="gauge-box">
-            <div class="gauge-top"><span>CPU</span><span class="num" id="telCpu">-</span></div>
-            <div class="mini-bar"><div id="barCpu" class="mini-fill" style="width:0%"></div></div>
-          </div>
-          <div class="gauge-box">
-            <div class="gauge-top"><span>RAM</span><span class="num" id="telRam">-</span></div>
-            <div class="mini-bar"><div id="barRam" class="mini-fill" style="width:0%"></div></div>
-          </div>
-          <div class="gauge-box">
-            <div class="gauge-top"><span>ดิสก์ C: ว่าง</span><span class="num" id="telDiskC">-</span></div>
-            <div class="mini-bar"><div id="barDiskC" class="mini-fill" style="width:75%"></div></div>
-          </div>
-          <div class="gauge-box">
-            <div class="gauge-top"><span>ดิสก์ D: ว่าง</span><span class="num" id="telDiskD">-</span></div>
-            <div class="mini-bar"><div id="barDiskD" class="mini-fill" style="width:85%"></div></div>
-          </div>
-          <div class="gauge-box">
-            <div class="gauge-top"><span>โฟลเดอร์ Log</span><span class="num" id="telFolder">-</span></div>
-            <div class="mini-bar"><div id="barFolder" class="mini-fill" style="width:15%"></div></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Charts -->
-      <section class="charts-grid">
-        <div class="clay-card">
-          <div class="sec-head">
-            <h2>📈 แนวโน้ม Latency (เน็ต ms / OTP วิ)</h2>
-            <div class="chip-group" id="rangeChips">
-              <button class="chip" data-range="10">10 รอบ</button>
-              <button class="chip active" data-range="25">25 รอบ</button>
-              <button class="chip" data-range="50">50 รอบ</button>
+            <div class="kpi-stack">
+              <div class="clay-card kpi-tile mint">
+                <div class="kpi-label">อัตราความสำเร็จ</div>
+                <div class="kpi-val num" id="kpiRate">-</div>
+                <div class="kpi-sub" id="kpiCount">รอข้อมูล RENEW</div>
+              </div>
+              <div class="clay-card kpi-tile sky">
+                <div class="kpi-label">ความเร็วเฉลี่ย / รอบ</div>
+                <div class="kpi-val num" id="kpiAvgDur">-</div>
+                <div class="kpi-sub" id="kpiAvgOtp">OTP เฉลี่ย: -</div>
+              </div>
+              <div class="clay-card kpi-tile yellow wide">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+                  <div>
+                    <div class="kpi-label">สถานะล่าสุด</div>
+                    <div class="kpi-val num" id="kpiStatus">-</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div class="kpi-label">Net Latency ล่าสุด</div>
+                    <div class="kpi-val num" id="kpiNetNow">-</div>
+                  </div>
+                </div>
+                <div class="kpi-sub" id="kpiMode">-</div>
+              </div>
             </div>
-          </div>
-          <div class="chart-box"><canvas id="latencyChart"></canvas></div>
+          </section>
         </div>
 
-        <div class="clay-card">
-          <div class="sec-head">
-            <h2>⏱️ ระยะเวลาต่ออายุต่อรอบ</h2>
-            <button id="btnChartType" class="chip active">📊 แท่ง / เส้น</button>
+        <!-- Block 2: Badges & Speedometer -->
+        <div class="bento-block" data-block="ultra">
+          <div class="reorder-bar">
+            <button class="chip move-up">⬆️</button>
+            <button class="chip move-down">⬇️</button>
           </div>
-          <div class="chart-box"><canvas id="durationChart"></canvas></div>
+          <section class="ultra-row">
+            <div class="clay-card">
+              <div class="sec-head">
+                <h2>🏆 สถิติต่อเนื่อง &amp; เหรียญตราดินปั้น</h2>
+                <span class="pill warn" id="bestStreakPill">สถิติสูงสุด: 0 รอบ</span>
+              </div>
+              <div id="badgeRack" class="badge-rack"></div>
+            </div>
+            <div class="clay-card">
+              <div class="sec-head">
+                <h2>🧭 เกจความเร็วเน็ต (3D Clay Gauge)</h2>
+                <span class="pill ok" id="speedoZone">รอข้อมูล</span>
+              </div>
+              <div id="speedoBox" class="speedo-wrap">
+                <svg class="speedo-svg" viewBox="0 0 220 126">
+                  <path d="M 22 108 A 88 88 0 0 1 82 24" fill="none" stroke="#6EE7B7" stroke-width="18" stroke-linecap="round"/>
+                  <path d="M 88 23 A 88 88 0 0 1 148 29" fill="none" stroke="#FDE047" stroke-width="18" stroke-linecap="round"/>
+                  <path d="M 154 33 A 88 88 0 0 1 198 108" fill="none" stroke="#FB7185" stroke-width="18" stroke-linecap="round"/>
+                  <path d="M 22 108 A 88 88 0 0 1 198 108" fill="none" stroke="#1B1725" stroke-width="3" stroke-dasharray="3 6"/>
+                  <g id="speedoNeedle" class="speedo-needle" style="transform:rotate(-90deg)">
+                    <polygon points="106,108 114,108 111,28 109,28" fill="#1B1725"/>
+                    <circle cx="110" cy="108" r="11" fill="#FF8A5B" stroke="#1B1725" stroke-width="3"/>
+                  </g>
+                </svg>
+                <div class="speedo-readout num" id="speedoVal">-- ms</div>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
 
-      <!-- Event Table -->
-      <section class="clay-card">
-        <div class="sec-head">
-          <h2>📜 ประวัติ Event ทั้งหมด <span class="pill" id="rowCountLabel">0 แถว</span></h2>
-          <button id="btnExportCsv" class="clay-btn yellow">📥 ส่งออก CSV</button>
-        </div>
-        <div class="table-controls">
-          <div class="chip-group" id="filterChips">
-            <button class="chip active" data-filter="ALL">ทั้งหมด</button>
-            <button class="chip" data-filter="RENEW">RENEW</button>
-            <button class="chip" data-filter="BOOT">BOOT</button>
-            <button class="chip" data-filter="FAILED">FAILED</button>
+        <!-- Block 3: Heatmap & Insights -->
+        <div class="bento-block" data-block="mid">
+          <div class="reorder-bar">
+            <button class="chip move-up">⬆️</button>
+            <button class="chip move-down">⬇️</button>
           </div>
-          <input id="searchBox" class="search-input" type="search" placeholder="🔍 ค้นหา (กด / เพื่อโฟกัส)..." />
+          <section class="mid-row">
+            <div class="clay-card">
+              <div class="sec-head">
+                <h2>🗓️ 24h Activity Heatmap</h2>
+                <span style="font-size:0.75rem;color:var(--muted)">แตะช่องเพื่อดูจำนวนรอบ</span>
+              </div>
+              <div id="heatmapGrid" class="heatmap-grid"></div>
+            </div>
+            <div class="clay-card">
+              <div class="sec-head">
+                <h2>🧠 Smart Anomaly Insights</h2>
+                <span class="pill">วิเคราะห์อัตโนมัติ</span>
+              </div>
+              <div id="insightList" class="insight-list"></div>
+            </div>
+          </section>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>เวลา</th>
-                <th>ประเภท</th>
-                <th>สถานะ</th>
-                <th>รอบ</th>
-                <th>รวม (วิ)</th>
-                <th>OTP (วิ)</th>
-                <th>เน็ต (ms)</th>
-                <th>รอบถัดไป</th>
-                <th>หมายเหตุ / Error</th>
-              </tr>
-            </thead>
-            <tbody id="eventTbody">
-              <tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">กำลังรอข้อมูล... กดปุ่ม "🎮 จำลอง" เพื่อลองเล่นได้ทันที</td></tr>
-            </tbody>
-          </table>
+
+        <!-- Block 4: Telemetry -->
+        <div class="bento-block" data-block="telemetry">
+          <div class="reorder-bar">
+            <button class="chip move-up">⬆️</button>
+            <button class="chip move-down">⬇️</button>
+          </div>
+          <section class="clay-card">
+            <div class="sec-head">
+              <h2>🖥️ สุขภาพเครื่อง PC หน้างาน</h2>
+              <span class="pill" id="telUptimePill">Uptime: -</span>
+            </div>
+            <div class="gauge-grid">
+              <div class="gauge-box"><div class="gauge-top"><span>CPU</span><span class="num" id="telCpu">-</span></div><div class="mini-bar"><div id="barCpu" class="mini-fill" style="width:0%"></div></div></div>
+              <div class="gauge-box"><div class="gauge-top"><span>RAM</span><span class="num" id="telRam">-</span></div><div class="mini-bar"><div id="barRam" class="mini-fill" style="width:0%"></div></div></div>
+              <div class="gauge-box"><div class="gauge-top"><span>ดิสก์ C: ว่าง</span><span class="num" id="telDiskC">-</span></div><div class="mini-bar"><div class="mini-fill" style="width:75%"></div></div></div>
+              <div class="gauge-box"><div class="gauge-top"><span>ดิสก์ D: ว่าง</span><span class="num" id="telDiskD">-</span></div><div class="mini-bar"><div class="mini-fill" style="width:85%"></div></div></div>
+              <div class="gauge-box"><div class="gauge-top"><span>โฟลเดอร์ Log</span><span class="num" id="telFolder">-</span></div><div class="mini-bar"><div class="mini-fill" style="width:15%"></div></div></div>
+            </div>
+          </section>
         </div>
-      </section>
+
+        <!-- Block 5: Charts -->
+        <div class="bento-block" data-block="charts">
+          <div class="reorder-bar">
+            <button class="chip move-up">⬆️</button>
+            <button class="chip move-down">⬇️</button>
+          </div>
+          <section class="charts-grid">
+            <div class="clay-card">
+              <div class="sec-head">
+                <h2>📈 แนวโน้ม Latency (เน็ต ms / OTP วิ)</h2>
+                <div class="chip-group" id="rangeChips">
+                  <button class="chip" data-range="10">10 รอบ</button>
+                  <button class="chip active" data-range="25">25 รอบ</button>
+                  <button class="chip" data-range="50">50 รอบ</button>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="latencyChart"></canvas></div>
+            </div>
+            <div class="clay-card">
+              <div class="sec-head">
+                <h2>⏱️ ระยะเวลาต่ออายุต่อรอบ</h2>
+                <button id="btnChartType" class="chip active">📊 แท่ง / เส้น</button>
+              </div>
+              <div class="chart-box"><canvas id="durationChart"></canvas></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Block 6: Event Table -->
+        <div class="bento-block" data-block="table">
+          <div class="reorder-bar">
+            <button class="chip move-up">⬆️</button>
+            <button class="chip move-down">⬇️</button>
+          </div>
+          <section class="clay-card">
+            <div class="sec-head">
+              <h2>📜 ประวัติ Event ทั้งหมด <span class="pill" id="rowCountLabel">0 แถว</span></h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button id="btnCompare" class="clay-btn lilac">⚖️ เทียบ 2 รอบ</button>
+                <button id="btnExportCsv" class="clay-btn yellow">📥 ส่งออก CSV</button>
+              </div>
+            </div>
+            <div class="table-controls">
+              <div class="chip-group" id="filterChips">
+                <button class="chip active" data-filter="ALL">ทั้งหมด</button>
+                <button class="chip" data-filter="RENEW">RENEW</button>
+                <button class="chip" data-filter="BOOT">BOOT</button>
+                <button class="chip" data-filter="FAILED">FAILED</button>
+              </div>
+              <input id="searchBox" class="search-input" type="search" placeholder="🔍 ค้นหา (กด / เพื่อโฟกัส)..." />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>เวลา</th><th>ประเภท</th><th>สถานะ</th><th>รอบ</th><th>รวม (วิ)</th><th>OTP (วิ)</th><th>เน็ต (ms)</th><th>รอบถัดไป</th><th>หมายเหตุ / Error</th></tr>
+                </thead>
+                <tbody id="eventTbody">
+                  <tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">กำลังรอข้อมูล...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
 
-    <!-- ==================== TAB 2: DAILY SUMMARY (#44) ==================== -->
+    <!-- ==================== TAB 2: DAILY SUMMARY ==================== -->
     <div id="pane-daily" class="view-pane">
       <section class="clay-card" style="margin-bottom:16px">
         <div class="sec-head">
-          <h2>📊 กราฟสรุปรายวัน / รายสัปดาห์ (จากชีต Daily_Summary)</h2>
+          <h2>📊 กราฟสรุปรายวัน / รายสัปดาห์</h2>
           <span class="pill" id="dailyCountPill">0 แถว</span>
         </div>
         <div class="chart-box" style="height:260px"><canvas id="dailyChart"></canvas></div>
       </section>
-
       <section class="clay-card">
         <div class="sec-head"><h2>📅 ตารางสรุปสุขภาพรายวัน</h2></div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>วันที่</th>
-                <th>ช่วง</th>
-                <th>ทั้งหมด</th>
-                <th>ผ่าน</th>
-                <th>พลาด</th>
-                <th>% สำเร็จ</th>
-                <th>เฉลี่ยรวม (วิ)</th>
-                <th>OTP เฉลี่ย</th>
-                <th>เน็ตเฉลี่ย (ms)</th>
-                <th>หมายเหตุ</th>
-              </tr>
+              <tr><th>วันที่</th><th>ช่วง</th><th>ทั้งหมด</th><th>ผ่าน</th><th>พลาด</th><th>% สำเร็จ</th><th>เฉลี่ยรวม (วิ)</th><th>OTP เฉลี่ย</th><th>เน็ตเฉลี่ย (ms)</th><th>หมายเหตุ</th></tr>
             </thead>
-            <tbody id="dailyTbody">
-              <tr><td colspan="10" style="color:var(--muted);text-align:center;padding:24px">ยังไม่มีข้อมูล Daily_Summary</td></tr>
-            </tbody>
+            <tbody id="dailyTbody"><tr><td colspan="10" style="color:var(--muted);text-align:center;padding:24px">ยังไม่มีข้อมูล</td></tr></tbody>
           </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 3: SLA & ERROR LAB (#55 + #56) ==================== -->
+    <div id="pane-studio" class="view-pane">
+      <section class="studio-grid">
+        <div class="clay-card">
+          <div class="sec-head">
+            <h2>🏛️ Enterprise SLA Calculator (#55)</h2>
+            <div class="chip-group" id="slaChips">
+              <button class="chip active" data-days="7">7 วัน</button>
+              <button class="chip" data-days="30">30 วัน</button>
+              <button class="chip" data-days="90">90 วัน</button>
+            </div>
+          </div>
+          <div class="sla-big num" id="slaPct">100.00%</div>
+          <div style="margin-bottom:12px"><span id="slaTierPill" class="pill ok">🏆 Tier: Platinum</span></div>
+          <div id="slaGrid" class="detail-grid"></div>
+        </div>
+
+        <div class="clay-card">
+          <div class="sec-head">
+            <h2>🩺 Error Diagnostic Lab (#56)</h2>
+            <span id="errTotalPill" class="pill ok">0 Error</span>
+          </div>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px">จัดกลุ่มสาเหตุความล้มเหลวอัตโนมัติเพื่อหาคอขวดหลักของระบบ</p>
+          <div id="errDiagList" class="err-diag-list"></div>
         </div>
       </section>
     </div>
   </div>
 
-  <!-- Settings Modal -->
+  <!-- Settings + #51 Share Config QR Modal -->
   <div id="settingsModal" class="modal-bg">
     <div class="modal">
-      <h3>⚙️ เชื่อมต่อ Google Sheets Webhook</h3>
-      <p>ข้อมูลจะถูกเก็บไว้เฉพาะในเบราว์เซอร์เครื่องนี้ (localStorage) ไม่ถูกอัปโหลดขึ้น GitHub</p>
+      <h3>⚙️ เชื่อมต่อ Google Sheets &amp; แชร์ QR (#51)</h3>
+      <p>ข้อมูลเก็บไว้เฉพาะในเบราว์เซอร์เครื่องนี้ (localStorage) ไม่ถูกอัปโหลดขึ้น GitHub</p>
       <div class="field">
         <label for="inpUrl">Web App URL (ลงท้ายด้วย /exec)</label>
         <input id="inpUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
@@ -721,10 +630,51 @@
         <label for="inpSecret">Webhook Secret (wifi-secret-...)</label>
         <input id="inpSecret" type="password" placeholder="wifi-secret-..." />
       </div>
+      <div id="qrWrap" style="display:none">
+        <div class="qr-box">
+          <img id="qrImg" alt="Config QR Code" />
+          <p style="margin:8px 0 0;font-size:0.76rem;color:#BE123C;font-weight:700">⚠️ QR นี้มี Secret เชื่อมต่อของคุณ ใช้สแกนเฉพาะเครื่องส่วนตัวเท่านั้น</p>
+        </div>
+      </div>
       <div class="modal-actions">
-        <button id="btnTryDemoFromModal" class="clay-btn sky">🎮 โหมดจำลอง</button>
+        <button id="btnGenQr" class="clay-btn lilac">📱 สร้าง QR แชร์เครื่องอื่น</button>
         <button id="btnCancelModal" class="clay-btn">ปิด</button>
-        <button id="btnSaveModal" class="clay-btn primary">บันทึกและเชื่อมต่อ</button>
+        <button id="btnSaveModal" class="clay-btn primary">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- #49 Custom Theme Studio Modal -->
+  <div id="studioModal" class="modal-bg">
+    <div class="modal">
+      <h3>🖌️ Custom Theme Studio (#49)</h3>
+      <p>ปรับโทนสีส่วนตัวได้ตามใจชอบ บันทึกเก็บไว้ในเบราว์เซอร์ทันที</p>
+      <div class="color-grid">
+        <div class="field"><label>พื้นหลัง (BG)</label><input id="colBg" type="color" value="#FFF8EC" /></div>
+        <div class="field"><label>การ์ด Hero / ปุ่มหลัก</label><input id="colOrange" type="color" value="#FF8A5B" /></div>
+        <div class="field"><label>สีสำเร็จ (Mint)</label><input id="colMint" type="color" value="#6EE7B7" /></div>
+        <div class="field"><label>สีไฮไลต์ (Yellow)</label><input id="colYellow" type="color" value="#FDE047" /></div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnResetCustomTheme" class="clay-btn coral">รีเซ็ตค่าเริ่มต้น</button>
+        <button id="btnCloseStudio" class="clay-btn">ปิด</button>
+        <button id="btnSaveCustomTheme" class="clay-btn mint">บันทึกธีมส่วนตัว</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- #48 Compare Two Runs Modal -->
+  <div id="compareModal" class="modal-bg">
+    <div class="modal">
+      <h3>⚖️ เปรียบเทียบ 2 รอบการทำงาน (#48)</h3>
+      <p>เลือก 2 รอบที่ต้องการเทียบผล Duration, OTP, Net Latency และสุขภาพ PC</p>
+      <div class="detail-grid" style="margin-bottom:12px">
+        <div class="field"><label>รอบ A</label><select id="selRunA"></select></div>
+        <div class="field"><label>รอบ B</label><select id="selRunB"></select></div>
+      </div>
+      <div id="compareResult" class="detail-grid"></div>
+      <div class="modal-actions">
+        <button id="btnCloseCompare" class="clay-btn primary">ปิดหน้าต่าง</button>
       </div>
     </div>
   </div>
@@ -742,15 +692,13 @@
     </div>
   </div>
 
-  <!-- #53 Command Palette Modal (Ctrl+K) -->
+  <!-- Command Palette Modal -->
   <div id="cmdModal" class="modal-bg">
     <div class="modal">
       <h3>⌘ Command Palette &amp; คีย์ลัด</h3>
       <p>เลือกคำสั่งด่วน หรือกดปุ่มคีย์บอร์ดตามป้ายด้านขวา</p>
       <div class="cmd-list" id="cmdList"></div>
-      <div class="modal-actions">
-        <button id="btnCloseCmd" class="clay-btn">ปิด (Esc)</button>
-      </div>
+      <div class="modal-actions"><button id="btnCloseCmd" class="clay-btn">ปิด (Esc)</button></div>
     </div>
   </div>
 
@@ -760,7 +708,10 @@
     const LS_URL = "wifi_dash_webhook_url";
     const LS_SECRET = "wifi_dash_webhook_secret";
     const LS_THEME = "wifi_dash_theme";
+    const LS_CUSTOM = "wifi_dash_custom_theme";
     const LS_SOUND_PACK = "wifi_dash_sound_pack";
+    const LS_LAYOUT = "wifi_dash_layout_order";
+    const LS_CACHE = "wifi_dash_offline_cache";
 
     const THEMES = ["", "candy", "matcha", "midnight"];
     const THEME_NAMES = ["☀️ Sunny Pop", "🍬 Candy Sky", "🍋 Matcha Citrus", "🌙 Midnight Pop"];
@@ -769,28 +720,31 @@
 
     let themeIdx = Math.max(0, THEMES.indexOf(localStorage.getItem(LS_THEME) || ""));
     let soundIdx = Math.max(0, SOUND_PACKS.indexOf(localStorage.getItem(LS_SOUND_PACK) || "clay"));
-    let demoMode = false;
-    let autoRefreshOn = true;
-    let autoRefreshLeft = 60;
-    let chartRange = 25;
-    let durationChartType = "bar";
-    let currentFilter = "ALL";
-    let searchQuery = "";
-    let allEvents = [];
-    let dailyRows = [];
-    let filteredEvents = [];
-    let activeChartRows = [];
-    let selectedDetailRow = null;
-    let nextRunDate = null;
-    let lastRunDate = null;
-    let latencyChart = null;
-    let durationChart = null;
-    let dailyChart = null;
-    let audioCtx = null;
+    let demoMode = false, autoRefreshOn = true, autoRefreshLeft = 60;
+    let layoutEditMode = false, browserNotifOn = false, slaDays = 7;
+    let chartRange = 25, durationChartType = "bar", currentFilter = "ALL", searchQuery = "";
+    let allEvents = [], dailyRows = [], filteredEvents = [], activeChartRows = [];
+    let selectedDetailRow = null, nextRunDate = null, lastRunDate = null, lastNotifKey = "";
+    let latencyChart = null, durationChart = null, dailyChart = null, audioCtx = null;
 
     const $ = (id) => document.getElementById(id);
+    const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    const numOrNull = (v) => (v === "" || v === null || v === undefined ? null : (Number.isFinite(Number(v)) ? Number(v) : null));
 
-    // ---- #59 Tactile Sound Pack Synth ----
+    // ---- #51 Import Config from QR Hash on Load ----
+    (function importFromQrHash() {
+      try {
+        if (location.hash && location.hash.startsWith("#cfg=")) {
+          const decoded = JSON.parse(atob(decodeURIComponent(location.hash.slice(5))));
+          if (decoded.u && decoded.s) {
+            localStorage.setItem(LS_URL, decoded.u);
+            localStorage.setItem(LS_SECRET, decoded.s);
+            history.replaceState(null, "", location.pathname + location.search);
+          }
+        }
+      } catch (_) {}
+    })();
+
     function playFx(kind = "tap") {
       const pack = SOUND_PACKS[soundIdx];
       if (pack === "off") return;
@@ -798,16 +752,12 @@
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
         const now = audioCtx.currentTime;
-        const beep = (freq, endFreq, dur, type, vol, delay = 0) => {
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, now + delay);
-          osc.frequency.exponentialRampToValueAtTime(endFreq, now + delay + dur);
-          g.gain.setValueAtTime(vol, now + delay);
-          g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
-          osc.connect(g); g.connect(audioCtx.destination);
-          osc.start(now + delay); osc.stop(now + delay + dur);
+        const beep = (f1, f2, dur, type, vol, delay = 0) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = type; o.frequency.setValueAtTime(f1, now + delay);
+          o.frequency.exponentialRampToValueAtTime(f2, now + delay + dur);
+          g.gain.setValueAtTime(vol, now + delay); g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+          o.connect(g); g.connect(audioCtx.destination); o.start(now + delay); o.stop(now + delay + dur);
         };
         if (pack === "clay") {
           if (kind === "chime") { beep(523, 540, 0.08, "sine", 0.08, 0); beep(659, 680, 0.08, "sine", 0.08, 0.07); beep(784, 820, 0.14, "sine", 0.09, 0.14); }
@@ -816,41 +766,31 @@
           if (kind === "chime") { beep(587, 587, 0.06, "square", 0.05, 0); beep(880, 880, 0.06, "square", 0.05, 0.06); beep(1174, 1174, 0.12, "square", 0.05, 0.12); }
           else beep(720, 960, 0.05, "square", 0.045);
         } else if (pack === "mech") {
-          if (kind === "chime") { beep(240, 120, 0.03, "sawtooth", 0.07, 0); beep(320, 180, 0.04, "triangle", 0.08, 0.05); }
-          else beep(210, 95, 0.028, "sawtooth", 0.07);
+          beep(210, 95, 0.028, "sawtooth", 0.07);
         }
       } catch (_) {}
     }
 
-    function spawnConfetti(x, y, count = 18) {
+    function spawnConfetti(x, y, count = 16) {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const colors = ["#6EE7B7", "#FF8A5B", "#7DD3FC", "#FDE047", "#D8B4FE", "#FB7185"];
+      const cols = ["#6EE7B7", "#FF8A5B", "#7DD3FC", "#FDE047", "#D8B4FE", "#FB7185"];
       for (let i = 0; i < count; i++) {
-        const dot = document.createElement("div");
-        dot.className = "confetti-dot";
-        dot.style.background = colors[i % colors.length];
-        dot.style.left = `${x}px`; dot.style.top = `${y}px`;
-        document.body.appendChild(dot);
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-        const dist = 45 + Math.random() * 85;
-        dot.animate([
-          { transform: "translate(0,0) rotate(0deg) scale(1)", opacity: 1 },
-          { transform: `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist - 20}px) rotate(${(Math.random()-0.5)*360}deg) scale(0.3)`, opacity: 0 }
-        ], { duration: 680 + Math.random() * 220, easing: "cubic-bezier(.15,.85,.35,1)" })
-          .onfinish = () => dot.remove();
+        const d = document.createElement("div");
+        d.className = "confetti-dot"; d.style.background = cols[i % cols.length];
+        d.style.left = `${x}px`; d.style.top = `${y}px`; document.body.appendChild(d);
+        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5, dist = 45 + Math.random() * 80;
+        d.animate([
+          { transform: "translate(0,0) scale(1)", opacity: 1 },
+          { transform: `translate(${Math.cos(a)*dist}px, ${Math.sin(a)*dist - 20}px) rotate(${(Math.random()-0.5)*360}deg) scale(0.3)`, opacity: 0 }
+        ], { duration: 680, easing: "cubic-bezier(.15,.85,.35,1)" }).onfinish = () => d.remove();
       }
     }
 
     function showToast(text) {
       const el = document.createElement("div");
-      el.className = "toast";
-      el.textContent = text;
-      $("toastStack").appendChild(el);
-      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.25s"; setTimeout(() => el.remove(), 260); }, 2400);
+      el.className = "toast"; el.textContent = text; $("toastStack").appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.25s"; setTimeout(() => el.remove(), 260); }, 2500);
     }
-
-    const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    const numOrNull = (v) => (v === "" || v === null || v === undefined ? null : (Number.isFinite(Number(v)) ? Number(v) : null));
 
     function parseDateSafe(val) {
       if (!val) return null;
@@ -860,25 +800,35 @@
       const d = new Date(s.includes("T") ? s : s.replace(" ", "T"));
       return isNaN(d) ? null : d;
     }
-
     function fmtDateTime(val) {
-      const d = parseDateSafe(val);
-      if (!d) return String(val || "-");
+      const d = parseDateSafe(val); if (!d) return String(val || "-");
       const p = (n) => String(n).padStart(2, "0");
       return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
     }
-
     function fmtShort(val) {
-      const d = parseDateSafe(val);
-      if (!d) return "-";
+      const d = parseDateSafe(val); if (!d) return "-";
       const p = (n) => String(n).padStart(2, "0");
       return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
     }
-
     function showError(msg) {
       const el = $("errBanner");
       if (!msg) { el.style.display = "none"; el.textContent = ""; return; }
       el.style.display = "block"; el.textContent = "🚨 " + msg;
+    }
+
+    // ---- #49 Custom Theme Application ----
+    function applyCustomColors() {
+      const root = document.documentElement;
+      ["--bg", "--c-orange", "--c-mint", "--c-yellow"].forEach((v) => root.style.removeProperty(v));
+      try {
+        const saved = JSON.parse(localStorage.getItem(LS_CUSTOM) || "null");
+        if (saved) {
+          root.style.setProperty("--bg", saved.bg);
+          root.style.setProperty("--c-orange", saved.orange);
+          root.style.setProperty("--c-mint", saved.mint);
+          root.style.setProperty("--c-yellow", saved.yellow);
+        }
+      } catch (_) {}
     }
 
     function applyTheme() {
@@ -887,6 +837,7 @@
       else document.body.removeAttribute("data-theme");
       localStorage.setItem(LS_THEME, t);
       $("btnTheme").textContent = THEME_NAMES[themeIdx];
+      applyCustomColors();
       if (allEvents.length) renderCharts();
       if (dailyRows.length) renderDailyView();
     }
@@ -896,190 +847,292 @@
       $("btnSound").textContent = SOUND_LABELS[soundIdx];
     }
 
+    // ---- #57 Bento Layout Reorder & Persistence ----
+    function applySavedLayout() {
+      try {
+        const order = JSON.parse(localStorage.getItem(LS_LAYOUT) || "null");
+        if (!Array.isArray(order)) return;
+        const cont = $("bentoContainer");
+        order.forEach((key) => {
+          const el = cont.querySelector(`.bento-block[data-block="${key}"]`);
+          if (el) cont.appendChild(el);
+        });
+      } catch (_) {}
+    }
+
+    function saveLayoutOrder() {
+      const keys = Array.from($("bentoContainer").querySelectorAll(".bento-block")).map((el) => el.dataset.block);
+      localStorage.setItem(LS_LAYOUT, JSON.stringify(keys));
+    }
+
+    function initDraggableBento() {
+      const cont = $("bentoContainer");
+      let dragEl = null;
+      cont.querySelectorAll(".bento-block").forEach((blk) => {
+        blk.addEventListener("dragstart", () => { if (!layoutEditMode) return; dragEl = blk; blk.style.opacity = "0.5"; });
+        blk.addEventListener("dragend", () => { blk.style.opacity = "1"; cont.querySelectorAll(".bento-block").forEach((b) => b.classList.remove("drag-over")); saveLayoutOrder(); });
+        blk.addEventListener("dragover", (e) => { if (!layoutEditMode || !dragEl || dragEl === blk) return; e.preventDefault(); blk.classList.add("drag-over"); });
+        blk.addEventListener("dragleave", () => blk.classList.remove("drag-over"));
+        blk.addEventListener("drop", (e) => {
+          if (!layoutEditMode || !dragEl || dragEl === blk) return;
+          e.preventDefault(); blk.classList.remove("drag-over");
+          const nodes = Array.from(cont.children);
+          if (nodes.indexOf(dragEl) < nodes.indexOf(blk)) cont.insertBefore(dragEl, blk.nextSibling);
+          else cont.insertBefore(dragEl, blk);
+          playFx("tap"); saveLayoutOrder();
+        });
+        blk.querySelector(".move-up").addEventListener("click", () => {
+          if (blk.previousElementSibling) { cont.insertBefore(blk, blk.previousElementSibling); playFx("tap"); saveLayoutOrder(); }
+        });
+        blk.querySelector(".move-down").addEventListener("click", () => {
+          if (blk.nextElementSibling) { cont.insertBefore(blk.nextElementSibling, blk); playFx("tap"); saveLayoutOrder(); }
+        });
+      });
+      applySavedLayout();
+    }
+
     function buildDemoData() {
-      const now = Date.now();
-      const events = [];
-      for (let i = 19; i >= 0; i--) {
-        const ts = new Date(now - i * 11.3 * 3600 * 1000);
+      const now = Date.now(), events = [], daily = [];
+      for (let i = 24; i >= 0; i--) {
+        const ts = new Date(now - i * 11.4 * 3600 * 1000);
         const nxt = new Date(ts.getTime() + 11.7 * 3600 * 1000);
-        const isBoot = i === 12;
-        const isSlow = i === 5;
-        const isFail = i === 11;
+        const isBoot = i === 15, isSlow = i === 5, isFail = i === 11 || i === 19;
         events.push({
-          timestamp: ts.toISOString(),
-          event_type: isBoot ? "BOOT" : "RENEW",
+          timestamp: ts.toISOString(), event_type: isBoot ? "BOOT" : "RENEW",
           mode: isBoot ? "STARTUP" : (i === 3 ? "EMERGENCY" : "SCHEDULED"),
           status: isBoot ? "ONLINE" : (isFail ? "FAILED" : "SUCCESS"),
           attempts: isFail ? 3 : (isSlow ? 2 : 1),
           duration_sec: isBoot ? 0 : (isFail ? 395 : (isSlow ? 61.2 : +(21 + Math.random() * 8).toFixed(1))),
           otp_latency_sec: isBoot || isFail ? "" : (isSlow ? 48.5 : +(9 + Math.random() * 7).toFixed(1)),
           net_latency_ms: isFail ? "" : +(58 + Math.random() * 65).toFixed(1),
-          cpu_pct: +(5 + Math.random() * 19).toFixed(1),
-          ram_pct: +(47 + Math.random() * 16).toFixed(1),
-          disk_c_free_gb: 318.8, disk_d_free_gb: 1856.7,
-          uptime_hr: +(1200 + (19 - i) * 11.3).toFixed(1),
-          folder_mb: +(0.12 + (19 - i) * 0.02).toFixed(2),
-          next_run_at: nxt.toISOString(),
-          error: isFail ? "OTP Timeout 90s (ข้อมูลจำลอง)" : ""
+          cpu_pct: +(5 + Math.random() * 19).toFixed(1), ram_pct: +(47 + Math.random() * 16).toFixed(1),
+          disk_c_free_gb: 318.8, disk_d_free_gb: 1856.7, uptime_hr: +(1200 + (24 - i) * 11.4).toFixed(1),
+          folder_mb: +(0.12 + (24 - i) * 0.02).toFixed(2), next_run_at: nxt.toISOString(),
+          error: i === 11 ? "OTP Timeout 90s (จำลอง)" : (i === 19 ? "ConnectionResetError 10054 (จำลอง)" : "")
         });
       }
-      const daily = [];
       for (let d = 6; d >= 0; d--) {
         const dt = new Date(now - d * 86400 * 1000).toISOString().slice(0, 10);
-        const fail = d === 4 ? 1 : 0;
-        const total = 2 + fail;
-        daily.push({
-          date: dt, period: "DAILY", total_runs: total, success_count: 2, fail_count: fail,
-          success_rate_pct: +(2 / total * 100).toFixed(1),
-          avg_duration_sec: +(23 + Math.random() * 6).toFixed(1),
-          avg_otp_sec: +(11 + Math.random() * 4).toFixed(1),
-          avg_net_ms: +(72 + Math.random() * 35).toFixed(1),
-          folder_mb: 0.28, notes: "Demo Summary"
-        });
+        const fail = d === 4 ? 1 : 0, total = 2 + fail;
+        daily.push({ date: dt, period: "DAILY", total_runs: total, success_count: 2, fail_count: fail, success_rate_pct: +(2/total*100).toFixed(1), avg_duration_sec: +(23 + Math.random()*5).toFixed(1), avg_otp_sec: +(11 + Math.random()*4).toFixed(1), avg_net_ms: +(72 + Math.random()*30).toFixed(1), folder_mb: 0.28, notes: "Demo" });
       }
       return { events, daily };
     }
 
     function updateCountdown() {
       if (!nextRunDate) { $("kpiCountdown").textContent = "--:--:--"; $("cycleBar").style.width = "0%"; return; }
-      const nowMs = Date.now();
-      const diffSec = Math.floor((nextRunDate.getTime() - nowMs) / 1000);
+      const nowMs = Date.now(), diffSec = Math.floor((nextRunDate.getTime() - nowMs) / 1000);
       if (diffSec <= 0) { $("kpiCountdown").textContent = "ถึงรอบแล้ว!"; $("cycleBar").style.width = "100%"; return; }
       const h = Math.floor(diffSec / 3600), m = Math.floor((diffSec % 3600) / 60), s = diffSec % 60;
       const p = (n) => String(n).padStart(2, "0");
       $("kpiCountdown").textContent = `${p(h)}:${p(m)}:${p(s)}`;
       if (lastRunDate && nextRunDate > lastRunDate) {
-        const total = nextRunDate.getTime() - lastRunDate.getTime();
-        const elapsed = Math.max(0, nowMs - lastRunDate.getTime());
-        const pct = Math.min(100, Math.max(4, (elapsed / total) * 100));
+        const pct = Math.min(100, Math.max(4, ((nowMs - lastRunDate.getTime()) / (nextRunDate.getTime() - lastRunDate.getTime())) * 100));
         $("cycleBar").style.width = `${pct.toFixed(1)}%`;
       }
     }
 
-    // ---- #42 Streak & 3D Clay Badges ----
+    // ---- #55 SLA Calculator & #56 Error Diagnostic Lab ----
+    function renderSlaAndErrors() {
+      const cutoff = Date.now() - slaDays * 86400 * 1000;
+      const renewInWindow = allEvents.filter((r) => {
+        const d = parseDateSafe(r.timestamp);
+        return d && d.getTime() >= cutoff && String(r.event_type || "").toUpperCase() === "RENEW";
+      });
+      const total = renewInWindow.length;
+      const ok = renewInWindow.filter((r) => String(r.status || "").startsWith("SUCCESS")).length;
+      const fail = total - ok;
+      const pct = total ? (ok / total) * 100 : 100;
+      $("slaPct").textContent = `${pct.toFixed(2)}%`;
+
+      const tier = pct >= 99.5 ? ["🏆 Platinum (99.5%+)", "ok"] : (pct >= 98 ? ["🥇 Gold (98%+)", "ok"] : (pct >= 95 ? ["🥈 Silver (95%+)", "warn"] : ["⚠️ Needs Attention", "err"]));
+      $("slaTierPill").textContent = tier[0]; $("slaTierPill").className = `pill ${tier}`;
+
+      const estDowntimeMin = fail * 15;
+      const durs = renewInWindow.map((r) => numOrNull(r.duration_sec)).filter((x) => x !== null && x > 0);
+      const avgDur = durs.length ? (durs.reduce((a, b) => a + b, 0) / durs.length).toFixed(1) : "-";
+      $("slaGrid").innerHTML = [
+        ["ช่วงคำนวณ", `${slaDays} วันล่าสุด`],
+        ["จำนวนรอบ RENEW", `${total} รอบ (ผ่าน ${ok} / พลาด ${fail})`],
+        ["เวลาต่ออายุเฉลี่ย", `${avgDur} วินาที`],
+        ["ประมาณการ Downtime", `${estDowntimeMin} นาที`]
+      ].map(([k, v]) => `<div class="detail-item"><span>${escHtml(k)}</span><strong>${escHtml(v)}</strong></div>`).join("");
+
+      // #56 Error Diagnostic Categorization
+      const fails = allEvents.filter((r) => String(r.status || "").includes("FAIL") || (r.error && String(r.error).trim()));
+      $("errTotalPill").textContent = `${fails.length} Error`;
+      $("errTotalPill").className = `pill ${fails.length ? "err" : "ok"}`;
+      if (!fails.length) {
+        $("errDiagList").innerHTML = '<div class="insight-item"><span>🎉</span><span>ยอดเยี่ยม! ไม่พบประวัติ Error ในข้อมูลชุดนี้เลย</span></div>';
+        return;
+      }
+      const buckets = {};
+      fails.forEach((r) => {
+        const e = String(r.error || "Unknown").toLowerCase();
+        let cat = "อื่นๆ (Other)";
+        if (e.includes("otp") || e.includes("ntfy")) cat = "📩 OTP Timeout / ntfy.sh";
+        else if (e.includes("dom") || e.includes("locator")) cat = "🧩 Portal DOM เปลี่ยนแปลง";
+        else if (e.includes("10054") || e.includes("connection") || e.includes("reset")) cat = "🔌 Connection Reset / Firewall";
+        else if (e.includes("timeout") || e.includes("url")) cat = "⏳ Page Navigation Timeout";
+        if (!buckets[cat]) buckets[cat] = { count: 0, last: r.timestamp };
+        buckets[cat].count++;
+        buckets[cat].last = r.timestamp;
+      });
+      $("errDiagList").innerHTML = Object.entries(buckets)
+        .sort((a, b) => b.count - a.count)
+        .map(([cat, info]) => {
+          const share = ((info.count / fails.length) * 100).toFixed(0);
+          return `<div class="gauge-box">
+            <div class="gauge-top"><span>${escHtml(cat)}</span><span class="num">${info.count} ครั้ง (${share}%)</span></div>
+            <div class="mini-bar"><div class="mini-fill" style="width:${share}%;background:var(--c-coral)"></div></div>
+            <div style="font-size:0.74rem;color:var(--muted);margin-top:4px">ล่าสุด: ${escHtml(fmtDateTime(info.last))}</div>
+          </div>`;
+        }).join("");
+    }
+
+    // ---- #48 Compare Two Runs Modal ----
+    function openCompareModal() {
+      const candidates = [...allEvents].reverse().filter((r) => String(r.event_type || "").toUpperCase() === "RENEW");
+      const list = candidates.length >= 2 ? candidates : [...allEvents].reverse();
+      if (list.length < 2) { showToast("⚠️ ต้องมีข้อมูลอย่างน้อย 2 รอบเพื่อเปรียบเทียบ"); return; }
+      const opts = list.slice(0, 30).map((r, i) => `<option value="${i}">${escHtml(fmtShort(r.timestamp))} — ${escHtml(r.status)} (${escHtml(r.duration_sec || 0)} วิ)</option>`).join("");
+      $("selRunA").innerHTML = opts; $("selRunB").innerHTML = opts;
+      $("selRunA").value = "0"; $("selRunB").value = "1";
+      const renderCmp = () => {
+        const a = list[Number($("selRunA").value)], b = list[Number($("selRunB").value)];
+        const diffStr = (va, vb, unit) => {
+          const na = numOrNull(va), nb = numOrNull(vb);
+          if (na === null || nb === null) return `${va ?? "-"} vs ${vb ?? "-"}`;
+          const d = +(na - nb).toFixed(1);
+          return `${na} vs ${nb} ${unit} (${d >= 0 ? "+" : ""}${d})`;
+        };
+        $("compareResult").innerHTML = [
+          ["สถานะ (A vs B)", `${a.status} vs ${b.status}`],
+          ["เวลารวม", diffStr(a.duration_sec, b.duration_sec, "วิ")],
+          ["OTP Latency", diffStr(a.otp_latency_sec, b.otp_latency_sec, "วิ")],
+          ["Net Latency", diffStr(a.net_latency_ms, b.net_latency_ms, "ms")],
+          ["CPU %", diffStr(a.cpu_pct, b.cpu_pct, "%")],
+          ["RAM %", diffStr(a.ram_pct, b.ram_pct, "%")]
+        ].map(([k, v]) => `<div class="detail-item"><span>${escHtml(k)}</span><strong>${escHtml(v)}</strong></div>`).join("");
+      };
+      $("selRunA").onchange = renderCmp; $("selRunB").onchange = renderCmp;
+      renderCmp();
+      $("compareModal").classList.add("open");
+    }
+
+    // ---- #60 One-Click PNG Snapshot Card (HTML5 Canvas) ----
+    function downloadPngSnapshot() {
+      const cv = document.createElement("canvas");
+      cv.width = 1080; cv.height = 600;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#FFF8EC"; ctx.fillRect(0, 0, 1080, 600);
+      const drawCard = (x, y, w, h, bg) => {
+        ctx.fillStyle = "#1B1725"; ctx.beginPath(); ctx.roundRect(x + 8, y + 8, w, h, 26); ctx.fill();
+        ctx.fillStyle = bg; ctx.strokeStyle = "#1B1725"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(x, y, w, h, 26); ctx.fill(); ctx.stroke();
+      };
+      drawCard(40, 36, 1000, 110, "#FF8A5B");
+      ctx.fillStyle = "#1B1725"; ctx.font = "bold 36px sans-serif";
+      ctx.fillText("📡 Auto Wi-Fi Sentinel — Health Snapshot", 74, 96);
+      ctx.font = "600 20px sans-serif";
+      ctx.fillText(`Generated: ${fmtDateTime(new Date())}  |  Status: ${$("statusPill").textContent}`, 74, 130);
+
+      drawCard(40, 174, 314, 180, "#6EE7B7");
+      drawCard(383, 174, 314, 180, "#7DD3FC");
+      drawCard(726, 174, 314, 180, "#FDE047");
+
+      const putKpi = (x, label, val, sub) => {
+        ctx.fillStyle = "#1B1725"; ctx.font = "700 20px sans-serif"; ctx.fillText(label, x + 26, 220);
+        ctx.font = "bold 46px sans-serif"; ctx.fillText(val, x + 26, 285);
+        ctx.font = "600 18px sans-serif"; ctx.fillText(sub, x + 26, 326);
+      };
+      putKpi(40, "Success Rate", $("kpiRate").textContent, $("kpiCount").textContent);
+      putKpi(383, "Avg Duration", $("kpiAvgDur").textContent, $("kpiAvgOtp").textContent);
+      putKpi(726, "Next Renewal", $("kpiCountdown").textContent, $("streakPill").textContent);
+
+      drawCard(40, 384, 1000, 172, "#FFFFFF");
+      ctx.fillStyle = "#1B1725"; ctx.font = "bold 24px sans-serif";
+      ctx.fillText("🖥️ PC Telemetry & Network", 74, 434);
+      ctx.font = "600 22px sans-serif";
+      ctx.fillText(`Net Latency: ${$("kpiNetNow").textContent}   |   CPU: ${$("telCpu").textContent}   |   RAM: ${$("telRam").textContent}`, 74, 482);
+      ctx.fillText(`Disk C Free: ${$("telDiskC").textContent}   |   Disk D Free: ${$("telDiskD").textContent}   |   ${$("telUptimePill").textContent}`, 74, 524);
+
+      const a = document.createElement("a");
+      a.download = `auto_wifi_snapshot_${new Date().toISOString().slice(0, 10)}.png`;
+      a.href = cv.toDataURL("image/png");
+      a.click();
+      playFx("chime");
+      showToast("📸 บันทึกภาพการ์ดสรุป PNG เรียบร้อย!");
+    }
+
     function renderStreakAndBadges(renewRows) {
-      let cur = 0, best = 0, run = 0;
+      let best = 0, run = 0;
       for (const r of renewRows) {
         if (String(r.status || "").startsWith("SUCCESS")) { run++; best = Math.max(best, run); }
         else run = 0;
       }
-      cur = run;
-      $("streakPill").textContent = `🔥 Streak: ${cur} รอบติด`;
+      $("streakPill").textContent = `🔥 Streak: ${run} รอบติด`;
       $("bestStreakPill").textContent = `สถิติสูงสุด: ${best} รอบ`;
-
       const durs = renewRows.map((r) => numOrNull(r.duration_sec)).filter((x) => x !== null && x > 0);
       const avgDur = durs.length ? durs.reduce((a, b) => a + b, 0) / durs.length : 99;
       const anyFail = renewRows.some((r) => String(r.status || "").includes("FAIL"));
-
       const badges = [
-        { icon: "🌱", name: "First Spark", ok: renewRows.length >= 1, desc: "ต่ออายุอัตโนมัติสำเร็จอย่างน้อย 1 รอบ" },
-        { icon: "⚡", name: "5-Streak", ok: best >= 5, desc: "ผ่านต่อเนื่อง 5 รอบติดกัน" },
-        { icon: "🛡️", name: "10-Iron Guard", ok: best >= 10, desc: "ผ่านต่อเนื่อง 10 รอบติดกัน" },
-        { icon: "🚀", name: "Speed Demon", ok: durs.length > 0 && avgDur < 30, desc: "เวลาต่ออายุเฉลี่ยต่ำกว่า 30 วินาที" },
-        { icon: "💎", name: "Zero-Fail", ok: renewRows.length >= 3 && !anyFail, desc: "ไม่มีรอบล้มเหลวเลยในประวัติล่าสุด" }
+        { icon: "🌱", name: "First Spark", ok: renewRows.length >= 1, desc: "ผ่านอย่างน้อย 1 รอบ" },
+        { icon: "⚡", name: "5-Streak", ok: best >= 5, desc: "ผ่านติดกัน 5 รอบ" },
+        { icon: "🛡️", name: "10-Iron", ok: best >= 10, desc: "ผ่านติดกัน 10 รอบ" },
+        { icon: "🚀", name: "Speed Demon", ok: durs.length > 0 && avgDur < 30, desc: "เฉลี่ย < 30 วิ" },
+        { icon: "💎", name: "Zero-Fail", ok: renewRows.length >= 3 && !anyFail, desc: "ไม่เคยพลาดเลย" }
       ];
-      $("badgeRack").innerHTML = badges.map((b, i) =>
-        `<div class="clay-badge ${b.ok ? "" : "locked"}" data-bidx="${i}">${b.icon} ${escHtml(b.name)}</div>`
-      ).join("");
+      $("badgeRack").innerHTML = badges.map((b, i) => `<div class="clay-badge ${b.ok ? "" : "locked"}" data-bidx="${i}">${b.icon} ${escHtml(b.name)}</div>`).join("");
       $("badgeRack").querySelectorAll(".clay-badge").forEach((el) => {
-        el.addEventListener("click", () => {
-          const b = badges[Number(el.dataset.bidx)];
-          playFx(b.ok ? "chime" : "tap");
-          showToast(`${b.icon} ${b.name}: ${b.desc} (${b.ok ? "ปลดล็อกแล้ว!" : "ยังไม่ปลดล็อก"})`);
-        });
+        el.addEventListener("click", () => { const b = badges[Number(el.dataset.bidx)]; playFx(b.ok ? "chime" : "tap"); showToast(`${b.icon} ${b.name}: ${b.desc}`); });
       });
     }
 
-    // ---- #45 3D Clay Speedometer ----
     function renderSpeedometer(latMs) {
       const val = numOrNull(latMs);
-      if (val === null) {
-        $("speedoVal").textContent = "-- ms";
-        $("speedoZone").className = "pill"; $("speedoZone").textContent = "ไม่มีค่า";
-        $("speedoNeedle").style.transform = "rotate(-90deg)";
-        return;
-      }
-      const clamped = Math.min(300, Math.max(0, val));
-      const deg = -90 + (clamped / 300) * 180;
+      if (val === null) { $("speedoVal").textContent = "-- ms"; $("speedoNeedle").style.transform = "rotate(-90deg)"; return; }
+      const deg = -90 + (Math.min(300, Math.max(0, val)) / 300) * 180;
       $("speedoNeedle").style.transform = `rotate(${deg.toFixed(1)}deg)`;
       $("speedoVal").textContent = `${val.toFixed(0)} ms`;
-      if (val <= 100) { $("speedoZone").className = "pill ok"; $("speedoZone").textContent = "ไวมาก"; }
-      else if (val <= 200) { $("speedoZone").className = "pill warn"; $("speedoZone").textContent = "ปานกลาง"; }
-      else { $("speedoZone").className = "pill err"; $("speedoZone").textContent = "หน่วงสูง"; }
+      $("speedoZone").className = `pill ${val <= 100 ? "ok" : (val <= 200 ? "warn" : "err")}`;
+      $("speedoZone").textContent = val <= 100 ? "ไวมาก" : (val <= 200 ? "ปานกลาง" : "หน่วงสูง");
     }
 
-    // ---- #43 24h Activity Heatmap ----
     function renderHeatmap(rows) {
       const buckets = Array.from({ length: 24 }, () => ({ ok: 0, fail: 0, slow: 0 }));
       rows.forEach((r) => {
-        const d = parseDateSafe(r.timestamp);
-        if (!d) return;
+        const d = parseDateSafe(r.timestamp); if (!d) return;
         const h = d.getHours();
         if (String(r.status || "").includes("FAIL")) buckets[h].fail++;
-        else {
-          buckets[h].ok++;
-          const otp = numOrNull(r.otp_latency_sec);
-          if (otp !== null && otp > 45) buckets[h].slow++;
-        }
+        else { buckets[h].ok++; if ((numOrNull(r.otp_latency_sec) ?? 0) > 45) buckets[h].slow++; }
       });
       $("heatmapGrid").innerHTML = buckets.map((b, h) => {
         const tot = b.ok + b.fail;
-        let cls = "";
-        if (b.fail > 0) cls = "lv-err";
-        else if (b.slow > 0) cls = "lv-warn";
-        else if (tot >= 2) cls = "lv2";
-        else if (tot === 1) cls = "lv1";
-        return `<div class="hm-cell ${cls}" data-hr="${h}"><span>${String(h).padStart(2, "0")}</span><small class="num">${tot || ""}</small></div>`;
+        const cls = b.fail > 0 ? "lv-err" : (b.slow > 0 ? "lv-warn" : (tot >= 2 ? "lv2" : (tot === 1 ? "lv1" : "")));
+        return `<div class="hm-cell ${cls}" data-hr="${h}"><span>${String(h).padStart(2,"0")}</span><small class="num">${tot || ""}</small></div>`;
       }).join("");
       $("heatmapGrid").querySelectorAll(".hm-cell").forEach((el) => {
-        el.addEventListener("click", () => {
-          const h = Number(el.dataset.hr), b = buckets[h];
-          playFx("tap");
-          showToast(`🕒 ชั่วโมง ${String(h).padStart(2,"0")}:00–${String(h).padStart(2,"0")}:59 → ผ่าน ${b.ok} | พลาด ${b.fail} | OTP ช้า ${b.slow}`);
-        });
+        el.addEventListener("click", () => { const h = Number(el.dataset.hr), b = buckets[h]; playFx("tap"); showToast(`🕒 ${String(h).padStart(2,"0")}:00 → ผ่าน ${b.ok} | พลาด ${b.fail}`); });
       });
     }
 
-    // ---- #47 Smart Anomaly Insights ----
     function renderInsights(rows, renewRows) {
       const notes = [];
-      const otpsDay = [], otpsNight = [];
-      renewRows.forEach((r) => {
-        const d = parseDateSafe(r.timestamp), o = numOrNull(r.otp_latency_sec);
-        if (!d || o === null) return;
-        if (d.getHours() >= 7 && d.getHours() < 19) otpsDay.push(o);
-        else otpsNight.push(o);
-      });
-      if (otpsDay.length && otpsNight.length) {
-        const aD = otpsDay.reduce((a, b) => a + b, 0) / otpsDay.length;
-        const aN = otpsNight.reduce((a, b) => a + b, 0) / otpsNight.length;
-        const diff = Math.abs(aD - aN).toFixed(1);
-        notes.push(["⏱️", aN > aD ? `OTP ช่วงกลางคืนช้ากว่ากลางวันเฉลี่ย ${diff} วิ (${aN.toFixed(1)} vs ${aD.toFixed(1)} วิ)` : `OTP ช่วงกลางวันช้ากว่ากลางคืนเฉลี่ย ${diff} วิ`]);
-      }
       const rams = rows.map((r) => numOrNull(r.ram_pct)).filter((x) => x !== null);
-      if (rams.length >= 4) {
-        const delta = rams[rams.length - 1] - rams[0];
-        notes.push(["🧠", delta > 8 ? `RAM มีแนวโน้มเพิ่มขึ้น +${delta.toFixed(1)}% ในช่วงล่าสุด ควรจับตาดู` : `การใช้ RAM คงที่ดีมาก (ล่าสุด ${rams[rams.length - 1]}%)`]);
-      }
-      const emerg = renewRows.filter((r) => String(r.mode || "").toUpperCase() === "EMERGENCY").length;
-      if (emerg > 0) notes.push(["🚑", `ระบบกู้เน็ตฉุกเฉิน (EMERGENCY) ทำงานช่วยไว้แล้ว ${emerg} ครั้ง`]);
+      if (rams.length >= 2) notes.push(["🧠", `RAM ล่าสุด ${rams[rams.length - 1]}% (สูงสุดในช่วงนี้ ${Math.max(...rams)}%)`]);
       const durs = renewRows.map((r) => numOrNull(r.duration_sec)).filter((x) => x !== null && x > 0);
-      if (durs.length) notes.push(["⚡", `สถิติรอบต่ออายุเร็วที่สุดคือ ${Math.min(...durs).toFixed(1)} วินาที`]);
-      if (!notes.length) notes.push(["✨", "ข้อมูลยังน้อย รอสะสมรอบ RENEW เพิ่มเติมเพื่อวิเคราะห์แนวโน้มเชิงลึก"]);
-
-      $("insightList").innerHTML = notes.slice(0, 4).map(([ic, tx]) =>
-        `<div class="insight-item"><span>${ic}</span><span>${escHtml(tx)}</span></div>`
-      ).join("");
+      if (durs.length) notes.push(["⚡", `สถิติต่ออายุเร็วที่สุด ${Math.min(...durs).toFixed(1)} วิ | ช้าสุด ${Math.max(...durs).toFixed(1)} วิ`]);
+      const emerg = renewRows.filter((r) => String(r.mode || "").toUpperCase() === "EMERGENCY").length;
+      if (emerg) notes.push(["🚑", `ระบบ Emergency Renew ช่วยกู้เน็ตไปแล้ว ${emerg} ครั้ง`]);
+      if (!notes.length) notes.push(["✨", "รอสะสมรอบ RENEW เพิ่มเพื่อวิเคราะห์แนวโน้มเชิงลึก"]);
+      $("insightList").innerHTML = notes.slice(0, 4).map(([ic, tx]) => `<div class="insight-item"><span>${ic}</span><span>${escHtml(tx)}</span></div>`).join("");
     }
 
-    // ---- #52 Mascot Mood Engine ----
     function updateMascotMood(latest) {
-      const m = $("mascot"), badge = $("mascotMood");
-      m.className = "mascot";
+      const m = $("mascot"), badge = $("mascotMood"); m.className = "mascot";
       if (demoMode) { m.classList.add("mood-demo"); badge.textContent = "🎮"; return; }
-      const st = String(latest.status || "");
-      const otp = numOrNull(latest.otp_latency_sec);
-      const ram = numOrNull(latest.ram_pct);
+      const st = String(latest.status || ""), otp = numOrNull(latest.otp_latency_sec), ram = numOrNull(latest.ram_pct);
       if (st.includes("FAIL") || st === "OFFLINE") { m.classList.add("mood-err"); badge.textContent = "😱"; }
       else if ((otp !== null && otp > 45) || (ram !== null && ram > 80)) { m.classList.add("mood-warn"); badge.textContent = "😅"; }
       else { m.classList.add("mood-ok"); badge.textContent = "😎"; }
@@ -1092,24 +1145,18 @@
     }
 
     function openDetailModal(row) {
-      selectedDetailRow = row;
-      playFx("tap");
+      selectedDetailRow = row; playFx("tap");
       $("detailTitle").textContent = `🔎 Event: ${row.event_type || "-"} [${row.mode || "-"}]`;
       $("detailSub").textContent = `เวลา: ${fmtDateTime(row.timestamp)} • สถานะ: ${row.status || "-"}`;
       const fields = [
         ["สถานะ", row.status || "-"], ["จำนวนครั้งที่ลอง", row.attempts || "-"],
-        ["เวลารวม (วิ)", row.duration_sec !== "" ? row.duration_sec : "-"],
-        ["OTP Latency (วิ)", row.otp_latency_sec !== "" ? row.otp_latency_sec : "-"],
-        ["Net Latency (ms)", row.net_latency_ms !== "" ? row.net_latency_ms : "-"],
-        ["รอบถัดไป", fmtDateTime(row.next_run_at)],
-        ["CPU / RAM", `${row.cpu_pct ?? "-"}% / ${row.ram_pct ?? "-"}%`],
-        ["ดิสก์ว่าง C: / D:", `${row.disk_c_free_gb ?? "-"} / ${row.disk_d_free_gb ?? "-"} GB`],
-        ["Uptime (ชม.)", row.uptime_hr ?? "-"], ["ขนาดโฟลเดอร์ (MB)", row.folder_mb ?? "-"]
+        ["เวลารวม (วิ)", row.duration_sec !== "" ? row.duration_sec : "-"], ["OTP Latency (วิ)", row.otp_latency_sec !== "" ? row.otp_latency_sec : "-"],
+        ["Net Latency (ms)", row.net_latency_ms !== "" ? row.net_latency_ms : "-"], ["รอบถัดไป", fmtDateTime(row.next_run_at)],
+        ["CPU / RAM", `${row.cpu_pct ?? "-"}% / ${row.ram_pct ?? "-"}%`], ["ดิสก์ C: / D:", `${row.disk_c_free_gb ?? "-"} / ${row.disk_d_free_gb ?? "-"} GB`]
       ];
       let html = fields.map(([k, v]) => `<div class="detail-item"><span>${escHtml(k)}</span><strong>${escHtml(v)}</strong></div>`).join("");
       if (row.error) html += `<div class="detail-item" style="grid-column:span 2;background:#FFE4E6"><span>สาเหตุ Error</span><strong style="color:#BE123C">${escHtml(row.error)}</strong></div>`;
-      $("detailGrid").innerHTML = html;
-      $("detailModal").classList.add("open");
+      $("detailGrid").innerHTML = html; $("detailModal").classList.add("open");
     }
 
     function renderTable() {
@@ -1122,15 +1169,11 @@
       });
       $("rowCountLabel").textContent = `${filteredEvents.length} แถว`;
       const tbody = $("eventTbody");
-      if (!filteredEvents.length) {
-        tbody.innerHTML = '<tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">ไม่พบข้อมูลที่ตรงกับตัวกรอง</td></tr>';
-        return;
-      }
+      if (!filteredEvents.length) { tbody.innerHTML = '<tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">ไม่พบข้อมูล</td></tr>'; return; }
       tbody.innerHTML = filteredEvents.slice(0, 80).map((r, idx) => {
         const st = String(r.status || "-"), cls = st.includes("FAIL") || st === "OFFLINE" ? "err" : "ok";
-        const otpVal = numOrNull(r.otp_latency_sec);
+        const otpVal = numOrNull(r.otp_latency_sec), netVal = numOrNull(r.net_latency_ms), durVal = numOrNull(r.duration_sec);
         const otpHtml = otpVal !== null && otpVal > 45 ? `<span class="pill warn">${otpVal.toFixed(1)} ⚠️</span>` : (otpVal !== null ? `<span class="num">${otpVal.toFixed(1)}</span>` : "-");
-        const netVal = numOrNull(r.net_latency_ms), durVal = numOrNull(r.duration_sec);
         return `<tr data-idx="${idx}">
           <td class="num">${escHtml(fmtDateTime(r.timestamp))}</td>
           <td><strong>${escHtml(r.event_type || "-")}</strong> <span style="color:var(--muted)">(${escHtml(r.mode || "-")})</span></td>
@@ -1143,151 +1186,86 @@
           <td class="err-col">${escHtml(r.error || "")}</td>
         </tr>`;
       }).join("");
-      tbody.querySelectorAll("tr[data-idx]").forEach((tr) => {
-        tr.addEventListener("click", () => { const row = filteredEvents[Number(tr.dataset.idx)]; if (row) openDetailModal(row); });
-      });
+      tbody.querySelectorAll("tr[data-idx]").forEach((tr) => tr.addEventListener("click", () => { const row = filteredEvents[Number(tr.dataset.idx)]; if (row) openDetailModal(row); }));
     }
 
     function chartColors() {
       const dark = THEMES[themeIdx] === "midnight";
-      return {
-        txt: dark ? "#F4F7FF" : "#1B1725",
-        tick: dark ? "#A9B8DC" : "#5C556B",
-        grid: dark ? "rgba(255,255,255,0.10)" : "rgba(27,23,37,0.08)",
-        line1: dark ? "#4CC9F0" : "#1B1725",
-        line2: dark ? "#FEE440" : "#FF8A5B"
-      };
+      return { txt: dark ? "#F4F7FF" : "#1B1725", tick: dark ? "#A9B8DC" : "#5C556B", grid: dark ? "rgba(255,255,255,0.10)" : "rgba(27,23,37,0.08)", line1: dark ? "#4CC9F0" : "#1B1725", line2: dark ? "#FEE440" : "#FF8A5B" };
     }
 
     function renderCharts() {
       const renewRows = allEvents.filter((r) => String(r.event_type || "").toUpperCase() === "RENEW");
       activeChartRows = (renewRows.length ? renewRows : allEvents).slice(-chartRange);
       const labels = activeChartRows.map((r) => fmtShort(r.timestamp));
-      const netData = activeChartRows.map((r) => numOrNull(r.net_latency_ms));
-      const otpData = activeChartRows.map((r) => numOrNull(r.otp_latency_sec));
-      const durData = activeChartRows.map((r) => numOrNull(r.duration_sec) || 0);
-      const durColors = activeChartRows.map((r) => String(r.status || "").includes("FAIL") ? "#FB7185" : ((numOrNull(r.otp_latency_sec) ?? 0) > 45 ? "#FDE047" : "#6EE7B7"));
       const cc = chartColors();
       const onClick = (_, els) => { if (els && els.length) { const row = activeChartRows[els[0].index]; if (row) openDetailModal(row); } };
 
       if (latencyChart) latencyChart.destroy();
       latencyChart = new Chart($("latencyChart"), {
         type: "line",
-        data: {
-          labels,
-          datasets: [
-            { label: "Net (ms)", data: netData, borderColor: cc.line1, backgroundColor: "#7DD3FC", borderWidth: 3, pointRadius: 4.5, tension: 0.3, yAxisID: "y" },
-            { label: "OTP (วิ)", data: otpData, borderColor: cc.line2, backgroundColor: "#FDE047", borderWidth: 3, pointRadius: 4.5, tension: 0.3, yAxisID: "y1" }
-          ]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false, onClick,
-          plugins: { legend: { labels: { color: cc.txt, font: { family: "Anuphan", weight: "bold" } } } },
-          scales: {
-            x: { ticks: { color: cc.tick, maxTicksLimit: 6 }, grid: { display: false } },
-            y: { position: "left", ticks: { color: cc.txt }, grid: { color: cc.grid } },
-            y1: { position: "right", ticks: { color: cc.line2 }, grid: { drawOnChartArea: false } }
-          }
-        }
+        data: { labels, datasets: [
+          { label: "Net (ms)", data: activeChartRows.map((r) => numOrNull(r.net_latency_ms)), borderColor: cc.line1, backgroundColor: "#7DD3FC", borderWidth: 3, pointRadius: 4, tension: 0.3, yAxisID: "y" },
+          { label: "OTP (วิ)", data: activeChartRows.map((r) => numOrNull(r.otp_latency_sec)), borderColor: cc.line2, backgroundColor: "#FDE047", borderWidth: 3, pointRadius: 4, tension: 0.3, yAxisID: "y1" }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false, onClick, plugins: { legend: { labels: { color: cc.txt } } }, scales: { x: { ticks: { color: cc.tick, maxTicksLimit: 6 }, grid: { display: false } }, y: { position: "left", ticks: { color: cc.txt }, grid: { color: cc.grid } }, y1: { position: "right", ticks: { color: cc.line2 }, grid: { drawOnChartArea: false } } } }
       });
 
       if (durationChart) durationChart.destroy();
       durationChart = new Chart($("durationChart"), {
         type: durationChartType,
-        data: {
-          labels,
-          datasets: [{
-            label: "Duration (วิ)", data: durData,
-            backgroundColor: durationChartType === "bar" ? durColors : "rgba(110,231,183,0.3)",
-            borderColor: "#1B1725", borderWidth: 2.5, borderRadius: 10, fill: durationChartType === "line", tension: 0.3
-          }]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false, onClick,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: cc.tick, maxTicksLimit: 6 }, grid: { display: false } },
-            y: { ticks: { color: cc.txt }, grid: { color: cc.grid } }
-          }
-        }
+        data: { labels, datasets: [{ label: "Duration (วิ)", data: activeChartRows.map((r) => numOrNull(r.duration_sec) || 0), backgroundColor: durationChartType === "bar" ? activeChartRows.map((r) => String(r.status || "").includes("FAIL") ? "#FB7185" : "#6EE7B7") : "rgba(110,231,183,0.3)", borderColor: "#1B1725", borderWidth: 2.5, borderRadius: 10, fill: durationChartType === "line", tension: 0.3 }] },
+        options: { responsive: true, maintainAspectRatio: false, onClick, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: cc.tick, maxTicksLimit: 6 }, grid: { display: false } }, y: { ticks: { color: cc.txt }, grid: { color: cc.grid } } } }
       });
     }
 
-    // ---- #44 Daily Summary Tab ----
     function renderDailyView() {
       $("dailyCountPill").textContent = `${dailyRows.length} แถว`;
       const tbody = $("dailyTbody");
-      if (!dailyRows.length) {
-        tbody.innerHTML = '<tr><td colspan="10" style="color:var(--muted);text-align:center;padding:24px">ยังไม่มีข้อมูลในแท็บ Daily_Summary</td></tr>';
-        return;
-      }
-      const cc = chartColors();
-      const recent = dailyRows.slice(-14);
+      if (!dailyRows.length) { tbody.innerHTML = '<tr><td colspan="10" style="color:var(--muted);text-align:center;padding:24px">ยังไม่มีข้อมูล</td></tr>'; return; }
+      const cc = chartColors(), recent = dailyRows.slice(-14);
       if (dailyChart) dailyChart.destroy();
       dailyChart = new Chart($("dailyChart"), {
         type: "bar",
-        data: {
-          labels: recent.map((r) => String(r.date || "").slice(0, 10)),
-          datasets: [
-            { label: "% สำเร็จ", data: recent.map((r) => numOrNull(r.success_rate_pct) || 0), backgroundColor: "#6EE7B7", borderColor: "#1B1725", borderWidth: 2.5, borderRadius: 8, yAxisID: "y" },
-            { label: "เฉลี่ยรวม (วิ)", type: "line", data: recent.map((r) => numOrNull(r.avg_duration_sec) || 0), borderColor: cc.line2, borderWidth: 3, tension: 0.3, yAxisID: "y1" }
-          ]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: cc.txt, font: { family: "Anuphan", weight: "bold" } } } },
-          scales: {
-            x: { ticks: { color: cc.tick }, grid: { display: false } },
-            y: { position: "left", max: 100, ticks: { color: cc.txt }, grid: { color: cc.grid } },
-            y1: { position: "right", ticks: { color: cc.line2 }, grid: { drawOnChartArea: false } }
-          }
-        }
+        data: { labels: recent.map((r) => String(r.date || "").slice(0, 10)), datasets: [
+          { label: "% สำเร็จ", data: recent.map((r) => numOrNull(r.success_rate_pct) || 0), backgroundColor: "#6EE7B7", borderColor: "#1B1725", borderWidth: 2.5, borderRadius: 8, yAxisID: "y" },
+          { label: "เฉลี่ยรวม (วิ)", type: "line", data: recent.map((r) => numOrNull(r.avg_duration_sec) || 0), borderColor: cc.line2, borderWidth: 3, tension: 0.3, yAxisID: "y1" }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: cc.txt } } }, scales: { x: { ticks: { color: cc.tick }, grid: { display: false } }, y: { position: "left", max: 100, ticks: { color: cc.txt }, grid: { color: cc.grid } }, y1: { position: "right", ticks: { color: cc.line2 }, grid: { drawOnChartArea: false } } } }
       });
-
-      tbody.innerHTML = [...dailyRows].reverse().map((r) => `<tr>
-        <td class="num">${escHtml(String(r.date || "-").slice(0, 10))}</td>
-        <td><span class="pill">${escHtml(r.period || "DAILY")}</span></td>
-        <td class="num">${escHtml(r.total_runs)}</td>
-        <td class="num">${escHtml(r.success_count)}</td>
-        <td class="num">${escHtml(r.fail_count)}</td>
-        <td class="num"><strong>${escHtml(r.success_rate_pct)}%</strong></td>
-        <td class="num">${escHtml(r.avg_duration_sec)}</td>
-        <td class="num">${escHtml(r.avg_otp_sec)}</td>
-        <td class="num">${escHtml(r.avg_net_ms)}</td>
-        <td>${escHtml(r.notes || "")}</td>
-      </tr>`).join("");
+      tbody.innerHTML = [...dailyRows].reverse().map((r) => `<tr><td class="num">${escHtml(String(r.date||"-").slice(0,10))}</td><td><span class="pill">${escHtml(r.period||"DAILY")}</span></td><td class="num">${escHtml(r.total_runs)}</td><td class="num">${escHtml(r.success_count)}</td><td class="num">${escHtml(r.fail_count)}</td><td class="num"><strong>${escHtml(r.success_rate_pct)}%</strong></td><td class="num">${escHtml(r.avg_duration_sec)}</td><td class="num">${escHtml(r.avg_otp_sec)}</td><td class="num">${escHtml(r.avg_net_ms)}</td><td>${escHtml(r.notes||"")}</td></tr>`).join("");
     }
 
-    function renderDashboard(events, daily) {
-      allEvents = events || [];
-      dailyRows = daily || [];
-      renderDailyView();
-      if (!allEvents.length) {
-        $("statusPill").className = "pill warn"; $("statusPill").textContent = "ยังไม่มีข้อมูล";
-        renderTable(); return;
+    function maybeFireBrowserNotif(latest) {
+      if (!browserNotifOn || !("Notification" in window) || Notification.permission !== "granted") return;
+      const key = `${latest.timestamp}|${latest.status}`;
+      if (lastNotifKey && lastNotifKey !== key) {
+        new Notification(`Auto Wi-Fi: ${latest.status}`, { body: `${latest.event_type} [${latest.mode}] • ${fmtDateTime(latest.timestamp)}` });
       }
+      lastNotifKey = key;
+    }
 
+    function renderDashboard(events, daily, offlineAt = "") {
+      allEvents = events || []; dailyRows = daily || [];
+      renderDailyView(); renderSlaAndErrors();
+      if (!allEvents.length) { $("statusPill").className = "pill warn"; $("statusPill").textContent = "ยังไม่มีข้อมูล"; renderTable(); return; }
       const latest = allEvents[allEvents.length - 1];
       const renewRows = allEvents.filter((r) => String(r.event_type || "").toUpperCase() === "RENEW");
       const okRows = renewRows.filter((r) => String(r.status || "").startsWith("SUCCESS"));
+      const st = String(latest.status || "-"), isOk = !st.includes("FAIL") && st !== "OFFLINE";
 
-      const st = String(latest.status || "-");
-      const isOk = !st.includes("FAIL") && st !== "OFFLINE";
-      $("statusPill").className = demoMode ? "pill demo" : `pill ${isOk ? "ok" : "err"}`;
-      $("statusPill").textContent = demoMode ? "🎮 DEMO MODE" : (isOk ? "🟢 ONLINE" : "🚨 ALERT");
+      if (offlineAt) { $("statusPill").className = "pill warn"; $("statusPill").textContent = `📴 ออฟไลน์ (${offlineAt})`; }
+      else if (demoMode) { $("statusPill").className = "pill demo"; $("statusPill").textContent = "🎮 DEMO MODE"; }
+      else { $("statusPill").className = `pill ${isOk ? "ok" : "err"}`; $("statusPill").textContent = isOk ? "🟢 ONLINE" : "🚨 ALERT"; }
 
-      updateMascotMood(latest);
-      renderStreakAndBadges(renewRows);
-      renderSpeedometer(latest.net_latency_ms);
-      renderHeatmap(allEvents);
-      renderInsights(allEvents, renewRows);
+      updateMascotMood(latest); renderStreakAndBadges(renewRows);
+      renderSpeedometer(latest.net_latency_ms); renderHeatmap(allEvents); renderInsights(allEvents, renewRows);
+      maybeFireBrowserNotif(latest);
 
       $("kpiStatus").textContent = st;
       $("kpiNetNow").textContent = numOrNull(latest.net_latency_ms) !== null ? `${Number(latest.net_latency_ms).toFixed(0)} ms` : "-";
       $("kpiMode").textContent = `${latest.event_type || "-"} [${latest.mode || "-"}] • ${fmtDateTime(latest.timestamp)}`;
-
-      const rate = renewRows.length ? ((okRows.length / renewRows.length) * 100).toFixed(1) : "100.0";
-      $("kpiRate").textContent = `${rate}%`;
+      $("kpiRate").textContent = `${(renewRows.length ? (okRows.length / renewRows.length) * 100 : 100).toFixed(1)}%`;
       $("kpiCount").textContent = `ผ่าน ${okRows.length} / ${renewRows.length} รอบ`;
 
       const nextHolder = [...allEvents].reverse().find((r) => r.next_run_at);
@@ -1297,7 +1275,7 @@
       $("tlEnd").textContent = `เป้าหมาย: ${nextHolder ? fmtShort(nextHolder.next_run_at) : "-"}`;
       updateCountdown();
 
-      const avg = (arr) => arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length) : null;
+      const avg = (arr) => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
       const dAvg = avg(renewRows.map((r) => numOrNull(r.duration_sec)).filter((x) => x !== null));
       const oAvg = avg(renewRows.map((r) => numOrNull(r.otp_latency_sec)).filter((x) => x !== null));
       $("kpiAvgDur").textContent = dAvg !== null ? `${dAvg.toFixed(1)} วิ` : "-";
@@ -1305,43 +1283,45 @@
 
       const tel = [...allEvents].reverse().find((r) => numOrNull(r.ram_pct) !== null) || latest;
       const cpu = numOrNull(tel.cpu_pct) ?? 0, ram = numOrNull(tel.ram_pct) ?? 0;
-      $("telUptimePill").textContent = `Uptime: ${tel.uptime_hr !== "" && tel.uptime_hr !== undefined ? tel.uptime_hr + " ชม." : "-"}`;
+      $("telUptimePill").textContent = `Uptime: ${tel.uptime_hr !== undefined && tel.uptime_hr !== "" ? tel.uptime_hr + " ชม." : "-"}`;
       $("telCpu").textContent = `${cpu}%`; $("telRam").textContent = `${ram}%`;
       $("telDiskC").textContent = tel.disk_c_free_gb ? `${tel.disk_c_free_gb} GB` : "-";
       $("telDiskD").textContent = tel.disk_d_free_gb ? `${tel.disk_d_free_gb} GB` : "-";
       $("telFolder").textContent = tel.folder_mb !== undefined && tel.folder_mb !== "" ? `${tel.folder_mb} MB` : "-";
       setGauge("barCpu", cpu); setGauge("barRam", ram);
 
-      renderCharts();
-      renderTable();
-      $("lastUpdated").textContent = `V3.5 Ultra • อัปเดต ${fmtDateTime(new Date())} • กด Ctrl+K เปิดคีย์ลัด`;
+      renderCharts(); renderTable();
+      $("lastUpdated").textContent = offlineAt ? `📴 แสดงข้อมูลแคชเมื่อ ${offlineAt}` : `V3.7 Power Studio • อัปเดต ${fmtDateTime(new Date())}`;
     }
 
     async function loadData(silent = false) {
-      if (demoMode) {
-        showError("");
-        const d = buildDemoData();
-        renderDashboard(d.events, d.daily);
-        if (!silent) showToast("🎮 โหลดข้อมูลจำลองครบทุกแท็บแล้ว!");
-        return;
-      }
-      const url = (localStorage.getItem(LS_URL) || "").trim();
-      const secret = (localStorage.getItem(LS_SECRET) || "").trim();
+      if (demoMode) { showError(""); const d = buildDemoData(); renderDashboard(d.events, d.daily); return; }
+      const url = (localStorage.getItem(LS_URL) || "").trim(), secret = (localStorage.getItem(LS_SECRET) || "").trim();
       if (!url || !secret) { openSettings(); return; }
-      showError("");
-      $("btnRefresh").disabled = true;
+      showError(""); $("btnRefresh").disabled = true;
       try {
         const [rEv, rDy] = await Promise.all([
-          fetch(`${url}?secret=${encodeURIComponent(secret)}&sheet=Events&limit=120`, { redirect: "follow" }),
-          fetch(`${url}?secret=${encodeURIComponent(secret)}&sheet=Daily_Summary&limit=60`, { redirect: "follow" })
+          fetch(`${url}?secret=${encodeURIComponent(secret)}&sheet=Events&limit=150`, { redirect: "follow" }),
+          fetch(`${url}?secret=${encodeURIComponent(secret)}&sheet=Daily_Summary&limit=90`, { redirect: "follow" })
         ]);
-        const jEv = await rEv.json();
-        const jDy = rDy.ok ? await rDy.json() : { ok: false, rows: [] };
+        const jEv = await rEv.json(), jDy = rDy.ok ? await rDy.json() : { ok: false, rows: [] };
         if (!jEv.ok) throw new Error(jEv.error || "Events API failed");
-        renderDashboard(jEv.rows || [], jDy.ok ? (jDy.rows || []) : []);
+        const evs = jEv.rows || [], dys = jDy.ok ? (jDy.rows || []) : [];
+        // #58 Save Offline Cache
+        try { localStorage.setItem(LS_CACHE, JSON.stringify({ events: evs, daily: dys, cachedAt: fmtShort(new Date()) })); } catch (_) {}
+        renderDashboard(evs, dys);
         autoRefreshLeft = 60;
-        if (!silent) { playFx("chime"); showToast("✅ อัปเดตข้อมูลล่าสุดครบทั้ง 2 แท็บแล้ว!"); }
+        if (!silent) { playFx("chime"); showToast("✅ อัปเดตข้อมูลล่าสุดครบทุกแท็บแล้ว!"); }
       } catch (err) {
+        // #58 Fallback to Offline Cache
+        try {
+          const cached = JSON.parse(localStorage.getItem(LS_CACHE) || "null");
+          if (cached && cached.events) {
+            renderDashboard(cached.events, cached.daily || [], cached.cachedAt || "แคชล่าสุด");
+            showToast("📴 เชื่อมต่อไม่ได้ -> แสดงข้อมูลจาก Offline Cache");
+            return;
+          }
+        } catch (_) {}
         showError(`โหลดข้อมูลไม่สำเร็จ: ${err.message}`);
         $("statusPill").className = "pill err"; $("statusPill").textContent = "เชื่อมต่อไม่ได้";
       } finally {
@@ -1352,12 +1332,13 @@
     function openSettings() {
       $("inpUrl").value = localStorage.getItem(LS_URL) || "";
       $("inpSecret").value = localStorage.getItem(LS_SECRET) || "";
+      $("qrWrap").style.display = "none";
       $("settingsModal").classList.add("open");
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
-      document.querySelectorAll(".view-pane").forEach((p) => p.classList.toggle("active", p.id === `pane-${tabName}`));
+    function switchTab(t) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === t));
+      document.querySelectorAll(".view-pane").forEach((p) => p.classList.toggle("active", p.id === `pane-${t}`));
       playFx("tap");
     }
 
@@ -1366,35 +1347,26 @@
       const cols = ["timestamp","event_type","mode","status","attempts","duration_sec","otp_latency_sec","net_latency_ms","cpu_pct","ram_pct","disk_c_free_gb","disk_d_free_gb","uptime_hr","folder_mb","next_run_at","error"];
       const lines = [cols.join(",")];
       filteredEvents.forEach((r) => lines.push(cols.map((c) => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(",")));
-      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = `auto_wifi_events_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
-      playFx("chime"); showToast("📥 ดาวน์โหลดไฟล์ CSV แล้ว!");
+      a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" }));
+      a.download = `auto_wifi_events_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+      playFx("chime"); showToast("📥 ดาวน์โหลด CSV แล้ว!");
     }
 
-    // ---- #53 Command Palette ----
     const COMMANDS = [
       { label: "🔄 รีเฟรชข้อมูลทันที", kbd: "R", fn: () => loadData(false) },
-      { label: "🎨 สลับธีมสี (รวม 🌙 Midnight Pop)", kbd: "T", fn: () => { themeIdx = (themeIdx + 1) % THEMES.length; applyTheme(); showToast(`🎨 ${THEME_NAMES[themeIdx]}`); } },
-      { label: "🔊 สลับชุดเสียงกดปุ่ม (Clay / 8-Bit / Mech)", kbd: "S", fn: () => { soundIdx = (soundIdx + 1) % SOUND_PACKS.length; applySoundBtn(); playFx("chime"); showToast(SOUND_LABELS[soundIdx]); } },
-      { label: "🎮 สลับโหมดจำลอง (Demo Mode)", kbd: "D", fn: () => $("btnDemo").click() },
-      { label: "📡 ไปแท็บ Live Console", kbd: "1", fn: () => switchTab("live") },
-      { label: "📊 ไปแท็บ Daily Summary", kbd: "2", fn: () => switchTab("daily") },
-      { label: "📥 ส่งออกข้อมูลเป็น CSV", kbd: "E", fn: exportCsv },
-      { label: "⚙️ ตั้งค่าเชื่อมต่อ Google Sheets", kbd: ",", fn: openSettings }
+      { label: "🎨 สลับธีมสี (รวม Midnight Pop)", kbd: "T", fn: () => $("btnTheme").click() },
+      { label: "🖌️ เปิด Custom Theme Studio", kbd: "C", fn: () => $("btnStudio").click() },
+      { label: "📸 บันทึกการ์ดสรุปเป็น PNG", kbd: "P", fn: downloadPngSnapshot },
+      { label: "⚖️ เปรียบเทียบ 2 รอบการทำงาน", kbd: "V", fn: openCompareModal },
+      { label: "🧩 เปิด/ปิดโหมดจัดเรียงการ์ด Bento", kbd: "L", fn: () => $("btnLayout").click() },
+      { label: "🧪 ไปแท็บ SLA & Error Lab", kbd: "3", fn: () => switchTab("studio") },
+      { label: "⚙️ ตั้งค่า & สร้าง QR แชร์เครื่องอื่น", kbd: ",", fn: openSettings }
     ];
 
     function openCmdPalette() {
-      $("cmdList").innerHTML = COMMANDS.map((c, i) =>
-        `<div class="cmd-row" data-cidx="${i}"><span>${escHtml(c.label)}</span><span class="kbd">${escHtml(c.kbd)}</span></div>`
-      ).join("");
-      $("cmdList").querySelectorAll(".cmd-row").forEach((el) => {
-        el.addEventListener("click", () => {
-          $("cmdModal").classList.remove("open");
-          playFx("tap");
-          COMMANDS[Number(el.dataset.cidx)].fn();
-        });
-      });
+      $("cmdList").innerHTML = COMMANDS.map((c, i) => `<div class="cmd-row" data-cidx="${i}"><span>${escHtml(c.label)}</span><span class="kbd">${escHtml(c.kbd)}</span></div>`).join("");
+      $("cmdList").querySelectorAll(".cmd-row").forEach((el) => el.addEventListener("click", () => { $("cmdModal").classList.remove("open"); playFx("tap"); COMMANDS[Number(el.dataset.cidx)].fn(); }));
       $("cmdModal").classList.add("open");
     }
 
@@ -1402,61 +1374,96 @@
     document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
     $("mascot").addEventListener("click", () => {
       const m = $("mascot"); m.classList.remove("pop"); void m.offsetWidth; m.classList.add("pop");
-      playFx("chime");
-      const r = m.getBoundingClientRect();
-      spawnConfetti(r.left + r.width / 2, r.top + r.height / 2);
-      showToast(`📡 อารมณ์ระบบตอนนี้: ${$("mascotMood").textContent} พร้อมเฝ้า Wi-Fi 24 ชม.!`);
+      playFx("chime"); const r = m.getBoundingClientRect(); spawnConfetti(r.left + r.width/2, r.top + r.height/2);
     });
     $("speedoBox").addEventListener("click", () => {
-      playFx("tap");
-      $("speedoNeedle").style.transform = "rotate(90deg)";
+      playFx("tap"); $("speedoNeedle").style.transform = "rotate(90deg)";
       setTimeout(() => renderSpeedometer(allEvents.length ? allEvents[allEvents.length - 1].net_latency_ms : null), 260);
     });
     $("btnCmd").addEventListener("click", () => { playFx("tap"); openCmdPalette(); });
     $("btnCloseCmd").addEventListener("click", () => $("cmdModal").classList.remove("open"));
-    $("btnTheme").addEventListener("click", () => { themeIdx = (themeIdx + 1) % THEMES.length; applyTheme(); playFx("tap"); showToast(`🎨 ธีม ${THEME_NAMES[themeIdx]}`); });
-    $("btnSound").addEventListener("click", () => { soundIdx = (soundIdx + 1) % SOUND_PACKS.length; applySoundBtn(); playFx("chime"); showToast(`ชุดเสียง: ${SOUND_LABELS[soundIdx]}`); });
+    $("btnTheme").addEventListener("click", () => { themeIdx = (themeIdx + 1) % THEMES.length; applyTheme(); playFx("tap"); showToast(`🎨 ${THEME_NAMES[themeIdx]}`); });
+    $("btnSound").addEventListener("click", () => { soundIdx = (soundIdx + 1) % SOUND_PACKS.length; applySoundBtn(); playFx("chime"); });
+    $("btnSnap").addEventListener("click", downloadPngSnapshot);
+    $("btnCompare").addEventListener("click", openCompareModal);
+    $("btnCloseCompare").addEventListener("click", () => $("compareModal").classList.remove("open"));
+
+    // #49 Studio Modal
+    $("btnStudio").addEventListener("click", () => { playFx("tap"); $("studioModal").classList.add("open"); });
+    $("btnCloseStudio").addEventListener("click", () => $("studioModal").classList.remove("open"));
+    $("btnSaveCustomTheme").addEventListener("click", () => {
+      localStorage.setItem(LS_CUSTOM, JSON.stringify({ bg: $("colBg").value, orange: $("colOrange").value, mint: $("colMint").value, yellow: $("colYellow").value }));
+      applyCustomColors(); $("studioModal").classList.remove("open"); playFx("chime"); showToast("🖌️ บันทึกสีธีมส่วนตัวแล้ว!");
+    });
+    $("btnResetCustomTheme").addEventListener("click", () => {
+      localStorage.removeItem(LS_CUSTOM); applyTheme(); $("studioModal").classList.remove("open"); showToast("♻️ รีเซ็ตสีธีมกลับค่าเดิมแล้ว");
+    });
+
+    // #57 Toggle Bento Reorder Mode
+    $("btnLayout").addEventListener("click", () => {
+      layoutEditMode = !layoutEditMode;
+      $("btnLayout").classList.toggle("primary", layoutEditMode);
+      $("btnLayout").textContent = layoutEditMode ? "✅ เสร็จสิ้น" : "🧩 เรียงการ์ด";
+      document.querySelectorAll(".bento-block").forEach((b) => { b.classList.toggle("edit-layout", layoutEditMode); b.draggable = layoutEditMode; });
+      playFx("tap");
+      showToast(layoutEditMode ? "🧩 ลากการ์ดหรือกดปุ่ม ⬆️/⬇️ เพื่อจัดเรียงตามใจชอบ" : "✅ บันทึกผังการ์ดเรียบร้อย!");
+    });
+
+    // #54 Browser Live Notification
+    $("btnBrowserNotif").addEventListener("click", async () => {
+      if (!("Notification" in window)) { showToast("⚠️ เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือนเว็บ"); return; }
+      if (!browserNotifOn) {
+        const perm = await Notification.requestPermission();
+        if (perm !== "granted") { showToast("⚠️ กรุณาอนุญาตการแจ้งเตือนในเบราว์เซอร์ก่อน"); return; }
+        browserNotifOn = true;
+      } else { browserNotifOn = false; }
+      $("btnBrowserNotif").classList.toggle("active", browserNotifOn);
+      $("btnBrowserNotif").textContent = browserNotifOn ? "🔔 แจ้งเตือนเว็บ: เปิด" : "🔔 แจ้งเตือนเว็บ: ปิด";
+      playFx("tap");
+    });
+
+    // #51 Share Config QR
+    $("btnGenQr").addEventListener("click", () => {
+      const u = $("inpUrl").value.trim(), s = $("inpSecret").value.trim();
+      if (!u || !s) { showToast("⚠️ กรุณากรอก URL และ Secret ก่อนสร้าง QR"); return; }
+      const shareUrl = `${location.origin}${location.pathname}#cfg=${encodeURIComponent(btoa(JSON.stringify({ u, s })))}`;
+      $("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shareUrl)}`;
+      $("qrWrap").style.display = "block"; playFx("chime");
+    });
+
     $("btnDemo").addEventListener("click", () => {
-      demoMode = !demoMode;
-      $("btnDemo").classList.toggle("primary", demoMode);
-      $("btnDemo").textContent = demoMode ? "📡 ข้อมูลจริง" : "🎮 จำลอง";
-      playFx("tap"); loadData(false);
+      demoMode = !demoMode; $("btnDemo").classList.toggle("primary", demoMode);
+      $("btnDemo").textContent = demoMode ? "📡 ข้อมูลจริง" : "🎮 จำลอง"; playFx("tap"); loadData(false);
     });
     $("btnRefresh").addEventListener("click", () => { playFx("tap"); loadData(false); });
     $("btnSettings").addEventListener("click", () => { playFx("tap"); openSettings(); });
     $("btnCancelModal").addEventListener("click", () => $("settingsModal").classList.remove("open"));
-    $("btnTryDemoFromModal").addEventListener("click", () => { $("settingsModal").classList.remove("open"); if (!demoMode) $("btnDemo").click(); });
     $("btnSaveModal").addEventListener("click", () => {
       const u = $("inpUrl").value.trim(), s = $("inpSecret").value.trim();
-      if (!u || !s) { showToast("⚠️ กรุณากรอก URL และ Secret ให้ครบ"); return; }
+      if (!u || !s) { showToast("⚠️ กรุณากรอกให้ครบ"); return; }
       localStorage.setItem(LS_URL, u); localStorage.setItem(LS_SECRET, s);
-      demoMode = false; $("btnDemo").classList.remove("primary"); $("btnDemo").textContent = "🎮 จำลอง";
-      $("settingsModal").classList.remove("open"); playFx("chime"); loadData(false);
+      demoMode = false; $("settingsModal").classList.remove("open"); playFx("chime"); loadData(false);
     });
     $("btnCloseDetail").addEventListener("click", () => $("detailModal").classList.remove("open"));
     $("btnCopyDetail").addEventListener("click", async () => {
       if (!selectedDetailRow) return;
       const r = selectedDetailRow;
-      try {
-        await navigator.clipboard.writeText(`[Auto Wi-Fi] ${fmtDateTime(r.timestamp)} | ${r.event_type} (${r.mode}) | ${r.status} | รวม ${r.duration_sec} วิ | OTP ${r.otp_latency_sec || "-"} วิ | เน็ต ${r.net_latency_ms || "-"} ms`);
-        playFx("chime"); showToast("📋 คัดลอกสรุปแล้ว!");
-      } catch (_) { showToast("⚠️ คัดลอกไม่สำเร็จ"); }
+      try { await navigator.clipboard.writeText(`[Auto Wi-Fi] ${fmtDateTime(r.timestamp)} | ${r.event_type} | ${r.status} | ${r.duration_sec} วิ`); playFx("chime"); showToast("📋 คัดลอกแล้ว!"); } catch (_) {}
     });
     $("autoRefreshPill").addEventListener("click", () => {
       autoRefreshOn = !autoRefreshOn; autoRefreshLeft = 60;
       $("autoRefreshPill").className = `pill ${autoRefreshOn ? "ok" : "warn"}`;
       $("autoRefreshPill").textContent = autoRefreshOn ? "⏱️ ออโต้ 60 วิ" : "⏸️ หยุดออโต้";
-      playFx("tap");
     });
+    $("slaChips").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
+      $("slaChips").querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active"); slaDays = Number(b.dataset.days); playFx("tap"); renderSlaAndErrors();
+    }));
     $("rangeChips").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
       $("rangeChips").querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
       b.classList.add("active"); chartRange = Number(b.dataset.range); playFx("tap"); renderCharts();
     }));
-    $("btnChartType").addEventListener("click", () => {
-      durationChartType = durationChartType === "bar" ? "line" : "bar";
-      $("btnChartType").textContent = durationChartType === "bar" ? "📊 แท่ง / เส้น" : "📈 เส้น / แท่ง";
-      playFx("tap"); renderCharts();
-    });
+    $("btnChartType").addEventListener("click", () => { durationChartType = durationChartType === "bar" ? "line" : "bar"; playFx("tap"); renderCharts(); });
     $("filterChips").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
       $("filterChips").querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
       b.classList.add("active"); currentFilter = b.dataset.filter; playFx("tap"); renderTable();
@@ -1464,25 +1471,22 @@
     $("searchBox").addEventListener("input", (e) => { searchQuery = e.target.value; renderTable(); });
     $("btnExportCsv").addEventListener("click", exportCsv);
 
-    [$("settingsModal"), $("detailModal"), $("cmdModal")].forEach((m) => {
+    [$("settingsModal"), $("detailModal"), $("cmdModal"), $("studioModal"), $("compareModal")].forEach((m) => {
       m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); });
     });
 
-    // #53 Global Keyboard Shortcuts
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmdPalette(); return; }
-      if (e.key === "Escape") { [$("settingsModal"), $("detailModal"), $("cmdModal")].forEach((m) => m.classList.remove("open")); return; }
-      if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+      if (e.key === "Escape") { [$("settingsModal"), $("detailModal"), $("cmdModal"), $("studioModal"), $("compareModal")].forEach((m) => m.classList.remove("open")); return; }
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
       const k = e.key.toLowerCase();
-      if (k === "r") loadData(false);
-      else if (k === "t") $("btnTheme").click();
-      else if (k === "s") $("btnSound").click();
-      else if (k === "d") $("btnDemo").click();
-      else if (k === "1") switchTab("live");
-      else if (k === "2") switchTab("daily");
+      if (k === "r") loadData(false); else if (k === "t") $("btnTheme").click(); else if (k === "p") downloadPngSnapshot();
+      else if (k === "v") openCompareModal(); else if (k === "l") $("btnLayout").click();
+      else if (k === "1") switchTab("live"); else if (k === "2") switchTab("daily"); else if (k === "3") switchTab("studio");
       else if (k === "/") { e.preventDefault(); $("searchBox").focus(); }
     });
 
+    initDraggableBento();
     applyTheme();
     applySoundBtn();
     loadData(true);
